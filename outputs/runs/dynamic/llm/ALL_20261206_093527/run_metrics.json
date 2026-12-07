@@ -1,0 +1,5169 @@
+{
+  "schema_version": "1.0",
+  "kind": "pipeline",
+  "trigger": "cli",
+  "run_id": "ALL_20261206_093527",
+  "run_mode": "dynamic",
+  "llm_enabled": true,
+  "llm_variant": "llm",
+  "llm_available": true,
+  "llm_effective": true,
+  "llm_description": "ollama:qwen2.5:1.5b-instruct",
+  "llm_problem": null,
+  "company": "ALL",
+  "company_key": "ALL",
+  "companies": [],
+  "timestamp": "2026-12-06T04:05:27+00:00",
+  "finished_at": "2026-12-06T05:10:17+00:00",
+  "status": "completed",
+  "error": null,
+  "argv": [
+    "--mode",
+    "dynamic",
+    "--llm"
+  ],
+  "source_run_dir": "D:\\capstone-v5.4\\processed-data\\.batch_dynamic_08af1352450f434981e35fef796700d5.staging",
+  "system": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 8,
+    "memory_method": "psutil"
+  },
+  "timing": {
+    "total_seconds": 3889.5238,
+    "startup_seconds": 3.9475,
+    "run_seconds": 3885.994,
+    "pipeline_seconds": 3884.911,
+    "stage_wall_total_seconds": 3878.359,
+    "overhead_seconds": 6.552,
+    "stages": {
+      "acquisition": {
+        "wall_seconds": 1196.206,
+        "sum_seconds": 1850.669,
+        "spans": 4
+      },
+      "consistency": {
+        "wall_seconds": 1808.861,
+        "sum_seconds": 1808.844,
+        "spans": 1
+      },
+      "scoring": {
+        "wall_seconds": 1.089,
+        "sum_seconds": 1.084,
+        "spans": 1
+      },
+      "explanation": {
+        "wall_seconds": 592.81,
+        "sum_seconds": 592.793,
+        "spans": 1
+      },
+      "validation": {
+        "wall_seconds": 279.393,
+        "sum_seconds": 279.377,
+        "spans": 1
+      }
+    },
+    "bottleneck": {
+      "name": "Agent 5 - Disclosure-Consistency Agent",
+      "seconds": 1808.844
+    },
+    "custom_timers": [],
+    "telemetry_chart_seconds": 16.8725
+  },
+  "agents": {
+    "agent1": {
+      "label": "BRSR extraction (A1)",
+      "status": "completed",
+      "seconds": 612.2088,
+      "start": 6.536,
+      "end": 618.7448,
+      "rss_mb_at_end": 90.85,
+      "steps": 229,
+      "summary": "all companies extracted, corroborated and audited; files written",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 45,
+      "judge_calls": 45,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 587.303,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 229,
+        "guardrail": 0
+      }
+    },
+    "agent2": {
+      "label": "CPCB / air quality (A2)",
+      "status": "completed",
+      "seconds": 29.1686,
+      "start": 6.5366,
+      "end": 35.7052,
+      "rss_mb_at_end": 233.75,
+      "steps": 49,
+      "summary": "46/46 companies have an environmental score",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 1,
+      "judge_calls": 1,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 11.501,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 49,
+        "guardrail": 0
+      }
+    },
+    "agent3": {
+      "label": "News sentiment (A3)",
+      "status": "completed",
+      "seconds": 1196.1992,
+      "start": 6.5373,
+      "end": 1202.7365,
+      "rss_mb_at_end": 68.21,
+      "steps": 5,
+      "summary": "news sentiment written with reliability and shrinkage",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 169,
+      "judge_calls": 169,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 1190.389,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 5,
+        "guardrail": 0
+      }
+    },
+    "agent4": {
+      "label": "Financial / market (A4)",
+      "status": "completed",
+      "seconds": 13.4381,
+      "start": 6.5381,
+      "end": 19.9762,
+      "rss_mb_at_end": 203.44,
+      "steps": 2,
+      "summary": "46/46 companies have market data",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 2,
+        "guardrail": 0
+      }
+    },
+    "agent5": {
+      "label": "Greenwashing consistency (A5)",
+      "status": "completed",
+      "seconds": 1808.8606,
+      "start": 1202.743,
+      "end": 3011.6036,
+      "rss_mb_at_end": 62.92,
+      "steps": 321,
+      "summary": "227 claims investigated for 46 companies",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 96,
+      "judge_calls": 219,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 1803.183,
+      "budget_reason": "time budget",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 321,
+        "guardrail": 0
+      }
+    },
+    "agent6": {
+      "label": "Aggregation / scoring (A6)",
+      "status": "completed",
+      "seconds": 1.0894,
+      "start": 3011.6083,
+      "end": 3012.6977,
+      "rss_mb_at_end": 72.38,
+      "steps": 48,
+      "summary": "46 companies scored or withheld",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 48,
+        "guardrail": 0
+      }
+    },
+    "agent7": {
+      "label": "Explainability (A7)",
+      "status": "completed",
+      "seconds": 592.8098,
+      "start": 3012.6998,
+      "end": 3605.5097,
+      "rss_mb_at_end": 65.66,
+      "steps": 94,
+      "summary": "46 explanations (5 LLM-written, verified)",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 94,
+        "guardrail": 0
+      }
+    },
+    "agent8": {
+      "label": "Validation (A8)",
+      "status": "completed",
+      "seconds": 279.3921,
+      "start": 3605.5134,
+      "end": 3884.9055,
+      "rss_mb_at_end": 62.34,
+      "steps": 10,
+      "summary": "validation_summary.json written",
+      "error": null,
+      "llm_mode": true,
+      "llm_planning_calls": 1,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 7,
+      "judge_calls": 7,
+      "llm_planning_seconds": 9.219,
+      "llm_judging_seconds": 251.507,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 9,
+        "guardrail": 1
+      }
+    }
+  },
+  "fetches": [
+    {
+      "name": "news:Tata Consultancy Services",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.684,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:PERSISTENT.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 1.002,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MPHASIS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 1.046,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TECHM.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 1.09,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:HCLTECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 1.11,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TCS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 1.154,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:INFY.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 1.158,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Infosys",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.154,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:COFORGE.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.098,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:WIPRO.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 1.148,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:LTTS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.099,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TATAELXSI.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.166,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Wipro",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.151,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:KPITTECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.159,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "air_quality:cpcb",
+      "stage": "acquisition",
+      "source": "data.gov.in CPCB cache",
+      "status": "success",
+      "seconds": 0.137,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ZENSARTECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.136,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:CYIENT.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.215,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:OFSS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.229,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:HCL Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.073,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:BSOFT.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.249,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TATATECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.164,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:NEWGEN.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.166,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:HAPPSTMNDS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.219,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SONATSOFTW.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.344,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:INTELLECT.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.305,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Tech Mahindra",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.379,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TANLA.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.578,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ROUTE.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.518,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:RATEGAIN.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.551,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:LTIMindtree",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.155,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:DATAMATICS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.356,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ECLERX.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.393,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SONACOMS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.226,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MASTEK.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.258,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Mphasis",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.061,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:NIITLTD.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.08,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:AFFLE.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.09,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MPSLTD.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.071,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SUBEXLTD.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.082,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ETERNAL.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.086,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Persistent Systems",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.064,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SIS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.095,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:PAYTM.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.088,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:HGS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.25,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Coforge",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.058,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:DELHIVERY.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.1,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:NAZARA.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.078,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:INDUSTOWER.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.059,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TATACOMM.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.118,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:POLICYBZR.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.171,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:L&T Technology Services",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.06,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TEJASNET.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.088,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:BHARTIARTL.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.122,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:REDINGTON.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.084,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TITAN.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.079,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MAZDOCK.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.084,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Tata Elxsi",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.065,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Oracle Financial Services Software",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.038,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:KPIT Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.036,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Cyient",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.061,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Birlasoft",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.042,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Zensar Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.056,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Tata Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.049,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Happiest Minds Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.067,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Sonata Software",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.041,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Newgen Software Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.072,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Tanla Platforms",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.041,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Intellect Design Arena",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.058,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Route Mobile",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.071,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:RateGain Travel Technologies",
+      "stage": "acquisition",
+      "source": "Bing News RSS(cache)",
+      "status": "success",
+      "seconds": 0.037,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:eClerx Services",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.042,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Datamatics Global Services",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.021,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Mastek",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.041,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Sona BLW Precision Forgings",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.058,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Hinduja Global Solutions",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.03,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:NIIT",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.036,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Affle India",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.016,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:MPS",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.035,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Subex",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.022,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Security and Intelligence Services",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.038,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Eternal (formerly Zomato)",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.058,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:One 97 Communications",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.037,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:PB Fintech",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.056,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Delhivery",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.031,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Nazara Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.042,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Tata Communications",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.027,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Indus Towers",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.034,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Bharti Airtel",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.045,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Tejas Networks",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.04,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Redington",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.05,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Mazagon Dock Shipbuilders",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.046,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Titan Company",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.052,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:LTIM.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 13.266,
+      "fallback_used": false,
+      "error": null
+    }
+  ],
+  "resources": {
+    "peak_rss_mb": 233.79,
+    "start_rss_mb": 21.53,
+    "end_rss_mb": 75.08,
+    "samples": 47759,
+    "method": "psutil"
+  },
+  "calls": {
+    "llm": {
+      "calls": 396,
+      "seconds": 4450.9301,
+      "failed": 1,
+      "judge_requests": 388,
+      "by_kind": {
+        "healthcheck": {
+          "calls": 1,
+          "seconds": 6.5348,
+          "failed": 0
+        },
+        "judge": {
+          "calls": 388,
+          "seconds": 3843.8358,
+          "failed": 1
+        },
+        "narration": {
+          "calls": 6,
+          "seconds": 591.3411,
+          "failed": 0
+        },
+        "decide": {
+          "calls": 1,
+          "seconds": 9.2184,
+          "failed": 0
+        }
+      },
+      "timeline": [
+        {
+          "kind": "healthcheck",
+          "start": 0.0001,
+          "seconds": 6.5348,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 11.3601,
+          "seconds": 8.2165,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 19.5771,
+          "seconds": 5.602,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 20.4695,
+          "seconds": 11.5005,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 25.211,
+          "seconds": 12.657,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 28.8016,
+          "seconds": 21.2039,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 37.8693,
+          "seconds": 17.2289,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 50.0056,
+          "seconds": 12.2989,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 55.101,
+          "seconds": 11.3229,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 62.4278,
+          "seconds": 9.8367,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 66.4253,
+          "seconds": 10.6845,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 72.2853,
+          "seconds": 12.3271,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 77.112,
+          "seconds": 12.942,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 84.6125,
+          "seconds": 9.9456,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 90.0555,
+          "seconds": 8.7419,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 94.5949,
+          "seconds": 8.2769,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 98.7995,
+          "seconds": 10.6394,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 103.0248,
+          "seconds": 10.5212,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 109.439,
+          "seconds": 8.2867,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 113.8898,
+          "seconds": 11.1282,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 117.727,
+          "seconds": 11.4217,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 125.0611,
+          "seconds": 9.7862,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 129.1506,
+          "seconds": 9.9291,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 134.8474,
+          "seconds": 9.7653,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 139.0814,
+          "seconds": 10.2174,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 144.7191,
+          "seconds": 11.3439,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 149.303,
+          "seconds": 11.4173,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 156.0821,
+          "seconds": 13.6728,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 160.7216,
+          "seconds": 13.7701,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 169.8078,
+          "seconds": 9.2283,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 174.4934,
+          "seconds": 8.7575,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 179.0812,
+          "seconds": 7.2188,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 183.2536,
+          "seconds": 7.455,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 186.3403,
+          "seconds": 8.6614,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 190.7113,
+          "seconds": 9.2539,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 195.0355,
+          "seconds": 11.4104,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 199.9654,
+          "seconds": 11.0766,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 206.4461,
+          "seconds": 11.6979,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 211.044,
+          "seconds": 12.4045,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 218.1614,
+          "seconds": 8.9362,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 223.4512,
+          "seconds": 8.9824,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 227.1177,
+          "seconds": 10.5261,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 232.4338,
+          "seconds": 9.3349,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 237.6467,
+          "seconds": 10.5186,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 241.7702,
+          "seconds": 12.3905,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 248.2062,
+          "seconds": 13.5554,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 254.161,
+          "seconds": 12.8011,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 261.7617,
+          "seconds": 12.1795,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 266.9693,
+          "seconds": 11.0841,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 273.9592,
+          "seconds": 7.7166,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 278.0557,
+          "seconds": 8.2697,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 281.6887,
+          "seconds": 8.6887,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 286.3256,
+          "seconds": 8.5729,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 290.3924,
+          "seconds": 8.9125,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 294.9003,
+          "seconds": 8.3238,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 299.3217,
+          "seconds": 7.2495,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 303.2254,
+          "seconds": 7.5362,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 306.586,
+          "seconds": 9.279,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 310.7649,
+          "seconds": 10.0816,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 315.8666,
+          "seconds": 10.3191,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 320.848,
+          "seconds": 10.3636,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 326.2625,
+          "seconds": 15.3712,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 331.2133,
+          "seconds": 16.1414,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 341.6475,
+          "seconds": 10.3124,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 347.356,
+          "seconds": 9.1153,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 351.9694,
+          "seconds": 10.5472,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 356.473,
+          "seconds": 11.3215,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 362.5191,
+          "seconds": 8.4719,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 367.7979,
+          "seconds": 7.3239,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 370.9923,
+          "seconds": 10.1412,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 375.1283,
+          "seconds": 11.2768,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 381.1927,
+          "seconds": 11.6106,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 386.4168,
+          "seconds": 10.3794,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 392.836,
+          "seconds": 7.2916,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 396.8015,
+          "seconds": 8.5463,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 400.1295,
+          "seconds": 11.5099,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 405.3496,
+          "seconds": 10.8587,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 411.6448,
+          "seconds": 9.4434,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 416.2098,
+          "seconds": 9.7219,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 421.1282,
+          "seconds": 10.2362,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 425.9332,
+          "seconds": 10.2638,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 431.3717,
+          "seconds": 12.972,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 436.1995,
+          "seconds": 12.978,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 444.3438,
+          "seconds": 11.736,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 449.18,
+          "seconds": 11.635,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 456.0976,
+          "seconds": 10.9351,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 460.8197,
+          "seconds": 10.4758,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 467.0601,
+          "seconds": 12.3011,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 471.2987,
+          "seconds": 12.3678,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 479.3632,
+          "seconds": 9.4866,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 483.6784,
+          "seconds": 9.7603,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 488.8513,
+          "seconds": 10.8923,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 493.4423,
+          "seconds": 11.2474,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 499.7484,
+          "seconds": 7.902,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 504.6944,
+          "seconds": 7.9175,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 507.7126,
+          "seconds": 9.9405,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 512.6121,
+          "seconds": 9.428,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 517.9804,
+          "seconds": 8.7834,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 522.0418,
+          "seconds": 9.5099,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 527.0536,
+          "seconds": 11.625,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 531.5535,
+          "seconds": 12.7985,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 538.7312,
+          "seconds": 14.6572,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 544.3534,
+          "seconds": 13.1946,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 553.3885,
+          "seconds": 8.6159,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 557.5495,
+          "seconds": 8.7958,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 562.0277,
+          "seconds": 12.7818,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 566.3469,
+          "seconds": 13.2129,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 574.8449,
+          "seconds": 8.3269,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 579.5599,
+          "seconds": 7.9334,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 583.1809,
+          "seconds": 8.1988,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 587.4946,
+          "seconds": 7.8796,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 591.3822,
+          "seconds": 9.4892,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 595.3744,
+          "seconds": 9.5454,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 600.876,
+          "seconds": 9.8305,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 604.9231,
+          "seconds": 9.6039,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 610.7418,
+          "seconds": 7.6797,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 614.5282,
+          "seconds": 7.85,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 622.3791,
+          "seconds": 4.781,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 627.1602,
+          "seconds": 4.4651,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 631.6284,
+          "seconds": 4.742,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 636.3731,
+          "seconds": 4.0901,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 640.4643,
+          "seconds": 4.4022,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 644.8675,
+          "seconds": 4.4664,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 649.334,
+          "seconds": 4.0058,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 653.3409,
+          "seconds": 3.9659,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 657.3141,
+          "seconds": 3.854,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 661.1711,
+          "seconds": 3.9557,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 665.1299,
+          "seconds": 4.4447,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 669.5757,
+          "seconds": 3.9568,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 673.5476,
+          "seconds": 4.6922,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 678.2407,
+          "seconds": 4.8798,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 683.142,
+          "seconds": 4.2743,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 687.4209,
+          "seconds": 4.4919,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 691.9251,
+          "seconds": 3.8288,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 695.7674,
+          "seconds": 3.5801,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 699.3511,
+          "seconds": 4.1404,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 703.5119,
+          "seconds": 4.8831,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 708.3983,
+          "seconds": 4.1006,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 712.5078,
+          "seconds": 4.0095,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 716.5236,
+          "seconds": 6.0179,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 722.5427,
+          "seconds": 6.1042,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 728.6478,
+          "seconds": 3.3909,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 732.044,
+          "seconds": 4.5852,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 736.6342,
+          "seconds": 4.6663,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 741.3093,
+          "seconds": 3.9404,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 745.2525,
+          "seconds": 4.4151,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 749.6695,
+          "seconds": 4.3301,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 754.0008,
+          "seconds": 3.6204,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 757.6249,
+          "seconds": 3.7147,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 761.3414,
+          "seconds": 5.0531,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 766.3955,
+          "seconds": 4.5429,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 770.9393,
+          "seconds": 5.2635,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 776.2039,
+          "seconds": 3.9306,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 780.136,
+          "seconds": 5.2119,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 785.3489,
+          "seconds": 4.8595,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 790.2094,
+          "seconds": 4.1262,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 794.3365,
+          "seconds": 3.7506,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 798.0882,
+          "seconds": 4.716,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 802.8053,
+          "seconds": 4.3681,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 807.1748,
+          "seconds": 5.4188,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 812.5937,
+          "seconds": 5.0054,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 817.6008,
+          "seconds": 3.5929,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 821.1947,
+          "seconds": 4.8405,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 826.0372,
+          "seconds": 3.8712,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 829.9101,
+          "seconds": 5.5846,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 835.4956,
+          "seconds": 4.1072,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 839.6041,
+          "seconds": 4.1996,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 843.8051,
+          "seconds": 3.7168,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 847.5227,
+          "seconds": 3.9905,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 851.5141,
+          "seconds": 4.3574,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 855.8723,
+          "seconds": 3.7627,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 859.6363,
+          "seconds": 4.464,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 864.1015,
+          "seconds": 4.2195,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 868.3222,
+          "seconds": 5.3291,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 873.6522,
+          "seconds": 4.0776,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 877.7307,
+          "seconds": 3.4412,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 881.1729,
+          "seconds": 3.7811,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 884.9567,
+          "seconds": 4.3139,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 889.2717,
+          "seconds": 3.7398,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 893.0127,
+          "seconds": 4.7505,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 897.7639,
+          "seconds": 3.4926,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 901.2576,
+          "seconds": 4.4783,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 905.7368,
+          "seconds": 4.1144,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 909.8514,
+          "seconds": 4.2114,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 914.0639,
+          "seconds": 5.5825,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 919.6465,
+          "seconds": 5.0381,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 924.6855,
+          "seconds": 4.1341,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 928.8211,
+          "seconds": 3.6778,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 932.5,
+          "seconds": 3.8403,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 936.3415,
+          "seconds": 3.3755,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 939.7179,
+          "seconds": 4.1622,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 943.8815,
+          "seconds": 3.8396,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 947.7224,
+          "seconds": 3.9311,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 951.6543,
+          "seconds": 3.8576,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 955.5129,
+          "seconds": 3.4,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 958.915,
+          "seconds": 4.269,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 963.1852,
+          "seconds": 3.6347,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 966.8214,
+          "seconds": 4.3527,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 971.1755,
+          "seconds": 4.8665,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 976.0466,
+          "seconds": 4.9161,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 980.9726,
+          "seconds": 3.4993,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 984.4728,
+          "seconds": 4.0799,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 988.5545,
+          "seconds": 4.333,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 992.8877,
+          "seconds": 5.3828,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 998.2821,
+          "seconds": 3.5902,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1001.8804,
+          "seconds": 4.7447,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1006.6264,
+          "seconds": 4.1308,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1010.7606,
+          "seconds": 5.9517,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1016.7244,
+          "seconds": 4.201,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1020.9264,
+          "seconds": 4.0503,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1024.9807,
+          "seconds": 4.5279,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1029.5096,
+          "seconds": 3.8644,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1033.3793,
+          "seconds": 5.5778,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1038.959,
+          "seconds": 4.1759,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1043.1385,
+          "seconds": 4.9352,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1048.0753,
+          "seconds": 4.2933,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1052.3699,
+          "seconds": 4.3071,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1056.6779,
+          "seconds": 4.5307,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1061.2101,
+          "seconds": 4.1252,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1065.3364,
+          "seconds": 5.4988,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1070.8354,
+          "seconds": 4.9133,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1075.7553,
+          "seconds": 4.3767,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1080.1331,
+          "seconds": 5.3361,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1085.4705,
+          "seconds": 4.8449,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1090.3168,
+          "seconds": 5.061,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1095.3789,
+          "seconds": 4.743,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1100.1221,
+          "seconds": 4.3354,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1104.4585,
+          "seconds": 5.1933,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1109.653,
+          "seconds": 5.2799,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1114.9341,
+          "seconds": 5.0481,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1119.9823,
+          "seconds": 5.1578,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1125.1409,
+          "seconds": 5.269,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1130.411,
+          "seconds": 4.3551,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1134.769,
+          "seconds": 5.2118,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1139.9822,
+          "seconds": 4.9152,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1144.8984,
+          "seconds": 4.3969,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1149.2978,
+          "seconds": 5.3504,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1154.6526,
+          "seconds": 5.1607,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1159.82,
+          "seconds": 5.1664,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1164.9903,
+          "seconds": 5.5519,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1170.5432,
+          "seconds": 4.8152,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1175.3647,
+          "seconds": 5.0179,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1180.387,
+          "seconds": 5.7143,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1186.1102,
+          "seconds": 4.1915,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1190.3029,
+          "seconds": 6.153,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1196.4561,
+          "seconds": 5.8062,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1205.006,
+          "seconds": 12.1896,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1217.2019,
+          "seconds": 11.2925,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1228.4995,
+          "seconds": 11.3673,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1239.8707,
+          "seconds": 11.2728,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1251.1492,
+          "seconds": 14.0123,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1265.1745,
+          "seconds": 7.7644,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1272.945,
+          "seconds": 13.122,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1286.0731,
+          "seconds": 9.6106,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1295.6891,
+          "seconds": 10.1376,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1305.8327,
+          "seconds": 11.7226,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1317.5613,
+          "seconds": 11.7893,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1329.355,
+          "seconds": 10.8626,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1340.2221,
+          "seconds": 9.4839,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1349.7117,
+          "seconds": 10.8198,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1360.5361,
+          "seconds": 12.5683,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1373.108,
+          "seconds": 13.8464,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1386.9546,
+          "seconds": 9.7666,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1396.7275,
+          "seconds": 11.0186,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1407.7518,
+          "seconds": 11.8164,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1419.5739,
+          "seconds": 10.7262,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1430.3063,
+          "seconds": 11.3578,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1441.6644,
+          "seconds": 7.093,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1448.7624,
+          "seconds": 12.1866,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1460.9552,
+          "seconds": 10.9264,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1471.886,
+          "seconds": 9.3407,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1481.2308,
+          "seconds": 9.2899,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1490.5255,
+          "seconds": 10.9838,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1501.5156,
+          "seconds": 11.2471,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1512.7682,
+          "seconds": 10.1215,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1522.8958,
+          "seconds": 10.6963,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1533.5962,
+          "seconds": 8.9277,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1542.5305,
+          "seconds": 13.0475,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1555.5781,
+          "seconds": 10.3579,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1565.942,
+          "seconds": 10.8316,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1576.7799,
+          "seconds": 12.6251,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1589.4051,
+          "seconds": 8.5358,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1597.9454,
+          "seconds": 12.4879,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1610.4369,
+          "seconds": 15.4724,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1625.9094,
+          "seconds": 12.0604,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1637.9765,
+          "seconds": 10.081,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1648.0576,
+          "seconds": 10.6521,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1658.719,
+          "seconds": 10.9476,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1669.6718,
+          "seconds": 15.3572,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1685.0291,
+          "seconds": 9.1937,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1694.2344,
+          "seconds": 11.8481,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1706.1093,
+          "seconds": 11.1872,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1717.3026,
+          "seconds": 10.618,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1727.9285,
+          "seconds": 12.9238,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1740.8575,
+          "seconds": 14.0947,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1754.9577,
+          "seconds": 12.0643,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1767.0307,
+          "seconds": 9.8005,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1776.838,
+          "seconds": 12.3367,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1789.1797,
+          "seconds": 10.8504,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1800.0302,
+          "seconds": 8.4818,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1808.5159,
+          "seconds": 9.6994,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1818.2154,
+          "seconds": 9.6167,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1827.8379,
+          "seconds": 12.0481,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1839.8958,
+          "seconds": 9.9522,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1849.8578,
+          "seconds": 11.6458,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1861.5083,
+          "seconds": 11.1521,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1872.6605,
+          "seconds": 8.5914,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1881.2594,
+          "seconds": 11.1711,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1892.4369,
+          "seconds": 10.7381,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1903.1817,
+          "seconds": 9.9079,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1913.0897,
+          "seconds": 8.661,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1921.7557,
+          "seconds": 8.9909,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1930.7468,
+          "seconds": 7.3997,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1938.1518,
+          "seconds": 11.8453,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1949.9972,
+          "seconds": 7.0505,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1957.053,
+          "seconds": 10.786,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1967.8391,
+          "seconds": 7.7026,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1975.5462,
+          "seconds": 12.62,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1988.1663,
+          "seconds": 8.7542,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 1996.9267,
+          "seconds": 10.1429,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2007.0698,
+          "seconds": 7.9256,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2015.0019,
+          "seconds": 9.8197,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2024.8217,
+          "seconds": 7.0621,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2031.8873,
+          "seconds": 12.2048,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2044.0922,
+          "seconds": 9.1967,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2053.2937,
+          "seconds": 9.2851,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2062.5789,
+          "seconds": 9.0812,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2071.6638,
+          "seconds": 7.5753,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2079.243,
+          "seconds": 9.4588,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2088.7076,
+          "seconds": 10.2106,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2098.9185,
+          "seconds": 10.4311,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2109.3631,
+          "seconds": 9.8091,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2119.1768,
+          "seconds": 10.2628,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2129.4397,
+          "seconds": 8.4477,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2137.8917,
+          "seconds": 9.2771,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2147.1728,
+          "seconds": 8.9584,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2156.139,
+          "seconds": 16.6157,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2172.7549,
+          "seconds": 11.9667,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2184.7259,
+          "seconds": 7.674,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2192.4037,
+          "seconds": 11.5741,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2203.9779,
+          "seconds": 7.4283,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2211.4104,
+          "seconds": 9.7356,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2221.1461,
+          "seconds": 8.7334,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2229.8835,
+          "seconds": 12.2482,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2242.1318,
+          "seconds": 11.025,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2253.1612,
+          "seconds": 9.7088,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2262.8746,
+          "seconds": 8.4137,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2271.2884,
+          "seconds": 8.8422,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2280.1348,
+          "seconds": 10.9126,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2291.0475,
+          "seconds": 7.1102,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2298.1617,
+          "seconds": 10.245,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2308.4154,
+          "seconds": 398.8612,
+          "ok": false
+        },
+        {
+          "kind": "judge",
+          "start": 2707.4518,
+          "seconds": 13.2459,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2720.6979,
+          "seconds": 9.2343,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2729.9379,
+          "seconds": 8.8545,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2738.7969,
+          "seconds": 13.9691,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2752.7692,
+          "seconds": 11.5079,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2764.2772,
+          "seconds": 6.9825,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2771.2686,
+          "seconds": 9.907,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2781.1757,
+          "seconds": 9.214,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2790.3934,
+          "seconds": 9.4979,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2799.8914,
+          "seconds": 9.6336,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2809.5294,
+          "seconds": 10.2475,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2819.7771,
+          "seconds": 6.4253,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2826.2064,
+          "seconds": 11.9031,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2838.1125,
+          "seconds": 18.8543,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2856.9669,
+          "seconds": 7.938,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2864.9099,
+          "seconds": 13.162,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2878.072,
+          "seconds": 9.4566,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2887.5332,
+          "seconds": 14.295,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2901.8283,
+          "seconds": 9.0888,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2910.9211,
+          "seconds": 12.4972,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2923.4184,
+          "seconds": 10.5355,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2933.9595,
+          "seconds": 9.1934,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2943.1566,
+          "seconds": 11.2418,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2954.3985,
+          "seconds": 8.4349,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2962.8381,
+          "seconds": 13.7251,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2976.5668,
+          "seconds": 11.7585,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 2988.3286,
+          "seconds": 11.7593,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3000.0879,
+          "seconds": 8.8099,
+          "ok": true
+        },
+        {
+          "kind": "narration",
+          "start": 3012.8626,
+          "seconds": 430.2706,
+          "ok": true
+        },
+        {
+          "kind": "narration",
+          "start": 3443.1514,
+          "seconds": 34.7284,
+          "ok": true
+        },
+        {
+          "kind": "narration",
+          "start": 3477.8971,
+          "seconds": 33.7842,
+          "ok": true
+        },
+        {
+          "kind": "narration",
+          "start": 3511.699,
+          "seconds": 33.1755,
+          "ok": true
+        },
+        {
+          "kind": "narration",
+          "start": 3544.8754,
+          "seconds": 23.7969,
+          "ok": true
+        },
+        {
+          "kind": "narration",
+          "start": 3568.6862,
+          "seconds": 35.5855,
+          "ok": true
+        },
+        {
+          "kind": "decide",
+          "start": 3605.5193,
+          "seconds": 9.2184,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3633.3561,
+          "seconds": 22.9217,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3656.2783,
+          "seconds": 14.8295,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3671.1086,
+          "seconds": 21.4473,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3692.5561,
+          "seconds": 15.3304,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3707.8871,
+          "seconds": 12.2444,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3720.1319,
+          "seconds": 9.7926,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3729.9249,
+          "seconds": 38.9911,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3768.9178,
+          "seconds": 102.5445,
+          "ok": true
+        },
+        {
+          "kind": "judge",
+          "start": 3871.4626,
+          "seconds": 13.4033,
+          "ok": true
+        }
+      ]
+    },
+    "http": {
+      "requests": 0,
+      "seconds": 0,
+      "failed": 0,
+      "by_host": {}
+    },
+    "data_fetches": {
+      "total": 93,
+      "fallbacks": 0,
+      "failed": 0
+    },
+    "llm_usage": {
+      "verdicts": {
+        "llm": 95,
+        "rule": 131,
+        "rule_fallback": 1,
+        "total": 227
+      },
+      "narrations": {
+        "llm": 5,
+        "template": 41,
+        "total": 46
+      },
+      "judge_calls": 219,
+      "judge_seconds": 1803.192,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": true
+    },
+    "planner_usage": {
+      "llm_planning_calls": 1,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 318,
+      "llm_planning_seconds": 9.219,
+      "llm_judging_seconds": 3843.883
+    }
+  },
+  "results": {
+    "available": true,
+    "scores": {
+      "companies": 46,
+      "scored": 46,
+      "master": 63.4511,
+      "base": 66.382,
+      "environmental": 56.8393,
+      "social": 64.5798,
+      "governance": 77.392,
+      "live_adjustment": -2.9315,
+      "trust_10": 6.3715,
+      "evidence_confidence": 0.9228,
+      "quality_gate": {
+        "Pass": 45,
+        "Partial": 1
+      },
+      "risk_level": {
+        "Medium": 37,
+        "Low": 9
+      },
+      "score_basis": "BRSR + live signals (dynamic)"
+    },
+    "by_company": {
+      "TCS": {
+        "master": 72.17,
+        "base": 75.55,
+        "environmental": 74.1,
+        "social": 63.44,
+        "governance": 88.72,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "INFY": {
+        "master": 76.45,
+        "base": 80.78,
+        "environmental": 80.44,
+        "social": 69.65,
+        "governance": 91.9,
+        "trust_10": 8.12,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.875
+      },
+      "WIPRO": {
+        "master": 70.96,
+        "base": 74.76,
+        "environmental": 69.6,
+        "social": 62.51,
+        "governance": 91.66,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "HCLTECH": {
+        "master": 71.98,
+        "base": 76.45,
+        "environmental": 71.78,
+        "social": 62.8,
+        "governance": 94.23,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.918,
+        "inconsistency_risk": 3.75
+      },
+      "TECHM": {
+        "master": 71.29,
+        "base": 73.34,
+        "environmental": 66.53,
+        "social": 71.28,
+        "governance": 81.95,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "LTIM": {
+        "master": 73.79,
+        "base": 75.74,
+        "environmental": 77.99,
+        "social": 65.08,
+        "governance": 83.89,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "MPHASIS": {
+        "master": 69.16,
+        "base": 71.17,
+        "environmental": 69.63,
+        "social": 65.68,
+        "governance": 77.99,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 4.5
+      },
+      "PERSISTENT": {
+        "master": 74.38,
+        "base": 80.86,
+        "environmental": 85.17,
+        "social": 68.56,
+        "governance": 88.61,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 3.75
+      },
+      "COFORGE": {
+        "master": 63.56,
+        "base": 68.22,
+        "environmental": 60.4,
+        "social": 67.2,
+        "governance": 76.8,
+        "trust_10": 6.15,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.854
+      },
+      "LTTS": {
+        "master": 61.9,
+        "base": 66.17,
+        "environmental": 56.38,
+        "social": 61.32,
+        "governance": 80.36,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "TATAELXSI": {
+        "master": 66.69,
+        "base": 70.0,
+        "environmental": 64.22,
+        "social": 70.51,
+        "governance": 75.1,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.75
+      },
+      "OFSS": {
+        "master": 66.62,
+        "base": 70.2,
+        "environmental": 64.13,
+        "social": 67.1,
+        "governance": 79.11,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "KPITTECH": {
+        "master": 63.9,
+        "base": 68.78,
+        "environmental": 71.7,
+        "social": 69.71,
+        "governance": 65.03,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 4.5
+      },
+      "CYIENT": {
+        "master": 59.93,
+        "base": 62.39,
+        "environmental": 51.91,
+        "social": 66.07,
+        "governance": 68.98,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "BSOFT": {
+        "master": 64.43,
+        "base": 70.16,
+        "environmental": 62.28,
+        "social": 65.19,
+        "governance": 82.63,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "ZENSARTECH": {
+        "master": 73.68,
+        "base": 78.08,
+        "environmental": 72.06,
+        "social": 74.76,
+        "governance": 87.15,
+        "trust_10": 7.94,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.125
+      },
+      "TATATECH": {
+        "master": 61.13,
+        "base": 66.16,
+        "environmental": 44.87,
+        "social": 67.14,
+        "governance": 85.86,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "HAPPSTMNDS": {
+        "master": 59.65,
+        "base": 60.5,
+        "environmental": 43.8,
+        "social": 66.92,
+        "governance": 70.47,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "SONATSOFTW": {
+        "master": 66.81,
+        "base": 70.28,
+        "environmental": 70.48,
+        "social": 73.91,
+        "governance": 66.57,
+        "trust_10": 8.5,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.5
+      },
+      "NEWGEN": {
+        "master": 61.8,
+        "base": 62.99,
+        "environmental": 52.67,
+        "social": 67.13,
+        "governance": 68.98,
+        "trust_10": 5.96,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 4.042
+      },
+      "TANLA": {
+        "master": 64.93,
+        "base": 68.28,
+        "environmental": 59.33,
+        "social": 58.63,
+        "governance": 86.32,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.0
+      },
+      "INTELLECT": {
+        "master": 62.81,
+        "base": 66.7,
+        "environmental": 64.26,
+        "social": 67.36,
+        "governance": 68.42,
+        "trust_10": 6.06,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.938
+      },
+      "ROUTE": {
+        "master": 60.61,
+        "base": 62.59,
+        "environmental": 55.31,
+        "social": 58.01,
+        "governance": 74.12,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "RATEGAIN": {
+        "master": 58.27,
+        "base": 61.81,
+        "environmental": 56.49,
+        "social": 59.5,
+        "governance": 69.23,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "ECLERX": {
+        "master": 67.95,
+        "base": 69.95,
+        "environmental": 66.03,
+        "social": 66.92,
+        "governance": 76.7,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "DATAMATICS": {
+        "master": 62.58,
+        "base": 64.13,
+        "environmental": 46.12,
+        "social": 71.96,
+        "governance": 74.01,
+        "trust_10": 5.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 5.0
+      },
+      "MASTEK": {
+        "master": 60.88,
+        "base": 64.13,
+        "environmental": 60.35,
+        "social": 72.13,
+        "governance": 60.04,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.75
+      },
+      "SONACOMS": {
+        "master": 62.46,
+        "base": 66.4,
+        "environmental": 50.78,
+        "social": 65.27,
+        "governance": 82.67,
+        "trust_10": 3.5,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 6.5
+      },
+      "HGS": {
+        "master": 60.03,
+        "base": 61.98,
+        "environmental": 35.6,
+        "social": 79.77,
+        "governance": 70.31,
+        "trust_10": 7.75,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.5
+      },
+      "NIITLTD": {
+        "master": 51.61,
+        "base": 54.81,
+        "environmental": 38.63,
+        "social": 65.71,
+        "governance": 59.94,
+        "trust_10": 7.38,
+        "evidence_confidence": 0.927,
+        "inconsistency_risk": 2.625
+      },
+      "AFFLE": {
+        "master": 54.94,
+        "base": 55.86,
+        "environmental": 35.91,
+        "social": 56.54,
+        "governance": 74.56,
+        "trust_10": 7.75,
+        "evidence_confidence": 0.926,
+        "inconsistency_risk": 1.5
+      },
+      "MPSLTD": {
+        "master": 54.59,
+        "base": 57.51,
+        "environmental": 38.65,
+        "social": 58.15,
+        "governance": 75.21,
+        "trust_10": 3.88,
+        "evidence_confidence": 0.926,
+        "inconsistency_risk": 6.125
+      },
+      "SUBEXLTD": {
+        "master": 52.7,
+        "base": 54.85,
+        "environmental": 48.84,
+        "social": 58.39,
+        "governance": 57.25,
+        "trust_10": 6.12,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 3.875
+      },
+      "SIS": {
+        "master": 56.68,
+        "base": 57.98,
+        "environmental": 46.18,
+        "social": 54.17,
+        "governance": 73.12,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 4.5
+      },
+      "ZOMATO": {
+        "master": 71.01,
+        "base": 76.23,
+        "environmental": 74.06,
+        "social": 64.36,
+        "governance": 89.86,
+        "trust_10": 3.77,
+        "evidence_confidence": 0.921,
+        "inconsistency_risk": 6.229
+      },
+      "PAYTM": {
+        "master": 67.2,
+        "base": 69.97,
+        "environmental": 59.58,
+        "social": 62.33,
+        "governance": 87.45,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "POLICYBZR": {
+        "master": 65.21,
+        "base": 68.79,
+        "environmental": 54.73,
+        "social": 58.71,
+        "governance": 92.22,
+        "trust_10": 6.06,
+        "evidence_confidence": 0.92,
+        "inconsistency_risk": 3.938
+      },
+      "DELHIVERY": {
+        "master": 55.3,
+        "base": 58.86,
+        "environmental": 41.81,
+        "social": 58.04,
+        "governance": 76.22,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 4.5
+      },
+      "NAZARA": {
+        "master": 50.35,
+        "base": 50.01,
+        "environmental": 22.76,
+        "social": 52.15,
+        "governance": 74.37,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.927,
+        "inconsistency_risk": 4.5
+      },
+      "TATACOMM": {
+        "master": 63.51,
+        "base": 65.91,
+        "environmental": 54.98,
+        "social": 55.68,
+        "governance": 86.46,
+        "trust_10": 6.06,
+        "evidence_confidence": 0.92,
+        "inconsistency_risk": 3.938
+      },
+      "INDUSTOWER": {
+        "master": 59.12,
+        "base": 62.24,
+        "environmental": 42.74,
+        "social": 66.26,
+        "governance": 77.28,
+        "trust_10": 7.12,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 2.75
+      },
+      "BHARTIARTL": {
+        "master": 65.96,
+        "base": 68.44,
+        "environmental": 54.52,
+        "social": 61.79,
+        "governance": 88.4,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "TEJASNET": {
+        "master": 51.05,
+        "base": 51.79,
+        "environmental": 37.35,
+        "social": 57.0,
+        "governance": 60.75,
+        "trust_10": 5.02,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 4.979
+      },
+      "REDINGTON": {
+        "master": 65.6,
+        "base": 66.8,
+        "environmental": 71.99,
+        "social": 53.92,
+        "governance": 74.25,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.0
+      },
+      "MAZDOCK": {
+        "master": 57.33,
+        "base": 58.01,
+        "environmental": 41.02,
+        "social": 69.13,
+        "governance": 63.72,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.75
+      },
+      "TITAN": {
+        "master": 65.79,
+        "base": 66.96,
+        "environmental": 46.45,
+        "social": 72.83,
+        "governance": 81.16,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.75
+      }
+    },
+    "contributions": {
+      "method": "master = (1-W)*BRSR + (1-W)*wt*Trust*10 + sum(live weight * live score * 10); exact additive split",
+      "companies": 46,
+      "master_mean": 63.45,
+      "residual_mean": 0.0006,
+      "items": [
+        {
+          "agent": "agent1",
+          "label": "BRSR extraction (A1)",
+          "points": 49.864,
+          "share": 0.7859,
+          "nominal_weight": 0.7469
+        },
+        {
+          "agent": "agent5",
+          "label": "Greenwashing consistency (A5)",
+          "points": 8.402,
+          "share": 0.1324,
+          "nominal_weight": 0.1318
+        },
+        {
+          "agent": "agent3",
+          "label": "News sentiment (A3)",
+          "points": 1.53,
+          "share": 0.0241,
+          "nominal_weight": 0.0313
+        },
+        {
+          "agent": "agent2",
+          "label": "CPCB / air quality (A2)",
+          "points": 1.646,
+          "share": 0.0259,
+          "nominal_weight": 0.05
+        },
+        {
+          "agent": "agent4",
+          "label": "Financial / market (A4)",
+          "points": 2.009,
+          "share": 0.0317,
+          "nominal_weight": 0.04
+        }
+      ]
+    },
+    "attributions": {
+      "method": "exact additive attribution of the weighted linear scorer vs a mid-scale (5/10) metric baseline (equals the Shapley value for this linear model; SHAP/LIME are not used by this project)",
+      "metrics": 52,
+      "top": [
+        {
+          "metric": "Employee Ethics Awareness Coverage",
+          "pillar": "Governance",
+          "phi": 1.7211,
+          "mean_score_0_10": 9.518,
+          "n": 46
+        },
+        {
+          "metric": "Related-Party Purchases Percentage",
+          "pillar": "Governance",
+          "phi": 0.9633,
+          "mean_score_0_10": 7.676,
+          "n": 34
+        },
+        {
+          "metric": "Lost Time Injury Frequency Rate",
+          "pillar": "Social",
+          "phi": 0.8689,
+          "mean_score_0_10": 9.388,
+          "n": 46
+        },
+        {
+          "metric": "Human Rights Training Coverage",
+          "pillar": "Social",
+          "phi": 0.7734,
+          "mean_score_0_10": 8.922,
+          "n": 46
+        },
+        {
+          "metric": "Differently Abled Employees Percentage",
+          "pillar": "Social",
+          "phi": -0.7057,
+          "mean_score_0_10": 1.428,
+          "n": 46
+        },
+        {
+          "metric": "Related-Party Sales Percentage",
+          "pillar": "Governance",
+          "phi": 0.572,
+          "mean_score_0_10": 6.609,
+          "n": 37
+        },
+        {
+          "metric": "Non-metro Wages Percentage",
+          "pillar": "Social",
+          "phi": -0.5176,
+          "mean_score_0_10": 2.32,
+          "n": 37
+        },
+        {
+          "metric": "Female Directors Percentage",
+          "pillar": "Governance",
+          "phi": 0.5161,
+          "mean_score_0_10": 6.42,
+          "n": 46
+        },
+        {
+          "metric": "Board and KMP Disciplinary Actions",
+          "pillar": "Governance",
+          "phi": 0.4799,
+          "mean_score_0_10": 10.0,
+          "n": 46
+        },
+        {
+          "metric": "Board and KMP Conflict of Interest Complaints",
+          "pillar": "Governance",
+          "phi": 0.4799,
+          "mean_score_0_10": 10.0,
+          "n": 46
+        },
+        {
+          "metric": "Cybersecurity and Data Privacy Policy",
+          "pillar": "Governance",
+          "phi": 0.4799,
+          "mean_score_0_10": 10.0,
+          "n": 46
+        },
+        {
+          "metric": "Conflict-of-Interest Process",
+          "pillar": "Governance",
+          "phi": 0.4786,
+          "mean_score_0_10": 10.0,
+          "n": 40
+        },
+        {
+          "metric": "Hazardous Waste Percentage",
+          "pillar": "Environmental",
+          "phi": 0.4731,
+          "mean_score_0_10": 7.409,
+          "n": 41
+        },
+        {
+          "metric": "Plastic and E-waste Percentage",
+          "pillar": "Environmental",
+          "phi": 0.4698,
+          "mean_score_0_10": 7.473,
+          "n": 41
+        },
+        {
+          "metric": "Anti-Corruption Policy",
+          "pillar": "Governance",
+          "phi": 0.4545,
+          "mean_score_0_10": 9.783,
+          "n": 46
+        }
+      ],
+      "sum_phi_mean": 13.251
+    },
+    "metric_coverage": {
+      "expected": 52,
+      "companies": 46,
+      "found_usable": 49.11,
+      "quarantined": 1.07,
+      "not_found": 1.83,
+      "coverage": 0.9444,
+      "by_pillar": {
+        "Environmental": {
+          "expected": 17,
+          "found": 14.98,
+          "quarantined": 1.07,
+          "not_found": 0.96,
+          "coverage": 0.8811
+        },
+        "Governance": {
+          "expected": 14,
+          "found": 13.37,
+          "quarantined": 0.0,
+          "not_found": 0.63,
+          "coverage": 0.955
+        },
+        "Social": {
+          "expected": 21,
+          "found": 20.76,
+          "quarantined": 0.0,
+          "not_found": 0.24,
+          "coverage": 0.9886
+        }
+      },
+      "by_company": {
+        "TCS": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "INFY": {
+          "found": 49,
+          "quarantined": 1,
+          "not_found": 2,
+          "coverage": 0.9423
+        },
+        "WIPRO": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "HCLTECH": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "TECHM": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "LTIM": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "MPHASIS": {
+          "found": 48,
+          "quarantined": 4,
+          "not_found": 0,
+          "coverage": 0.9231
+        },
+        "PERSISTENT": {
+          "found": 46,
+          "quarantined": 0,
+          "not_found": 6,
+          "coverage": 0.8846
+        },
+        "COFORGE": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "LTTS": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "TATAELXSI": {
+          "found": 49,
+          "quarantined": 0,
+          "not_found": 3,
+          "coverage": 0.9423
+        },
+        "OFSS": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "KPITTECH": {
+          "found": 48,
+          "quarantined": 4,
+          "not_found": 0,
+          "coverage": 0.9231
+        },
+        "CYIENT": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "BSOFT": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "ZENSARTECH": {
+          "found": 49,
+          "quarantined": 2,
+          "not_found": 1,
+          "coverage": 0.9423
+        },
+        "TATATECH": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "HAPPSTMNDS": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "SONATSOFTW": {
+          "found": 49,
+          "quarantined": 0,
+          "not_found": 3,
+          "coverage": 0.9423
+        },
+        "NEWGEN": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "TANLA": {
+          "found": 48,
+          "quarantined": 0,
+          "not_found": 4,
+          "coverage": 0.9231
+        },
+        "INTELLECT": {
+          "found": 47,
+          "quarantined": 1,
+          "not_found": 4,
+          "coverage": 0.9038
+        },
+        "ROUTE": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "RATEGAIN": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "ECLERX": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "DATAMATICS": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "MASTEK": {
+          "found": 49,
+          "quarantined": 1,
+          "not_found": 2,
+          "coverage": 0.9423
+        },
+        "SONACOMS": {
+          "found": 45,
+          "quarantined": 4,
+          "not_found": 3,
+          "coverage": 0.8654
+        },
+        "HGS": {
+          "found": 47,
+          "quarantined": 3,
+          "not_found": 2,
+          "coverage": 0.9038
+        },
+        "NIITLTD": {
+          "found": 42,
+          "quarantined": 2,
+          "not_found": 8,
+          "coverage": 0.8077
+        },
+        "AFFLE": {
+          "found": 37,
+          "quarantined": 4,
+          "not_found": 11,
+          "coverage": 0.7115
+        },
+        "MPSLTD": {
+          "found": 44,
+          "quarantined": 2,
+          "not_found": 6,
+          "coverage": 0.8462
+        },
+        "SUBEXLTD": {
+          "found": 44,
+          "quarantined": 1,
+          "not_found": 7,
+          "coverage": 0.8462
+        },
+        "SIS": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "ZOMATO": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "PAYTM": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "POLICYBZR": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "DELHIVERY": {
+          "found": 48,
+          "quarantined": 3,
+          "not_found": 1,
+          "coverage": 0.9231
+        },
+        "NAZARA": {
+          "found": 42,
+          "quarantined": 4,
+          "not_found": 6,
+          "coverage": 0.8077
+        },
+        "TATACOMM": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "INDUSTOWER": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "BHARTIARTL": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "TEJASNET": {
+          "found": 47,
+          "quarantined": 1,
+          "not_found": 4,
+          "coverage": 0.9038
+        },
+        "REDINGTON": {
+          "found": 50,
+          "quarantined": 0,
+          "not_found": 2,
+          "coverage": 0.9615
+        },
+        "MAZDOCK": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "TITAN": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        }
+      },
+      "most_missing": [
+        {
+          "metric": "GHG Intensity",
+          "pillar": "Environmental",
+          "missing_share": 0.5652
+        },
+        {
+          "metric": "Related-Party Purchases Percentage",
+          "pillar": "Governance",
+          "missing_share": 0.2609
+        },
+        {
+          "metric": "Waste Intensity per INR crore",
+          "pillar": "Environmental",
+          "missing_share": 0.2391
+        },
+        {
+          "metric": "Related-Party Sales Percentage",
+          "pillar": "Governance",
+          "missing_share": 0.1957
+        },
+        {
+          "metric": "Non-metro Wages Percentage",
+          "pillar": "Social",
+          "missing_share": 0.1957
+        },
+        {
+          "metric": "Water Intensity per INR crore",
+          "pillar": "Environmental",
+          "missing_share": 0.1739
+        },
+        {
+          "metric": "Energy Intensity per INR crore",
+          "pillar": "Environmental",
+          "missing_share": 0.1522
+        },
+        {
+          "metric": "Conflict-of-Interest Process",
+          "pillar": "Governance",
+          "missing_share": 0.1304
+        },
+        {
+          "metric": "Waste Recycled or Reused Percentage",
+          "pillar": "Environmental",
+          "missing_share": 0.1304
+        },
+        {
+          "metric": "Environmental Law Compliance",
+          "pillar": "Environmental",
+          "missing_share": 0.1304
+        },
+        {
+          "metric": "Waste Recovered Percentage",
+          "pillar": "Environmental",
+          "missing_share": 0.1087
+        },
+        {
+          "metric": "Hazardous Waste Percentage",
+          "pillar": "Environmental",
+          "missing_share": 0.1087
+        }
+      ],
+      "metrics": null,
+      "audit_status": {
+        "VALID": 2232,
+        "REPAIRED": 27
+      }
+    },
+    "greenwashing": {
+      "companies": 46,
+      "inconsistency_risk": 3.5879,
+      "trust": 6.3715,
+      "risk_level": {
+        "Moderate": 30,
+        "High": 11,
+        "Low": 5
+      },
+      "claims_investigated": 227,
+      "inconsistency_distribution": [
+        3.375,
+        1.875,
+        3.0,
+        3.75,
+        3.375,
+        3.375,
+        4.5,
+        3.75,
+        3.854,
+        3.375,
+        3.75,
+        3.0,
+        4.5,
+        3.375,
+        3.375,
+        1.125,
+        3.375,
+        3.375,
+        1.5,
+        4.042,
+        3.0,
+        3.938,
+        3.0,
+        3.375,
+        3.0,
+        5.0,
+        3.75,
+        6.5,
+        1.5,
+        2.625,
+        1.5,
+        6.125,
+        3.875,
+        4.5,
+        6.229,
+        3.375,
+        3.938,
+        4.5,
+        4.5,
+        3.938,
+        2.75,
+        3.0,
+        4.979,
+        3.0,
+        3.75,
+        3.75
+      ]
+    },
+    "claims": {
+      "claims": 227,
+      "verdicts": {
+        "potential_inconsistency": 154,
+        "consistent": 64,
+        "insufficient_evidence": 9
+      },
+      "mean_confidence": 0.6348,
+      "judgement_source": {
+        "rule": 131,
+        "llm": 95,
+        "rule_fallback": 1
+      },
+      "confidence_values": [
+        0.9,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.5,
+        0.5,
+        0.5,
+        0.7,
+        0.7,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.9,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.8,
+        0.8,
+        0.9,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.9,
+        0.9,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.9,
+        0.9,
+        0.7,
+        0.7,
+        0.9,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "llm_judged": 95,
+      "llm_rule_agreement": 0.5579,
+      "llm_flagged": 0,
+      "llm_flag_precision_vs_rule": null
+    },
+    "confidence": {
+      "agent1": {
+        "value": 0.9227,
+        "basis": "mean extraction confidence of scored metrics"
+      },
+      "agent2": {
+        "value": 0.7671,
+        "basis": "mean location-evidence confidence"
+      },
+      "agent3": {
+        "value": 0.1877,
+        "basis": "mean sentiment reliability (shrinkage)"
+      },
+      "agent4": {
+        "value": 1.0,
+        "basis": "share of companies with price data (coverage, not a confidence)"
+      },
+      "agent5": {
+        "value": 0.6348,
+        "basis": "mean claim-verdict confidence"
+      },
+      "agent6": {
+        "value": 0.9228,
+        "basis": "mean evidence confidence of the final score"
+      }
+    }
+  },
+  "tests": null,
+  "latest_tests": {
+    "run_id": "TESTS_20261206_081808",
+    "run_mode": "offline",
+    "llm_variant": "no_llm",
+    "timestamp": "2026-12-06T02:46:05+00:00",
+    "dir": "D:\\capstone-v5.4\\outputs\\runs\\offline\\no_llm\\TESTS_20261206_081808",
+    "total": 168,
+    "passed": 166,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "edge_case_tests": 33,
+    "edge_case_passed": 33,
+    "pass_rate": 0.9881,
+    "sum_test_seconds": 71.8839,
+    "modules": {
+      "test_agents": {
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.0563,
+        "edge_case_tests": 10,
+        "edge_case_passed": 10,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3704
+      },
+      "test_core_metrics": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.313,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0833
+      },
+      "test_engine": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 6.2635,
+        "edge_case_tests": 2,
+        "edge_case_passed": 2,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1538
+      },
+      "test_framework": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.1744,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1579
+      },
+      "test_live_feeds": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.9986,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0385
+      },
+      "test_metric_statistics": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.8039,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3333
+      },
+      "test_mode_agreement": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 18.3277,
+        "edge_case_tests": 0,
+        "edge_case_passed": 0,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0
+      },
+      "test_pdf_audit": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.341,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.4286
+      },
+      "test_pipeline": {
+        "total": 9,
+        "passed": 7,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.319,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 0.7778,
+        "edge_case_share": 0.1111
+      },
+      "test_telemetry": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 30.391,
+        "edge_case_tests": 2,
+        "edge_case_passed": 2,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1818
+      },
+      "test_v54": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.6608,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2
+      },
+      "test_v55": {
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.2347,
+        "edge_case_tests": 6,
+        "edge_case_passed": 6,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2609
+      }
+    },
+    "slowest": [
+      {
+        "id": "test_mode_agreement.ModeAgreementTests.test_score_and_market_window_agreement_report",
+        "seconds": 18.2791
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_ablation_chart_needs_both_variants_and_is_mirrored",
+        "seconds": 8.1625
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_llm_calls_are_counted_only_when_a_model_is_really_reachable",
+        "seconds": 7.4849
+      },
+      {
+        "id": "test_engine.CohortCoverage.test_every_filing_is_the_target_year_and_governance_is_covered",
+        "seconds": 6.0253
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_different_companies_are_never_paired",
+        "seconds": 5.919
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_layout_schema_and_charts",
+        "seconds": 3.9041
+      },
+      {
+        "id": "test_pdf_audit.DirectPdfMetricTests.test_company_audit_uses_hcltech_intensity_units_and_page_evidence",
+        "seconds": 2.9941
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_missing_results_do_not_break_the_charts",
+        "seconds": 2.2162
+      }
+    ],
+    "failures": [
+      {
+        "id": "test_pipeline.GoldenPipeline.test_every_metric_row_is_traceable",
+        "outcome": "failed",
+        "message": "np.False_ is not true"
+      },
+      {
+        "id": "test_pipeline.GoldenPipeline.test_scores_match_golden",
+        "outcome": "failed",
+        "message": "np.float64(76.45) != 77.74 within 1 places (np.float64(1.289999999999992) difference) : HCLTECH"
+      }
+    ],
+    "edge_case_method": "heuristic: test name or first docstring line contains an edge-case keyword (empty, missing, invalid, nan, zero, fallback, reject, ...)",
+    "tests_run": 168,
+    "wall_seconds": 123.2474
+  },
+  "artifacts": {
+    "charts_dir": "charts",
+    "charts": [
+      "01_test_coverage.png",
+      "01_test_coverage.svg",
+      "02_execution_latency.png",
+      "02_execution_latency.svg",
+      "03_agent_contributions.png",
+      "03_agent_contributions.svg",
+      "04_model_explainability.png",
+      "04_model_explainability.svg",
+      "05_system_overview_dashboard.png",
+      "05_system_overview_dashboard.svg",
+      "06_llm_ablation_delta.png",
+      "06_llm_ablation_delta.svg",
+      "07_metric_coverage.png",
+      "07_metric_coverage.svg"
+    ]
+  },
+  "ablation": {
+    "status": "ok",
+    "pair": {
+      "llm": "ALL_20261206_093527",
+      "no_llm": "ALL_20261206_092819"
+    },
+    "compare_dir": "runs/dynamic/compare/ALL",
+    "timing": {
+      "total_with_llm": 3885.994,
+      "total_without_llm": 323.8088,
+      "delta_seconds": 3562.1852,
+      "delta_pct": 1100.09,
+      "llm_seconds": 4450.9301
+    },
+    "scores": {
+      "master": -0.068,
+      "base": 0.024,
+      "environmental": 0.0856,
+      "social": -0.0061,
+      "governance": -0.0063,
+      "trust_10": -0.0042,
+      "evidence_confidence": 0.0001,
+      "metric_coverage": -0.0008,
+      "inconsistency_risk": 0.0041
+    },
+    "llm_calls": 396,
+    "charts": [
+      "06_llm_ablation_delta.png",
+      "06_llm_ablation_delta.svg"
+    ]
+  }
+}

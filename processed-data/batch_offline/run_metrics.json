@@ -1,89 +1,89 @@
 {
   "summary": {
-    "run_id": "20261125_204845",
+    "run_id": "20261206_084532",
     "company": "all",
-    "started": "2026-11-25T15:18:45+00:00",
-    "total_seconds": 20.454,
-    "stage_wall_total_seconds": 20.444,
-    "overhead_seconds": 0.01,
+    "started": "2026-12-06T03:15:32+00:00",
+    "total_seconds": 2410.426,
+    "stage_wall_total_seconds": 2404.703,
+    "overhead_seconds": 5.723,
     "stages": {
       "acquisition": {
-        "sum_seconds": 28.793,
+        "sum_seconds": 677.488,
         "spans": 4,
-        "stage_wall_seconds": 12.424
+        "stage_wall_seconds": 442.111
       },
       "consistency": {
-        "sum_seconds": 3.188,
+        "sum_seconds": 1814.243,
         "spans": 1,
-        "stage_wall_seconds": 3.19
+        "stage_wall_seconds": 1814.249
       },
       "scoring": {
-        "sum_seconds": 0.747,
+        "sum_seconds": 1.07,
         "spans": 1,
-        "stage_wall_seconds": 0.749
+        "stage_wall_seconds": 1.073
       },
       "explanation": {
-        "sum_seconds": 0.667,
+        "sum_seconds": 0.792,
         "spans": 1,
-        "stage_wall_seconds": 0.669
+        "stage_wall_seconds": 0.794
       },
       "validation": {
-        "sum_seconds": 3.411,
+        "sum_seconds": 146.472,
         "spans": 1,
-        "stage_wall_seconds": 3.412
+        "stage_wall_seconds": 146.476
       }
     },
     "fetches": {
-      "market:TCS.NS": 0.659,
-      "market:INFY.NS": 0.509,
-      "market:WIPRO.NS": 0.396,
-      "market:HCLTECH.NS": 0.717,
-      "market:TECHM.NS": 0.129,
-      "market:LTIM.NS": 0.008,
-      "market:MPHASIS.NS": 0.01,
-      "market:PERSISTENT.NS": 0.009,
-      "market:COFORGE.NS": 0.006,
-      "market:LTTS.NS": 0.006,
-      "market:TATAELXSI.NS": 0.005,
-      "market:OFSS.NS": 0.01,
+      "market:TCS.NS": 0.804,
+      "market:INFY.NS": 0.062,
+      "market:WIPRO.NS": 0.159,
+      "market:HCLTECH.NS": 0.158,
+      "market:TECHM.NS": 0.324,
+      "market:LTIM.NS": 0.108,
+      "market:MPHASIS.NS": 0.111,
+      "market:PERSISTENT.NS": 0.27,
+      "market:COFORGE.NS": 0.079,
+      "market:LTTS.NS": 0.079,
+      "market:TATAELXSI.NS": 0.096,
+      "market:OFSS.NS": 0.046,
       "market:KPITTECH.NS": 0.006,
-      "market:CYIENT.NS": 0.006,
-      "market:BSOFT.NS": 0.004,
-      "market:ZENSARTECH.NS": 0.005,
+      "market:CYIENT.NS": 0.003,
+      "market:BSOFT.NS": 0.003,
+      "market:ZENSARTECH.NS": 0.008,
       "market:TATATECH.NS": 0.005,
-      "market:HAPPSTMNDS.NS": 0.006,
-      "market:SONATSOFTW.NS": 0.006,
-      "market:NEWGEN.NS": 0.005,
-      "market:TANLA.NS": 0.007,
-      "market:INTELLECT.NS": 0.004,
-      "market:ROUTE.NS": 0.005,
-      "market:RATEGAIN.NS": 0.007,
-      "market:ECLERX.NS": 0.004,
+      "market:HAPPSTMNDS.NS": 0.008,
+      "market:SONATSOFTW.NS": 0.005,
+      "market:NEWGEN.NS": 0.006,
+      "market:TANLA.NS": 0.006,
+      "market:INTELLECT.NS": 0.007,
+      "market:ROUTE.NS": 0.009,
+      "market:RATEGAIN.NS": 0.005,
+      "market:ECLERX.NS": 0.013,
       "market:DATAMATICS.NS": 0.005,
-      "market:MASTEK.NS": 0.003,
-      "market:SONACOMS.NS": 0.005,
-      "market:HGS.NS": 0.003,
-      "market:NIITLTD.NS": 0.004,
-      "market:AFFLE.NS": 0.003,
-      "market:MPSLTD.NS": 0.003,
-      "market:SUBEXLTD.NS": 0.003,
-      "market:SIS.NS": 0.004,
-      "market:ETERNAL.NS": 0.005,
-      "market:PAYTM.NS": 0.004,
-      "market:POLICYBZR.NS": 0.004,
-      "market:DELHIVERY.NS": 0.006,
-      "market:NAZARA.NS": 0.008,
-      "market:TATACOMM.NS": 0.004,
-      "market:INDUSTOWER.NS": 0.004,
-      "market:BHARTIARTL.NS": 0.013,
-      "market:TEJASNET.NS": 0.005,
-      "market:REDINGTON.NS": 0.006,
-      "market:MAZDOCK.NS": 0.003,
-      "market:TITAN.NS": 0.011
+      "market:MASTEK.NS": 0.01,
+      "market:SONACOMS.NS": 0.006,
+      "market:HGS.NS": 0.004,
+      "market:NIITLTD.NS": 0.005,
+      "market:AFFLE.NS": 0.007,
+      "market:MPSLTD.NS": 0.007,
+      "market:SUBEXLTD.NS": 0.004,
+      "market:SIS.NS": 0.005,
+      "market:ETERNAL.NS": 0.006,
+      "market:PAYTM.NS": 0.005,
+      "market:POLICYBZR.NS": 0.007,
+      "market:DELHIVERY.NS": 0.005,
+      "market:NAZARA.NS": 0.007,
+      "market:TATACOMM.NS": 0.006,
+      "market:INDUSTOWER.NS": 0.005,
+      "market:BHARTIARTL.NS": 0.024,
+      "market:TEJASNET.NS": 0.006,
+      "market:REDINGTON.NS": 0.004,
+      "market:MAZDOCK.NS": 0.005,
+      "market:TITAN.NS": 0.022
     },
     "bottleneck": {
-      "name": "Agent 2 - Environmental Context Agent",
-      "seconds": 12.42
+      "name": "Agent 5 - Disclosure-Consistency Agent",
+      "seconds": 1814.243
     },
     "fallbacks_used": [],
     "failures": [
@@ -135,12 +135,12 @@
       "kind": "fetch",
       "source": "static price fixture/snapshot",
       "status": "success",
-      "start": 0.006248200079426169,
+      "start": 5.712974800000666,
       "fallback_used": false,
       "error": null,
       "notes": {},
-      "end": 0.6655731000937521,
-      "duration": 0.659
+      "end": 6.516911999999138,
+      "duration": 0.804
     },
     {
       "name": "market:INFY.NS",
@@ -148,12 +148,12 @@
       "kind": "fetch",
       "source": "static price fixture/snapshot",
       "status": "success",
-      "start": 0.7766978000290692,
+      "start": 6.576257200002146,
       "fallback_used": false,
       "error": null,
       "notes": {},
-      "end": 1.285560900112614,
-      "duration": 0.509
+      "end": 6.63843469999847,
+      "duration": 0.062
     },
     {
       "name": "market:WIPRO.NS",
@@ -161,12 +161,12 @@
       "kind": "fetch",
       "source": "static price fixture/snapshot",
       "status": "success",
-      "start": 1.4127187000121921,
+      "start": 6.641105499998957,
       "fallback_used": false,
       "error": null,
       "notes": {},
-      "end": 1.8087828001007438,
-      "duration": 0.396
+      "end": 6.800023700001475,
+      "duration": 0.159
     },
     {
       "name": "market:HCLTECH.NS",
@@ -174,12 +174,12 @@
       "kind": "fetch",
       "source": "static price fixture/snapshot",
       "status": "success",
-      "start": 1.8556337000336498,
+      "start": 6.9428724000026705,
       "fallback_used": false,
       "error": null,
       "notes": {},
-      "end": 2.5729984999634326,
-      "duration": 0.717
+      "end": 7.100879600002372,
+      "duration": 0.158
     },
     {
       "name": "market:TECHM.NS",
@@ -187,12 +187,12 @@
       "kind": "fetch",
       "source": "static price fixture/snapshot",
       "status": "success",
-      "start": 2.6531595000997186,
+      "start": 7.155218499996408,
       "fallback_used": false,
       "error": null,
       "notes": {},
-      "end": 2.781987200025469,
-      "duration": 0.129
+      "end": 7.47924200000125,
+      "duration": 0.324
     },
     {
       "name": "market:LTIM.NS",
@@ -200,12 +200,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.7828248001169413,
+      "start": 7.598371599997336,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.7908735999371856,
-      "duration": 0.008
+      "end": 7.705955199999153,
+      "duration": 0.108
     },
     {
       "name": "market:MPHASIS.NS",
@@ -213,12 +213,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.8810290000401437,
+      "start": 7.82032099999924,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.8909148001112044,
-      "duration": 0.01
+      "end": 7.931763900000078,
+      "duration": 0.111
     },
     {
       "name": "market:PERSISTENT.NS",
@@ -226,33 +226,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.8977171001024544,
+      "start": 8.043634499998007,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.906896300148219,
-      "duration": 0.009
-    },
-    {
-      "name": "Agent 3 - ESG News Sentiment Agent",
-      "stage": "acquisition",
-      "kind": "agent",
-      "source": "agent3",
-      "status": "success",
-      "start": 0.019286900060251355,
-      "fallback_used": false,
-      "error": null,
-      "notes": {
-        "steps": 6,
-        "llm": false,
-        "decisions": {
-          "llm": 0,
-          "policy": 6,
-          "guardrail": 0
-        }
-      },
-      "end": 2.911183299962431,
-      "duration": 2.892
+      "end": 8.313711099995999,
+      "duration": 0.27
     },
     {
       "name": "market:COFORGE.NS",
@@ -260,12 +239,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.912056100089103,
+      "start": 8.37763399999676,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.9178396000061184,
-      "duration": 0.006
+      "end": 8.456884499995795,
+      "duration": 0.079
     },
     {
       "name": "market:LTTS.NS",
@@ -273,12 +252,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.91901469998993,
+      "start": 8.536485399999947,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.925485300133005,
-      "duration": 0.006
+      "end": 8.615804499997466,
+      "duration": 0.079
     },
     {
       "name": "market:TATAELXSI.NS",
@@ -286,12 +265,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.92693980014883,
+      "start": 8.711350099998526,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.93182640010491,
-      "duration": 0.005
+      "end": 8.807328999995661,
+      "duration": 0.096
     },
     {
       "name": "market:OFSS.NS",
@@ -299,12 +278,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.9344931000377983,
+      "start": 8.837938700002269,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.944172600051388,
-      "duration": 0.01
+      "end": 8.883589400000346,
+      "duration": 0.046
     },
     {
       "name": "market:KPITTECH.NS",
@@ -312,11 +291,11 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.9456045001279563,
+      "start": 8.884446500000195,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.9516620999202132,
+      "end": 8.890541900000244,
       "duration": 0.006
     },
     {
@@ -325,12 +304,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.952574700117111,
+      "start": 8.892958500000532,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.9582005999982357,
-      "duration": 0.006
+      "end": 8.896221700000751,
+      "duration": 0.003
     },
     {
       "name": "market:BSOFT.NS",
@@ -338,12 +317,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.9610115999821573,
+      "start": 8.896913600001426,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.964725299971178,
-      "duration": 0.004
+      "end": 8.90038800000184,
+      "duration": 0.003
     },
     {
       "name": "market:ZENSARTECH.NS",
@@ -351,12 +330,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.967785600107163,
+      "start": 8.90103729999828,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.9726861000526696,
-      "duration": 0.005
+      "end": 8.908976899998379,
+      "duration": 0.008
     },
     {
       "name": "market:TATATECH.NS",
@@ -364,11 +343,11 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.977263499982655,
+      "start": 8.909951399997226,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.982134700054303,
+      "end": 8.914913200002047,
       "duration": 0.005
     },
     {
@@ -377,12 +356,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.98316300008446,
+      "start": 8.917986399996153,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.988883899990469,
-      "duration": 0.006
+      "end": 8.926292600001034,
+      "duration": 0.008
     },
     {
       "name": "market:SONATSOFTW.NS",
@@ -390,12 +369,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.9919319001492113,
+      "start": 8.927813000002061,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 2.9975056999828666,
-      "duration": 0.006
+      "end": 8.933177300001262,
+      "duration": 0.005
     },
     {
       "name": "market:NEWGEN.NS",
@@ -403,12 +382,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 2.9991480000317097,
+      "start": 8.934686799999326,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.003768099937588,
-      "duration": 0.005
+      "end": 8.940190499997698,
+      "duration": 0.006
     },
     {
       "name": "market:TANLA.NS",
@@ -416,12 +395,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.008531400002539,
+      "start": 8.94727199999761,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.015155900036916,
-      "duration": 0.007
+      "end": 8.953447300002153,
+      "duration": 0.006
     },
     {
       "name": "market:INTELLECT.NS",
@@ -429,12 +408,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.016253700014204,
+      "start": 8.958513799996581,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.0203571999445558,
-      "duration": 0.004
+      "end": 8.965651500002423,
+      "duration": 0.007
     },
     {
       "name": "market:ROUTE.NS",
@@ -442,12 +421,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.0229611000977457,
+      "start": 8.967060399998445,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.027524800039828,
-      "duration": 0.005
+      "end": 8.976101699998253,
+      "duration": 0.009
     },
     {
       "name": "market:RATEGAIN.NS",
@@ -455,12 +434,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.0334413999225944,
+      "start": 8.984643800002232,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.04022160009481,
-      "duration": 0.007
+      "end": 8.990139499997895,
+      "duration": 0.005
     },
     {
       "name": "market:ECLERX.NS",
@@ -468,12 +447,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.0536376999225467,
+      "start": 8.991239299997687,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.0581193000543863,
-      "duration": 0.004
+      "end": 9.003962499999034,
+      "duration": 0.013
     },
     {
       "name": "market:DATAMATICS.NS",
@@ -481,11 +460,11 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.0589346999768168,
+      "start": 9.006694399999105,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.0637030999641865,
+      "end": 9.01210049999645,
       "duration": 0.005
     },
     {
@@ -494,12 +473,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.064492699922994,
+      "start": 9.013414599998214,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.067465200088918,
-      "duration": 0.003
+      "end": 9.023162400000729,
+      "duration": 0.01
     },
     {
       "name": "market:SONACOMS.NS",
@@ -507,12 +486,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.0682951000053436,
+      "start": 9.024513999996998,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.072821500012651,
-      "duration": 0.005
+      "end": 9.030496400002448,
+      "duration": 0.006
     },
     {
       "name": "market:HGS.NS",
@@ -520,12 +499,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.075136400060728,
+      "start": 9.034840699998313,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.0782322001177818,
-      "duration": 0.003
+      "end": 9.038465600002382,
+      "duration": 0.004
     },
     {
       "name": "market:NIITLTD.NS",
@@ -533,12 +512,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.07917009992525,
+      "start": 9.04123719999916,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.082998000085354,
-      "duration": 0.004
+      "end": 9.046346600000106,
+      "duration": 0.005
     },
     {
       "name": "market:AFFLE.NS",
@@ -546,12 +525,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.084040499990806,
+      "start": 9.04725640000106,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.087054400006309,
-      "duration": 0.003
+      "end": 9.05380989999685,
+      "duration": 0.007
     },
     {
       "name": "market:MPSLTD.NS",
@@ -559,12 +538,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.088069499935955,
+      "start": 9.055200900002092,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.090944099938497,
-      "duration": 0.003
+      "end": 9.06178170000203,
+      "duration": 0.007
     },
     {
       "name": "market:SUBEXLTD.NS",
@@ -572,12 +551,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.095909000141546,
+      "start": 9.065446499997051,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.0989568000659347,
-      "duration": 0.003
+      "end": 9.069735999997647,
+      "duration": 0.004
     },
     {
       "name": "market:SIS.NS",
@@ -585,12 +564,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.0998458000831306,
+      "start": 9.072653499999433,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.1042963000945747,
-      "duration": 0.004
+      "end": 9.077331499996944,
+      "duration": 0.005
     },
     {
       "name": "market:ETERNAL.NS",
@@ -598,12 +577,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.105663400143385,
+      "start": 9.079479499996523,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.1103741999249905,
-      "duration": 0.005
+      "end": 9.085977299997467,
+      "duration": 0.006
     },
     {
       "name": "market:PAYTM.NS",
@@ -611,12 +590,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.114920699968934,
+      "start": 9.0872864999983,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.1184851001016796,
-      "duration": 0.004
+      "end": 9.09236950000195,
+      "duration": 0.005
     },
     {
       "name": "market:POLICYBZR.NS",
@@ -624,12 +603,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.1196330001112074,
+      "start": 9.094736099999864,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.123462399933487,
-      "duration": 0.004
+      "end": 9.101840900002571,
+      "duration": 0.007
     },
     {
       "name": "market:DELHIVERY.NS",
@@ -637,12 +616,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.1248956001363695,
+      "start": 9.10451589999866,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.130970200058073,
-      "duration": 0.006
+      "end": 9.110013799996523,
+      "duration": 0.005
     },
     {
       "name": "market:NAZARA.NS",
@@ -650,12 +629,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.134323799982667,
+      "start": 9.112251899998228,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.141865000128746,
-      "duration": 0.008
+      "end": 9.119563399995968,
+      "duration": 0.007
     },
     {
       "name": "market:TATACOMM.NS",
@@ -663,12 +642,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.143085600109771,
+      "start": 9.121053299997584,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.146744000026956,
-      "duration": 0.004
+      "end": 9.127340899998671,
+      "duration": 0.006
     },
     {
       "name": "market:INDUSTOWER.NS",
@@ -676,12 +655,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.1476809000596404,
+      "start": 9.129304800000682,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.1513594000134617,
-      "duration": 0.004
+      "end": 9.134560799997416,
+      "duration": 0.005
     },
     {
       "name": "market:BHARTIARTL.NS",
@@ -689,12 +668,12 @@
       "kind": "fetch",
       "source": "static price fixture/snapshot",
       "status": "success",
-      "start": 3.1546301001217216,
+      "start": 9.141024600001401,
       "fallback_used": false,
       "error": null,
       "notes": {},
-      "end": 3.168113599997014,
-      "duration": 0.013
+      "end": 9.164755600002536,
+      "duration": 0.024
     },
     {
       "name": "market:TEJASNET.NS",
@@ -702,12 +681,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.169304700102657,
+      "start": 9.169263700001466,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.174775900086388,
-      "duration": 0.005
+      "end": 9.175708900002064,
+      "duration": 0.006
     },
     {
       "name": "market:REDINGTON.NS",
@@ -715,12 +694,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.1757207999471575,
+      "start": 9.177070500001719,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.181469799950719,
-      "duration": 0.006
+      "end": 9.180911199997354,
+      "duration": 0.004
     },
     {
       "name": "market:MAZDOCK.NS",
@@ -728,12 +707,12 @@
       "kind": "fetch",
       "source": "market",
       "status": "failed",
-      "start": 3.182414799928665,
+      "start": 9.181968799995957,
       "fallback_used": false,
       "error": "no price data available",
       "notes": {},
-      "end": 3.185883400030434,
-      "duration": 0.003
+      "end": 9.186866800002463,
+      "duration": 0.005
     },
     {
       "name": "market:TITAN.NS",
@@ -741,12 +720,12 @@
       "kind": "fetch",
       "source": "static price fixture/snapshot",
       "status": "success",
-      "start": 3.1871629001107067,
+      "start": 9.188133899995591,
       "fallback_used": false,
       "error": null,
       "notes": {},
-      "end": 3.1982366000302136,
-      "duration": 0.011
+      "end": 9.210114299996349,
+      "duration": 0.022
     },
     {
       "name": "Agent 4 - Market Performance Agent",
@@ -754,41 +733,20 @@
       "kind": "agent",
       "source": "agent4",
       "status": "success",
-      "start": 0.0038445000536739826,
+      "start": 5.711663000001863,
       "fallback_used": false,
       "error": null,
       "notes": {
         "steps": 2,
-        "llm": false,
+        "llm": true,
         "decisions": {
           "llm": 0,
           "policy": 2,
           "guardrail": 0
         }
       },
-      "end": 3.2262822999618948,
-      "duration": 3.222
-    },
-    {
-      "name": "Agent 1 - BRSR Extraction & Audit Agent",
-      "stage": "acquisition",
-      "kind": "agent",
-      "source": "agent1",
-      "status": "success",
-      "start": 0.0029098999220877886,
-      "fallback_used": false,
-      "error": null,
-      "notes": {
-        "steps": 229,
-        "llm": false,
-        "decisions": {
-          "llm": 0,
-          "policy": 229,
-          "guardrail": 0
-        }
-      },
-      "end": 10.262081700144336,
-      "duration": 10.259
+      "end": 9.272186299996974,
+      "duration": 3.561
     },
     {
       "name": "Agent 2 - Environmental Context Agent",
@@ -796,20 +754,62 @@
       "kind": "agent",
       "source": "agent2",
       "status": "success",
-      "start": 0.00230560009367764,
+      "start": 5.7110574999969685,
       "fallback_used": false,
       "error": null,
       "notes": {
         "steps": 49,
-        "llm": false,
+        "llm": true,
         "decisions": {
           "llm": 0,
           "policy": 49,
           "guardrail": 0
         }
       },
-      "end": 12.422220200067386,
-      "duration": 12.42
+      "end": 26.141934899998887,
+      "duration": 20.431
+    },
+    {
+      "name": "Agent 3 - ESG News Sentiment Agent",
+      "stage": "acquisition",
+      "kind": "agent",
+      "source": "agent3",
+      "status": "success",
+      "start": 6.069208699998853,
+      "fallback_used": false,
+      "error": null,
+      "notes": {
+        "steps": 6,
+        "llm": true,
+        "decisions": {
+          "llm": 0,
+          "policy": 6,
+          "guardrail": 0
+        }
+      },
+      "end": 217.5131412999981,
+      "duration": 211.444
+    },
+    {
+      "name": "Agent 1 - BRSR Extraction & Audit Agent",
+      "stage": "acquisition",
+      "kind": "agent",
+      "source": "agent1",
+      "status": "success",
+      "start": 5.760495499998797,
+      "fallback_used": false,
+      "error": null,
+      "notes": {
+        "steps": 227,
+        "llm": true,
+        "decisions": {
+          "llm": 0,
+          "policy": 227,
+          "guardrail": 0
+        }
+      },
+      "end": 447.81269549999706,
+      "duration": 442.052
     },
     {
       "name": "Agent 5 - Disclosure-Consistency Agent",
@@ -817,20 +817,20 @@
       "kind": "agent",
       "source": "agent5",
       "status": "success",
-      "start": 12.426999400136992,
+      "start": 447.8234541999991,
       "fallback_used": false,
       "error": null,
       "notes": {
-        "steps": 140,
-        "llm": false,
+        "steps": 320,
+        "llm": true,
         "decisions": {
           "llm": 0,
-          "policy": 140,
+          "policy": 320,
           "guardrail": 0
         }
       },
-      "end": 15.615096700144932,
-      "duration": 3.188
+      "end": 2262.0665967999958,
+      "duration": 1814.243
     },
     {
       "name": "Agent 6 - Master ESG Scoring Agent",
@@ -838,20 +838,20 @@
       "kind": "agent",
       "source": "agent6",
       "status": "success",
-      "start": 15.617976400069892,
+      "start": 2262.0758128000016,
       "fallback_used": false,
       "error": null,
       "notes": {
         "steps": 48,
-        "llm": false,
+        "llm": true,
         "decisions": {
           "llm": 0,
           "policy": 48,
           "guardrail": 0
         }
       },
-      "end": 16.365410400088876,
-      "duration": 0.747
+      "end": 2263.1458024999956,
+      "duration": 1.07
     },
     {
       "name": "Agent 7 - Explanation Agent",
@@ -859,20 +859,20 @@
       "kind": "agent",
       "source": "agent7",
       "status": "success",
-      "start": 16.368717700010166,
+      "start": 2263.148342499997,
       "fallback_used": false,
       "error": null,
       "notes": {
         "steps": 94,
-        "llm": false,
+        "llm": true,
         "decisions": {
           "llm": 0,
           "policy": 94,
           "guardrail": 0
         }
       },
-      "end": 17.03552550007589,
-      "duration": 0.667
+      "end": 2263.9402474000017,
+      "duration": 0.792
     },
     {
       "name": "Agent 8 - Validation & Research Agent",
@@ -880,20 +880,20 @@
       "kind": "agent",
       "source": "agent8",
       "status": "success",
-      "start": 17.038892900105566,
+      "start": 2263.9433097,
       "fallback_used": false,
       "error": null,
       "notes": {
         "steps": 10,
-        "llm": false,
+        "llm": true,
         "decisions": {
           "llm": 0,
-          "policy": 10,
-          "guardrail": 0
+          "policy": 9,
+          "guardrail": 1
         }
       },
-      "end": 20.450158799998462,
-      "duration": 3.411
+      "end": 2410.4155243999994,
+      "duration": 146.472
     }
   ],
   "provenance": [
@@ -901,7 +901,7 @@
       "metric": "TCS:market",
       "value": "price history",
       "source": "static price fixture/snapshot",
-      "retrieved_at": "2026-11-25T15:18:48+00:00",
+      "retrieved_at": "2026-12-06T03:15:41+00:00",
       "evidence_source": "",
       "confidence": "",
       "fallback_used": true
@@ -910,7 +910,7 @@
       "metric": "INFY:market",
       "value": "price history",
       "source": "static price fixture/snapshot",
-      "retrieved_at": "2026-11-25T15:18:48+00:00",
+      "retrieved_at": "2026-12-06T03:15:41+00:00",
       "evidence_source": "",
       "confidence": "",
       "fallback_used": true
@@ -919,7 +919,7 @@
       "metric": "WIPRO:market",
       "value": "price history",
       "source": "static price fixture/snapshot",
-      "retrieved_at": "2026-11-25T15:18:48+00:00",
+      "retrieved_at": "2026-12-06T03:15:41+00:00",
       "evidence_source": "",
       "confidence": "",
       "fallback_used": true
@@ -928,7 +928,7 @@
       "metric": "HCLTECH:market",
       "value": "price history",
       "source": "static price fixture/snapshot",
-      "retrieved_at": "2026-11-25T15:18:48+00:00",
+      "retrieved_at": "2026-12-06T03:15:41+00:00",
       "evidence_source": "",
       "confidence": "",
       "fallback_used": true
@@ -937,7 +937,7 @@
       "metric": "TECHM:market",
       "value": "price history",
       "source": "static price fixture/snapshot",
-      "retrieved_at": "2026-11-25T15:18:48+00:00",
+      "retrieved_at": "2026-12-06T03:15:41+00:00",
       "evidence_source": "",
       "confidence": "",
       "fallback_used": true
@@ -946,7 +946,7 @@
       "metric": "BHARTIARTL:market",
       "value": "price history",
       "source": "static price fixture/snapshot",
-      "retrieved_at": "2026-11-25T15:18:48+00:00",
+      "retrieved_at": "2026-12-06T03:15:41+00:00",
       "evidence_source": "",
       "confidence": "",
       "fallback_used": true
@@ -955,7 +955,7 @@
       "metric": "TITAN:market",
       "value": "price history",
       "source": "static price fixture/snapshot",
-      "retrieved_at": "2026-11-25T15:18:48+00:00",
+      "retrieved_at": "2026-12-06T03:15:41+00:00",
       "evidence_source": "",
       "confidence": "",
       "fallback_used": true
@@ -1494,22 +1494,22 @@
   ],
   "llm_usage": {
     "verdicts": {
-      "llm": 0,
-      "rule": 224,
+      "llm": 121,
+      "rule": 105,
       "rule_fallback": 0,
-      "total": 224
+      "total": 226
     },
     "narrations": {
       "llm": 0,
       "template": 46,
       "total": 46
     },
-    "judge_calls": 40,
-    "judge_seconds": 0.0,
+    "judge_calls": 226,
+    "judge_seconds": 1810.97,
     "judge_budget": 300,
     "judge_time_budget_seconds": 1800.0,
     "judge_budget_reached": false,
-    "judge_time_budget_reached": false
+    "judge_time_budget_reached": true
   },
   "planner_usage": {
     "agents": {
@@ -1517,10 +1517,10 @@
         "planner_mode": "recover",
         "llm_planning_calls": 0,
         "llm_planning_decisions": 0,
-        "llm_judgements": 0,
+        "llm_judgements": 44,
         "budget_reason": "none",
         "llm_planning_seconds": 0.0,
-        "llm_judging_seconds": 0.0
+        "llm_judging_seconds": 422.553
       },
       "agent2": {
         "planner_mode": "off",
@@ -1535,10 +1535,10 @@
         "planner_mode": "recover",
         "llm_planning_calls": 0,
         "llm_planning_decisions": 0,
-        "llm_judgements": 0,
+        "llm_judgements": 14,
         "budget_reason": "none",
         "llm_planning_seconds": 0.0,
-        "llm_judging_seconds": 0.0
+        "llm_judging_seconds": 207.897
       },
       "agent4": {
         "planner_mode": "recover",
@@ -1553,10 +1553,10 @@
         "planner_mode": "recover",
         "llm_planning_calls": 0,
         "llm_planning_decisions": 0,
-        "llm_judgements": 0,
-        "budget_reason": "none",
+        "llm_judgements": 121,
+        "budget_reason": "time budget",
         "llm_planning_seconds": 0.0,
-        "llm_judging_seconds": 0.0
+        "llm_judging_seconds": 1810.958
       },
       "agent6": {
         "planner_mode": "recover",
@@ -1578,18 +1578,18 @@
       },
       "agent8": {
         "planner_mode": "recover",
-        "llm_planning_calls": 0,
+        "llm_planning_calls": 1,
         "llm_planning_decisions": 0,
-        "llm_judgements": 0,
+        "llm_judgements": 7,
         "budget_reason": "none",
-        "llm_planning_seconds": 0.0,
-        "llm_judging_seconds": 0.0
+        "llm_planning_seconds": 7.595,
+        "llm_judging_seconds": 130.675
       }
     },
-    "llm_planning_calls": 0,
+    "llm_planning_calls": 1,
     "llm_planning_decisions": 0,
-    "llm_judgements": 0,
-    "llm_planning_seconds": 0.0,
-    "llm_judging_seconds": 0.0
+    "llm_judgements": 186,
+    "llm_planning_seconds": 7.595,
+    "llm_judging_seconds": 2572.083
   }
 }

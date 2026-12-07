@@ -2,24 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#047857">
   <title>ESG Intelligence System</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
-<body>
+<body data-mode="offline">
 <aside class="side">
   <div class="brand">ESG<span>Intelligence</span></div>
+  <div class="brand-sub" id="brandSub">Offline · datasets only</div>
   <nav id="nav"></nav>
-  <div class="side-foot"><div id="llmInfo">LLM: …</div><div id="ctxInfo"></div></div>
+  <div class="side-foot"><div id="llmInfo">LLM: …</div><div id="ctxInfo"></div><button class="small" id="themeBtn" style="margin-top:10px;width:100%">🌓 Light / Dark</button></div>
 </aside>
+<div class="scrim" id="scrim"></div>
 <main>
   <header class="top">
-    <div id="ctxTitle"><h2>Analyze a company</h2><p class="muted">BRSR · XBRL · Market · News · Air quality · Agents</p></div>
-    <div class="top-actions"><div class="modeSwitch" id="modeSwitch" title="Offline = bundled data, no LLM. Dynamic = request live feeds; cache and bundled fallbacks are labeled. Each mode has separate results."><button data-m="offline">Offline</button><button data-m="dynamic">Dynamic</button></div><input id="quick" placeholder="Search cohort company (e.g. INFY)…" list="codes"><datalist id="codes"></datalist>
+    <div class="row" style="gap:10px;align-items:flex-start;flex:1;min-width:0"><button id="menuBtn" aria-label="Menu">☰</button><div id="ctxTitle" style="min-width:0;flex:1"><h2>Analyze a company</h2><p class="muted">BRSR · XBRL · Market · News · Air quality · Agents</p></div></div>
+    <div class="top-actions"><div class="modeSwitch" id="modeSwitch" title="Offline = bundled datasets only, no internet, no LLM. Dynamic with LLM / without LLM = live news, live CPCB air quality, live prices; cache and bundled fallbacks are labelled. Each run type keeps its own results."><button data-m="offline">Offline</button><button data-m="dynamic_llm">Dynamic with LLM</button><button data-m="dynamic_no_llm">Dynamic without LLM</button></div>
+    <input id="quick" list="codes" placeholder="Search cohort company"><datalist id="codes"></datalist>
     <button id="quickBtn">Open</button></div>
   </header>
   <section id="view"></section>
 </main>
+<aside class="rail" id="rail" aria-label="Sections"></aside>
 <script src="/static/app.js"></script>
 </body>
 </html>

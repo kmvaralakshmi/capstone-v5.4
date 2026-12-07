@@ -6,3 +6,4 @@ data/runs/
 data/cache/
 processed-data/batch_dynamic/*
 !processed-data/batch_dynamic/README.txt
+processed-data/statistics/

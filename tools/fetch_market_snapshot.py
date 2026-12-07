@@ -24,7 +24,7 @@ def main() -> int:
         tickers = [info["ticker"]] + TICKER_OVERRIDES.get(code, [])
         for tk in tickers:
             try:
-                h = yf.Ticker(tk).history(period="4y", auto_adjust=True)
+                h = yf.Ticker(tk).history(period="4y", auto_adjust=False)   # raw closes: same basis as prices_fixture.csv
             except Exception as exc:
                 print(f"{code} {tk}: {type(exc).__name__}")
                 continue

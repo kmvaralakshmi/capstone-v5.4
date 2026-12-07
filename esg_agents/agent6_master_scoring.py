@@ -11,9 +11,15 @@ apply the documented formulas and flag inconsistencies.
   master         10 * sum_p( W_p * P_p ) / sum_p( W_p )  over the pillars that exist
   gate           Pass / Partial / Insufficient on the number of usable scored metrics
 
-Air quality, news sentiment and market performance are NOT part of the score: they are independent
-evidence *about* the company, not company-reported ESG performance (spec A6, C9). They are carried
-as context columns and used by Agents 5 and 8 for consistency and validation.
+OFFLINE: air quality, news sentiment and market performance are NOT part of the score: they are independent
+evidence *about* the company, not company-reported ESG performance (spec A6, C9). They are carried as context
+columns and used by Agents 5 and 8 for consistency and validation.
+
+DYNAMIC: the same three live signals are blended into the master score (config/anchors.json -> live_signals):
+  live_score  weighted mean of the available signals (each 0-10, x10)
+  master      (1 - W) * BRSR score + W * live_score, W = weight of the signals actually available
+A missing signal is never defaulted. Base_ESG_Score always holds the BRSR-only score, and Agent 8 validates against it
+so the news / air / stock checks are not circular.
 """
 from __future__ import annotations
 
@@ -66,6 +72,22 @@ def compute_score(values: Dict[str, Dict[str, Any]], trust: Optional[float], anc
             "usable": usable, "counts": counts}
 
 
+def blend_live(base: Optional[float], ctx: Dict[str, Any], anchors: Dict[str, Any]) -> Dict[str, Any]:
+    """Dynamic-mode blend of the BRSR score (0-100) with the live signals. Pure function (unit-tested)."""
+    cfg = anchors.get("live_signals", {})
+    w = cfg.get("weights", {})
+    avail = {"news": ctx.get("News_Score_10"), "air_quality": ctx.get("Env_Context_Score_10"),
+             "market": ctx.get("Market_Score_10")}
+    used = {k: float(v) for k, v in avail.items() if v is not None and v == v and float(w.get(k, 0)) > 0}
+    wsum = sum(float(w[k]) for k in used)
+    if base is None or not used or wsum <= 0:
+        return {"master": base, "live_score": None, "weight": 0.0, "adjustment": 0.0, "used": {}}
+    live = 10.0 * sum(float(w[k]) * v for k, v in used.items()) / wsum
+    master = (1 - wsum) * base + wsum * live
+    return {"master": master, "live_score": live, "weight": wsum, "adjustment": master - base,
+            "used": {k: {"score_10": v, "weight": float(w[k])} for k, v in used.items()}}
+
+
 def risk_band(score: Optional[float], anchors: Dict[str, Any]) -> str:
     if score is None:
         return "Insufficient evidence"
@@ -78,8 +100,8 @@ class MasterScoringAgent(BaseAgent):
     name = "Agent 6 - Master ESG Scoring Agent"
     role = "Apply the documented scoring formulas to audited BRSR metrics, behind a quality gate."
     goal = "Every company is scored from verified company-reported metrics or explicitly withheld; nothing is defaulted."
-    rules = ["Only company-reported, audited BRSR metrics enter the score.",
-             "Air quality, news and market data are context, never score components.",
+    rules = ["Offline: only company-reported, audited BRSR metrics enter the score.",
+             "Dynamic: live news, air-quality and market signals are blended in at the configured weights; a missing signal is never defaulted.",
              "Withhold a score rather than fill a gap with a default value.",
              "Never change a metric value."]
 
@@ -153,9 +175,13 @@ class MasterScoringAgent(BaseAgent):
             flags.append("high master score but low disclosure-consistency trust (review)")
         if res["gate"] == "Partial":
             flags.append("Partial evidence: score published but flagged")
-        self.memory["results"][code] = {**res, "values": values, "trust": trust, "context": ctx,
+        live = blend_live(res["master"], ctx, self.anchors) if self.dynamic else \
+            {"master": res["master"], "live_score": None, "weight": 0.0, "adjustment": 0.0, "used": {}}
+        self.memory["results"][code] = {**res, "values": values, "trust": trust, "context": ctx, "live": live,
                                         "confidence": float(np.mean(conf)) if conf else None, "flags": flags}
-        return {"ok": True, "company": code, "gate": res["gate"], "master": None if res["master"] is None else round(res["master"], 2)}
+        return {"ok": True, "company": code, "gate": res["gate"],
+                "master": None if live["master"] is None else round(live["master"], 2),
+                "base": None if res["master"] is None else round(res["master"], 2)}
 
     def t_finalize(self) -> Dict[str, Any]:
         rows, mrows, dq, cv = [], [], [], []
@@ -166,7 +192,9 @@ class MasterScoringAgent(BaseAgent):
                 continue
             P = r["pillar_scores"]
             publish = r["gate"] != "Insufficient"
-            master = r["master"] if publish else None
+            live = r["live"]
+            master = live["master"] if publish else None
+            base = r["master"] if publish else None
             total_scored = len(sm)
             rows.append({
                 "Company_Code": code, "Company_Name": COMPANIES[code]["full_name"], "Financial_Year": TARGET_FY,
@@ -174,6 +202,13 @@ class MasterScoringAgent(BaseAgent):
                 "Social_Score": round(P["Social"] * 10, 2) if publish and P["Social"] is not None else None,
                 "Governance_Score": round(P["Governance"] * 10, 2) if publish and P["Governance"] is not None else None,
                 "Master_ESG_Score": round(master, 2) if master is not None else None, "Score_Scale": "0-100",
+                "Base_ESG_Score": round(base, 2) if base is not None else None,
+                "Score_Basis": ("BRSR + live signals (dynamic)" if (live["weight"] > 0 and publish) else
+                                "BRSR only (dynamic: no live signal available)" if self.dynamic else "BRSR only (offline)"),
+                "Live_Signals_Score": round(live["live_score"], 2) if live["live_score"] is not None and publish else None,
+                "Live_Weight_Used": round(live["weight"], 3) if publish else None,
+                "Live_Adjustment": round(live["adjustment"], 2) if publish and live["weight"] > 0 else 0.0,
+                "Live_Signals_Used": ", ".join(live["used"]) if publish else "",
                 "Risk_Level": risk_band(master, self.anchors), "Quality_Gate_Status": r["gate"],
                 "Usable_Metrics": r["usable"], "Metrics_E": r["counts"]["Environmental"], "Metrics_S": r["counts"]["Social"],
                 "Metrics_G": r["counts"]["Governance"], "BRSR_Completeness_Pct": round(100 * r["usable"] / total_scored, 1),
@@ -182,7 +217,8 @@ class MasterScoringAgent(BaseAgent):
                 "Context_Env_AQI_Score_10": r["context"].get("Env_Context_Score_10"),
                 "Context_News_Score_10": r["context"].get("News_Score_10"), "Context_News_Articles": r["context"].get("News_Articles"),
                 "Context_Market_Score_10": r["context"].get("Market_Score_10"),
-                "Context_Note": "AQI, news and market values are context only and are NOT part of the score",
+                "Context_Note": ("AQI, news and market signals are blended into the master score at the live_signals weights; Base_ESG_Score is BRSR-only"
+                                 if self.dynamic else "AQI, news and market values are context only and are NOT part of the score"),
                 "Contradiction_Count": len(r["flags"]), "Contradiction_Summary": " | ".join(r["flags"]),
                 "Withheld_Reason": "" if publish else f"only {r['usable']} usable scored metrics (need >= {self.anchors['quality_gate']['partial_min_metrics']})",
                 "Analysis_Date": pd.Timestamp.today().date().isoformat()})

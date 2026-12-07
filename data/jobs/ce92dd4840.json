@@ -1,0 +1,138 @@
+{
+  "id": "ce92dd4840",
+  "company": "Infosys",
+  "mode": "offline",
+  "status": "completed",
+  "log": [
+    "Output folder: D:\\capstone-v5.4\\data\\runs\\offline\\INFOSYS_20261126_144446",
+    "Mode: OFFLINE  (live data: False, LLM requested: False)",
+    "[supervisor] LLM: none (deterministic policies) | dynamic data: False | run 20261126_144455",
+    "[agent0] start | planner=policy, judgements=rules",
+    "[agent0] step 1: resolve_company {\"query\": \"Infosys\"} [policy]",
+    "[agent0] step 2: check_local {\"company_code\": \"INFY\"} [policy]",
+    "[agent0] step 3: validate_filings {\"company_code\": \"INFY\"} [policy]",
+    "[agent0] step 4: finalize {} [policy]",
+    "[agent0] completed in 0.55s (4 steps): 1 company/companies have validated filing status",
+    "[agent2] start | planner=policy, judgements=rules",
+    "[agent2] step 1: load_aqi_sources {} [policy]",
+    "[agent4] start | planner=policy, judgements=rules",
+    "[agent4] step 1: fetch_prices {} [policy]",
+    "[agent1] start | planner=policy, judgements=rules",
+    "[agent1] step 1: read_xbrl {\"company_code\": \"INFY\"} [policy]",
+    "[agent3] start | planner=policy, judgements=rules",
+    "[agent3] step 1: load_corpus {} [policy]",
+    "[agent4] step 2: finalize {} [policy]",
+    "[agent4] completed in 0.6s (2 steps): 1/1 companies have market data",
+    "[agent2] step 2: inspect_coverage {} [policy]",
+    "[agent3] step 2: attribute_articles {\"strict\": true} [policy]",
+    "[agent3] step 3: score_articles {} [policy]",
+    "[agent3] step 4: audit_distribution {} [policy]",
+    "[agent3] step 5: finalize {} [policy]",
+    "[agent3] completed in 3.48s (5 steps): news sentiment written with reliability and shrinkage",
+    "[agent1] step 2: verify_pdf {\"company_code\": \"INFY\"} [policy]",
+    "[agent2] step 3: score_company {\"company_code\": \"INFY\"} [policy]",
+    "[agent1] step 3: audit_company {\"company_code\": \"INFY\"} [policy]",
+    "[agent1] step 4: resolve_scale_issue {\"company_code\": \"INFY\", \"quantity\": \"ghg\"} [policy]",
+    "[agent1] step 5: audit_company {\"company_code\": \"INFY\"} [policy]",
+    "[agent1] step 6: finalize {} [policy]",
+    "[agent1] completed in 5.66s (6 steps): all companies extracted, corroborated and audited; files written",
+    "[agent2] step 4: finalize {} [policy]",
+    "[agent2] completed in 6.04s (4 steps): 1/1 companies have an environmental score",
+    "[agent5] start | planner=policy, judgements=rules",
+    "[agent5] step 1: load_inputs {} [policy]",
+    "[agent5] step 2: extract_claims {\"company_code\": \"INFY\"} [policy]",
+    "[agent5] step 3: investigate_claim {\"company_code\": \"INFY\", \"claim_id\": \"C1\"} [policy]",
+    "[agent5] step 4: score_company {\"company_code\": \"INFY\"} [policy]",
+    "[agent5] step 5: finalize {} [policy]",
+    "[agent5] completed in 0.35s (5 steps): 6 claims investigated for 1 companies",
+    "[agent6] start | planner=policy, judgements=rules",
+    "[agent6] step 1: load_inputs {} [policy]",
+    "[agent6] step 2: score_company {\"company_code\": \"INFY\"} [policy]",
+    "[agent6] step 3: finalize {} [policy]",
+    "[agent6] completed in 0.21s (3 steps): 1 companies scored or withheld",
+    "[agent7] start | planner=policy, judgements=rules",
+    "[agent7] step 1: load_scoring_outputs {} [policy]",
+    "[agent7] step 2: build_evidence {\"company_code\": \"INFY\"} [policy]",
+    "[agent7] step 3: explain_company {\"company_code\": \"INFY\"} [policy]",
+    "[agent7] step 4: finalize {} [policy]",
+    "[agent7] completed in 0.24s (4 steps): 1 explanations (0 LLM-written, verified)",
+    "",
+    "=== RUN SUMMARY ===  MODE: OFFLINE  LLM: none (deterministic policies)  | total 7.474s",
+    "agent0   completed      0.55s  1 company/companies have validated filing status",
+    "  planner=recover decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "agent1   completed      5.66s  all companies extracted, corroborated and audited; files written",
+    "  planner=recover decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "agent2   completed      6.04s  1/1 companies have an environmental score",
+    "  planner=off decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "agent3   completed      3.48s  news sentiment written with reliability and shrinkage",
+    "  planner=recover decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "agent4   completed       0.6s  1/1 companies have market data",
+    "  planner=recover decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "agent5   completed      0.35s  6 claims investigated for 1 companies",
+    "  planner=recover decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "agent6   completed      0.21s  1 companies scored or withheld",
+    "  planner=recover decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "agent7   completed      0.24s  1 explanations (0 LLM-written, verified)",
+    "  planner=recover decisions=0 judgements=0 budget=none planning/judging=0.00s/0.00s",
+    "  stage discovery    wall=0.562s  sum_of_parts=0.558s",
+    "  stage acquisition  wall=6.053s  sum_of_parts=15.854s",
+    "  stage consistency  wall=0.357s  sum_of_parts=0.352s",
+    "  stage scoring      wall=0.218s  sum_of_parts=0.214s",
+    "  stage explanation  wall=0.254s  sum_of_parts=0.244s",
+    "  bottleneck: Agent 2 - Environmental Context Agent (6.045s)"
+  ],
+  "run": "INFOSYS_20261126_144446",
+  "error": null,
+  "warning": null,
+  "expected_agents": [
+    "agent0",
+    "agent1",
+    "agent2",
+    "agent3",
+    "agent4",
+    "agent5",
+    "agent6",
+    "agent7"
+  ],
+  "_staging_dir": null,
+  "progress": {
+    "agents": [
+      {
+        "id": "agent0",
+        "status": "completed"
+      },
+      {
+        "id": "agent1",
+        "status": "completed"
+      },
+      {
+        "id": "agent2",
+        "status": "completed"
+      },
+      {
+        "id": "agent3",
+        "status": "completed"
+      },
+      {
+        "id": "agent4",
+        "status": "completed"
+      },
+      {
+        "id": "agent5",
+        "status": "completed"
+      },
+      {
+        "id": "agent6",
+        "status": "completed"
+      },
+      {
+        "id": "agent7",
+        "status": "completed"
+      }
+    ],
+    "completed": 8,
+    "total": 8,
+    "percent": 100,
+    "current": []
+  }
+}

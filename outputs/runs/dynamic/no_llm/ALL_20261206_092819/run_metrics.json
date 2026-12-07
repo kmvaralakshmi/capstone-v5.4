@@ -1,0 +1,2778 @@
+{
+  "schema_version": "1.0",
+  "kind": "pipeline",
+  "trigger": "cli",
+  "run_id": "ALL_20261206_092819",
+  "run_mode": "dynamic",
+  "llm_enabled": false,
+  "llm_variant": "no_llm",
+  "llm_available": false,
+  "llm_effective": false,
+  "llm_description": "none (deterministic policies)",
+  "llm_problem": null,
+  "company": "ALL",
+  "company_key": "ALL",
+  "companies": [],
+  "timestamp": "2026-12-06T03:58:19+00:00",
+  "finished_at": "2026-12-06T04:03:55+00:00",
+  "status": "completed",
+  "error": null,
+  "argv": [
+    "--mode",
+    "dynamic",
+    "--no-llm"
+  ],
+  "source_run_dir": "D:\\capstone-v5.4\\processed-data\\.batch_dynamic_762b4c35669542a29d9229a176de4fc3.staging",
+  "system": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 8,
+    "memory_method": "psutil"
+  },
+  "timing": {
+    "total_seconds": 335.9283,
+    "startup_seconds": 12.44,
+    "run_seconds": 323.8088,
+    "pipeline_seconds": 323.248,
+    "stage_wall_total_seconds": 323.231,
+    "overhead_seconds": 0.017,
+    "stages": {
+      "acquisition": {
+        "wall_seconds": 307.672,
+        "sum_seconds": 347.037,
+        "spans": 4
+      },
+      "consistency": {
+        "wall_seconds": 4.529,
+        "sum_seconds": 4.526,
+        "spans": 1
+      },
+      "scoring": {
+        "wall_seconds": 0.936,
+        "sum_seconds": 0.931,
+        "spans": 1
+      },
+      "explanation": {
+        "wall_seconds": 1.42,
+        "sum_seconds": 1.416,
+        "spans": 1
+      },
+      "validation": {
+        "wall_seconds": 8.674,
+        "sum_seconds": 8.671,
+        "spans": 1
+      }
+    },
+    "bottleneck": {
+      "name": "Agent 3 - ESG News Sentiment Agent",
+      "seconds": 307.599
+    },
+    "custom_timers": [],
+    "telemetry_chart_seconds": 8.995
+  },
+  "agents": {
+    "agent1": {
+      "label": "BRSR extraction (A1)",
+      "status": "completed",
+      "seconds": 13.5597,
+      "start": 0.0011,
+      "end": 13.5608,
+      "rss_mb_at_end": 241.12,
+      "steps": 225,
+      "summary": "all companies extracted, corroborated and audited; files written",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 225,
+        "guardrail": 0
+      }
+    },
+    "agent2": {
+      "label": "CPCB / air quality (A2)",
+      "status": "completed",
+      "seconds": 15.028,
+      "start": 0.0014,
+      "end": 15.0294,
+      "rss_mb_at_end": 240.68,
+      "steps": 49,
+      "summary": "46/46 companies have an environmental score",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 1,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 49,
+        "guardrail": 0
+      }
+    },
+    "agent3": {
+      "label": "News sentiment (A3)",
+      "status": "completed",
+      "seconds": 307.669,
+      "start": 0.0018,
+      "end": 307.6707,
+      "rss_mb_at_end": 121.52,
+      "steps": 5,
+      "summary": "news sentiment written with reliability and shrinkage",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 169,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 5,
+        "guardrail": 0
+      }
+    },
+    "agent4": {
+      "label": "Financial / market (A4)",
+      "status": "completed",
+      "seconds": 10.8784,
+      "start": 0.0022,
+      "end": 10.8806,
+      "rss_mb_at_end": 239.74,
+      "steps": 2,
+      "summary": "46/46 companies have market data",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 2,
+        "guardrail": 0
+      }
+    },
+    "agent5": {
+      "label": "Greenwashing consistency (A5)",
+      "status": "completed",
+      "seconds": 4.5292,
+      "start": 307.6764,
+      "end": 312.2056,
+      "rss_mb_at_end": 129.19,
+      "steps": 321,
+      "summary": "227 claims investigated for 46 companies",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 220,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 321,
+        "guardrail": 0
+      }
+    },
+    "agent6": {
+      "label": "Aggregation / scoring (A6)",
+      "status": "completed",
+      "seconds": 0.936,
+      "start": 312.2094,
+      "end": 313.1453,
+      "rss_mb_at_end": 131.45,
+      "steps": 48,
+      "summary": "46 companies scored or withheld",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 48,
+        "guardrail": 0
+      }
+    },
+    "agent7": {
+      "label": "Explainability (A7)",
+      "status": "completed",
+      "seconds": 1.42,
+      "start": 313.1474,
+      "end": 314.5674,
+      "rss_mb_at_end": 132.32,
+      "steps": 94,
+      "summary": "46 explanations (0 LLM-written, verified)",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 94,
+        "guardrail": 0
+      }
+    },
+    "agent8": {
+      "label": "Validation (A8)",
+      "status": "completed",
+      "seconds": 8.6738,
+      "start": 314.5711,
+      "end": 323.2449,
+      "rss_mb_at_end": 190.41,
+      "steps": 10,
+      "summary": "validation_summary.json written",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 7,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 10,
+        "guardrail": 0
+      }
+    }
+  },
+  "fetches": [
+    {
+      "name": "news:Tata Consultancy Services",
+      "stage": "acquisition",
+      "source": "Google News RSS(cache)",
+      "status": "success",
+      "seconds": 0.153,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TCS.NS",
+      "stage": "acquisition",
+      "source": "yfinance(cache)",
+      "status": "success",
+      "seconds": 0.565,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "air_quality:cpcb",
+      "stage": "acquisition",
+      "source": "data.gov.in CPCB cache",
+      "status": "success",
+      "seconds": 0.077,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:INFY.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 6.811,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MPHASIS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 6.809,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TECHM.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 6.811,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:PERSISTENT.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 6.812,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:COFORGE.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 6.24,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:WIPRO.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 6.95,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:HCLTECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 6.962,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:KPITTECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.363,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:LTTS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.375,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:CYIENT.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.384,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:OFSS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.39,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TATAELXSI.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.402,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ZENSARTECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.472,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:BSOFT.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.587,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:HAPPSTMNDS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.727,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:NEWGEN.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.758,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TATATECH.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.795,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SONATSOFTW.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.784,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ROUTE.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.577,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TANLA.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.789,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:INTELLECT.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.622,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ECLERX.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.274,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:RATEGAIN.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.333,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MASTEK.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.291,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:HGS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.467,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SONACOMS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.496,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:DATAMATICS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.521,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:NIITLTD.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.476,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:AFFLE.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.369,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SUBEXLTD.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.323,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MPSLTD.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.356,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:ETERNAL.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.427,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:SIS.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.544,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:POLICYBZR.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.501,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:NAZARA.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.454,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:PAYTM.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.571,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TATACOMM.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.468,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:DELHIVERY.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.505,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:BHARTIARTL.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.461,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TEJASNET.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.441,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:REDINGTON.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.423,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:INDUSTOWER.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.542,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:TITAN.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.434,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:MAZDOCK.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 0.448,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "market:LTIM.NS",
+      "stage": "acquisition",
+      "source": "yfinance",
+      "status": "success",
+      "seconds": 10.455,
+      "fallback_used": false,
+      "error": null
+    },
+    {
+      "name": "news:Infosys",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 78.432,
+      "fallback_used": true,
+      "error": "GDELT failed: RuntimeError: HTTP 429: GDELT rate limit"
+    },
+    {
+      "name": "news:Wipro",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 77.145,
+      "fallback_used": true,
+      "error": "GDELT failed: RuntimeError: ReadTimeout: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "name": "news:HCL Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.66,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Tech Mahindra",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.29,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:LTIMindtree",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.048,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Mphasis",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.637,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Persistent Systems",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.994,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Coforge",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.401,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:L&T Technology Services",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.543,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Tata Elxsi",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.405,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Oracle Financial Services Software",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.007,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:KPIT Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.618,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Cyient",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.894,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Birlasoft",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 12.749,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Zensar Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.731,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Tata Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.594,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Happiest Minds Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 34.011,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Sonata Software",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.722,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Newgen Software Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.296,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Tanla Platforms",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.134,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Intellect Design Arena",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.635,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Route Mobile",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.797,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:RateGain Travel Technologies",
+      "stage": "acquisition",
+      "source": "Bing News RSS",
+      "status": "success",
+      "seconds": 3.262,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures); Google News RSS returned no articles"
+    },
+    {
+      "name": "news:eClerx Services",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 1.599,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Datamatics Global Services",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.562,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Mastek",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.57,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Sona BLW Precision Forgings",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.755,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Hinduja Global Solutions",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.332,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:NIIT",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.301,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Affle India",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.285,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:MPS",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 3.028,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Subex",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 1.975,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Security and Intelligence Services",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.879,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Eternal (formerly Zomato)",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.741,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:One 97 Communications",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.04,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:PB Fintech",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.698,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Delhivery",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.727,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Nazara Technologies",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.45,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Tata Communications",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.59,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Indus Towers",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 1.984,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Bharti Airtel",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.615,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Tejas Networks",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.692,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Redington",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.405,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Mazagon Dock Shipbuilders",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 3.668,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    },
+    {
+      "name": "news:Titan Company",
+      "stage": "acquisition",
+      "source": "Google News RSS",
+      "status": "success",
+      "seconds": 2.132,
+      "fallback_used": true,
+      "error": "GDELT skipped (2 consecutive failures)"
+    }
+  ],
+  "resources": {
+    "peak_rss_mb": 241.36,
+    "start_rss_mb": 21.77,
+    "end_rss_mb": 191.69,
+    "samples": 5287,
+    "method": "psutil"
+  },
+  "calls": {
+    "llm": {
+      "calls": 0,
+      "seconds": 0,
+      "failed": 0,
+      "judge_requests": 0,
+      "by_kind": {},
+      "timeline": []
+    },
+    "http": {
+      "requests": 55,
+      "seconds": 129.8487,
+      "failed": 9,
+      "by_host": {
+        "api.gdeltproject.org": {
+          "calls": 6,
+          "seconds": 74.9075,
+          "failed": 6
+        },
+        "news.google.com": {
+          "calls": 48,
+          "seconds": 53.9789,
+          "failed": 3
+        },
+        "www.bing.com": {
+          "calls": 1,
+          "seconds": 0.9623,
+          "failed": 0
+        }
+      }
+    },
+    "data_fetches": {
+      "total": 93,
+      "fallbacks": 45,
+      "failed": 0
+    },
+    "llm_usage": {
+      "verdicts": {
+        "llm": 0,
+        "rule": 227,
+        "rule_fallback": 0,
+        "total": 227
+      },
+      "narrations": {
+        "llm": 0,
+        "template": 46,
+        "total": 46
+      },
+      "judge_calls": 220,
+      "judge_seconds": 0.002,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false
+    },
+    "planner_usage": {
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0
+    }
+  },
+  "results": {
+    "available": true,
+    "scores": {
+      "companies": 46,
+      "scored": 46,
+      "master": 63.5191,
+      "base": 66.358,
+      "environmental": 56.7537,
+      "social": 64.5859,
+      "governance": 77.3983,
+      "live_adjustment": -2.8378,
+      "trust_10": 6.3757,
+      "evidence_confidence": 0.9227,
+      "quality_gate": {
+        "Pass": 45,
+        "Partial": 1
+      },
+      "risk_level": {
+        "Medium": 37,
+        "Low": 9
+      },
+      "score_basis": "BRSR + live signals (dynamic)"
+    },
+    "by_company": {
+      "TCS": {
+        "master": 72.32,
+        "base": 75.55,
+        "environmental": 74.1,
+        "social": 63.44,
+        "governance": 88.72,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "INFY": {
+        "master": 77.1,
+        "base": 80.78,
+        "environmental": 80.44,
+        "social": 69.65,
+        "governance": 91.9,
+        "trust_10": 8.12,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.875
+      },
+      "WIPRO": {
+        "master": 71.34,
+        "base": 74.76,
+        "environmental": 69.6,
+        "social": 62.51,
+        "governance": 91.66,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "HCLTECH": {
+        "master": 73.82,
+        "base": 76.45,
+        "environmental": 71.78,
+        "social": 62.8,
+        "governance": 94.23,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.918,
+        "inconsistency_risk": 3.75
+      },
+      "TECHM": {
+        "master": 71.29,
+        "base": 73.34,
+        "environmental": 66.53,
+        "social": 71.28,
+        "governance": 81.95,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "LTIM": {
+        "master": 73.79,
+        "base": 75.74,
+        "environmental": 77.99,
+        "social": 65.08,
+        "governance": 83.89,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "MPHASIS": {
+        "master": 68.58,
+        "base": 71.17,
+        "environmental": 69.63,
+        "social": 65.68,
+        "governance": 77.99,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 4.5
+      },
+      "PERSISTENT": {
+        "master": 75.77,
+        "base": 82.27,
+        "environmental": 86.58,
+        "social": 69.97,
+        "governance": 90.02,
+        "trust_10": 7.19,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 2.812
+      },
+      "COFORGE": {
+        "master": 64.41,
+        "base": 68.22,
+        "environmental": 60.4,
+        "social": 67.2,
+        "governance": 76.8,
+        "trust_10": 6.15,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.854
+      },
+      "LTTS": {
+        "master": 62.09,
+        "base": 66.17,
+        "environmental": 56.38,
+        "social": 61.32,
+        "governance": 80.36,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "TATAELXSI": {
+        "master": 66.19,
+        "base": 69.16,
+        "environmental": 63.38,
+        "social": 69.67,
+        "governance": 74.26,
+        "trust_10": 5.69,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 4.312
+      },
+      "OFSS": {
+        "master": 66.64,
+        "base": 70.2,
+        "environmental": 64.13,
+        "social": 67.1,
+        "governance": 79.11,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "KPITTECH": {
+        "master": 63.81,
+        "base": 68.78,
+        "environmental": 71.7,
+        "social": 69.71,
+        "governance": 65.03,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 4.5
+      },
+      "CYIENT": {
+        "master": 59.93,
+        "base": 62.39,
+        "environmental": 51.91,
+        "social": 66.07,
+        "governance": 68.98,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "BSOFT": {
+        "master": 64.34,
+        "base": 70.16,
+        "environmental": 62.28,
+        "social": 65.19,
+        "governance": 82.63,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "ZENSARTECH": {
+        "master": 73.68,
+        "base": 78.08,
+        "environmental": 72.06,
+        "social": 74.76,
+        "governance": 87.15,
+        "trust_10": 7.94,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.125
+      },
+      "TATATECH": {
+        "master": 61.83,
+        "base": 66.16,
+        "environmental": 44.87,
+        "social": 67.14,
+        "governance": 85.86,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "HAPPSTMNDS": {
+        "master": 59.65,
+        "base": 60.5,
+        "environmental": 43.8,
+        "social": 66.92,
+        "governance": 70.47,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "SONATSOFTW": {
+        "master": 66.81,
+        "base": 70.28,
+        "environmental": 70.48,
+        "social": 73.91,
+        "governance": 66.57,
+        "trust_10": 8.5,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.5
+      },
+      "NEWGEN": {
+        "master": 61.8,
+        "base": 62.99,
+        "environmental": 52.67,
+        "social": 67.13,
+        "governance": 68.98,
+        "trust_10": 5.96,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 4.042
+      },
+      "TANLA": {
+        "master": 64.0,
+        "base": 68.28,
+        "environmental": 59.33,
+        "social": 58.63,
+        "governance": 86.32,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.0
+      },
+      "INTELLECT": {
+        "master": 64.06,
+        "base": 66.7,
+        "environmental": 64.26,
+        "social": 67.36,
+        "governance": 68.42,
+        "trust_10": 6.06,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.938
+      },
+      "ROUTE": {
+        "master": 59.53,
+        "base": 62.59,
+        "environmental": 55.31,
+        "social": 58.01,
+        "governance": 74.12,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "RATEGAIN": {
+        "master": 58.27,
+        "base": 61.81,
+        "environmental": 56.49,
+        "social": 59.5,
+        "governance": 69.23,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      },
+      "ECLERX": {
+        "master": 67.59,
+        "base": 69.95,
+        "environmental": 66.03,
+        "social": 66.92,
+        "governance": 76.7,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "DATAMATICS": {
+        "master": 62.58,
+        "base": 64.13,
+        "environmental": 46.12,
+        "social": 71.96,
+        "governance": 74.01,
+        "trust_10": 5.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 5.0
+      },
+      "MASTEK": {
+        "master": 60.65,
+        "base": 64.13,
+        "environmental": 60.35,
+        "social": 72.13,
+        "governance": 60.04,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.75
+      },
+      "SONACOMS": {
+        "master": 62.46,
+        "base": 66.4,
+        "environmental": 50.78,
+        "social": 65.27,
+        "governance": 82.67,
+        "trust_10": 3.5,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 6.5
+      },
+      "HGS": {
+        "master": 60.03,
+        "base": 61.98,
+        "environmental": 35.6,
+        "social": 79.77,
+        "governance": 70.31,
+        "trust_10": 7.75,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 1.5
+      },
+      "NIITLTD": {
+        "master": 51.61,
+        "base": 54.81,
+        "environmental": 38.63,
+        "social": 65.71,
+        "governance": 59.94,
+        "trust_10": 7.38,
+        "evidence_confidence": 0.927,
+        "inconsistency_risk": 2.625
+      },
+      "AFFLE": {
+        "master": 54.94,
+        "base": 55.86,
+        "environmental": 35.91,
+        "social": 56.54,
+        "governance": 74.56,
+        "trust_10": 7.75,
+        "evidence_confidence": 0.926,
+        "inconsistency_risk": 1.5
+      },
+      "MPSLTD": {
+        "master": 55.12,
+        "base": 57.51,
+        "environmental": 38.65,
+        "social": 58.15,
+        "governance": 75.21,
+        "trust_10": 3.88,
+        "evidence_confidence": 0.926,
+        "inconsistency_risk": 6.125
+      },
+      "SUBEXLTD": {
+        "master": 52.7,
+        "base": 54.85,
+        "environmental": 48.84,
+        "social": 58.39,
+        "governance": 57.25,
+        "trust_10": 6.12,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 3.875
+      },
+      "SIS": {
+        "master": 56.68,
+        "base": 57.98,
+        "environmental": 46.18,
+        "social": 54.17,
+        "governance": 73.12,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 4.5
+      },
+      "ZOMATO": {
+        "master": 71.28,
+        "base": 76.23,
+        "environmental": 74.06,
+        "social": 64.36,
+        "governance": 89.86,
+        "trust_10": 3.77,
+        "evidence_confidence": 0.921,
+        "inconsistency_risk": 6.229
+      },
+      "PAYTM": {
+        "master": 67.2,
+        "base": 69.97,
+        "environmental": 59.58,
+        "social": 62.33,
+        "governance": 87.45,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.375
+      },
+      "POLICYBZR": {
+        "master": 65.21,
+        "base": 68.79,
+        "environmental": 54.73,
+        "social": 58.71,
+        "governance": 92.22,
+        "trust_10": 6.06,
+        "evidence_confidence": 0.92,
+        "inconsistency_risk": 3.938
+      },
+      "DELHIVERY": {
+        "master": 54.46,
+        "base": 57.47,
+        "environmental": 37.58,
+        "social": 58.04,
+        "governance": 76.22,
+        "trust_10": 5.5,
+        "evidence_confidence": 0.92,
+        "inconsistency_risk": 4.5
+      },
+      "NAZARA": {
+        "master": 50.35,
+        "base": 50.01,
+        "environmental": 22.76,
+        "social": 52.15,
+        "governance": 74.37,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.927,
+        "inconsistency_risk": 4.5
+      },
+      "TATACOMM": {
+        "master": 63.73,
+        "base": 65.91,
+        "environmental": 54.98,
+        "social": 55.68,
+        "governance": 86.46,
+        "trust_10": 6.06,
+        "evidence_confidence": 0.92,
+        "inconsistency_risk": 3.938
+      },
+      "INDUSTOWER": {
+        "master": 58.9,
+        "base": 62.24,
+        "environmental": 42.74,
+        "social": 66.26,
+        "governance": 77.28,
+        "trust_10": 7.12,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 2.75
+      },
+      "BHARTIARTL": {
+        "master": 66.01,
+        "base": 68.44,
+        "environmental": 54.52,
+        "social": 61.79,
+        "governance": 88.4,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.0
+      },
+      "TEJASNET": {
+        "master": 50.79,
+        "base": 51.51,
+        "environmental": 37.07,
+        "social": 56.71,
+        "governance": 60.47,
+        "trust_10": 4.83,
+        "evidence_confidence": 0.924,
+        "inconsistency_risk": 5.167
+      },
+      "REDINGTON": {
+        "master": 65.6,
+        "base": 66.8,
+        "environmental": 71.99,
+        "social": 53.92,
+        "governance": 74.25,
+        "trust_10": 7.0,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.0
+      },
+      "MAZDOCK": {
+        "master": 57.15,
+        "base": 58.01,
+        "environmental": 41.02,
+        "social": 69.13,
+        "governance": 63.72,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.75
+      },
+      "TITAN": {
+        "master": 65.79,
+        "base": 66.96,
+        "environmental": 46.45,
+        "social": 72.83,
+        "governance": 81.16,
+        "trust_10": 6.25,
+        "evidence_confidence": 0.923,
+        "inconsistency_risk": 3.75
+      }
+    },
+    "contributions": {
+      "method": "master = (1-W)*BRSR + (1-W)*wt*Trust*10 + sum(live weight * live score * 10); exact additive split",
+      "companies": 46,
+      "master_mean": 63.52,
+      "residual_mean": -0.0005,
+      "items": [
+        {
+          "agent": "agent1",
+          "label": "BRSR extraction (A1)",
+          "points": 49.857,
+          "share": 0.7849,
+          "nominal_weight": 0.7469
+        },
+        {
+          "agent": "agent5",
+          "label": "Greenwashing consistency (A5)",
+          "points": 8.404,
+          "share": 0.1323,
+          "nominal_weight": 0.1318
+        },
+        {
+          "agent": "agent3",
+          "label": "News sentiment (A3)",
+          "points": 1.603,
+          "share": 0.0252,
+          "nominal_weight": 0.0313
+        },
+        {
+          "agent": "agent2",
+          "label": "CPCB / air quality (A2)",
+          "points": 1.646,
+          "share": 0.0259,
+          "nominal_weight": 0.05
+        },
+        {
+          "agent": "agent4",
+          "label": "Financial / market (A4)",
+          "points": 2.009,
+          "share": 0.0316,
+          "nominal_weight": 0.04
+        }
+      ]
+    },
+    "attributions": {
+      "method": "exact additive attribution of the weighted linear scorer vs a mid-scale (5/10) metric baseline (equals the Shapley value for this linear model; SHAP/LIME are not used by this project)",
+      "metrics": 52,
+      "top": [
+        {
+          "metric": "Employee Ethics Awareness Coverage",
+          "pillar": "Governance",
+          "phi": 1.7212,
+          "mean_score_0_10": 9.518,
+          "n": 46
+        },
+        {
+          "metric": "Related-Party Purchases Percentage",
+          "pillar": "Governance",
+          "phi": 0.965,
+          "mean_score_0_10": 7.676,
+          "n": 34
+        },
+        {
+          "metric": "Lost Time Injury Frequency Rate",
+          "pillar": "Social",
+          "phi": 0.8689,
+          "mean_score_0_10": 9.388,
+          "n": 46
+        },
+        {
+          "metric": "Human Rights Training Coverage",
+          "pillar": "Social",
+          "phi": 0.7737,
+          "mean_score_0_10": 8.922,
+          "n": 46
+        },
+        {
+          "metric": "Differently Abled Employees Percentage",
+          "pillar": "Social",
+          "phi": -0.7041,
+          "mean_score_0_10": 1.428,
+          "n": 46
+        },
+        {
+          "metric": "Related-Party Sales Percentage",
+          "pillar": "Governance",
+          "phi": 0.5725,
+          "mean_score_0_10": 6.609,
+          "n": 37
+        },
+        {
+          "metric": "Female Directors Percentage",
+          "pillar": "Governance",
+          "phi": 0.5192,
+          "mean_score_0_10": 6.42,
+          "n": 46
+        },
+        {
+          "metric": "Non-metro Wages Percentage",
+          "pillar": "Social",
+          "phi": -0.5177,
+          "mean_score_0_10": 2.32,
+          "n": 37
+        },
+        {
+          "metric": "Board and KMP Disciplinary Actions",
+          "pillar": "Governance",
+          "phi": 0.4799,
+          "mean_score_0_10": 10.0,
+          "n": 46
+        },
+        {
+          "metric": "Board and KMP Conflict of Interest Complaints",
+          "pillar": "Governance",
+          "phi": 0.4799,
+          "mean_score_0_10": 10.0,
+          "n": 46
+        },
+        {
+          "metric": "Cybersecurity and Data Privacy Policy",
+          "pillar": "Governance",
+          "phi": 0.4799,
+          "mean_score_0_10": 10.0,
+          "n": 46
+        },
+        {
+          "metric": "Conflict-of-Interest Process",
+          "pillar": "Governance",
+          "phi": 0.4775,
+          "mean_score_0_10": 10.0,
+          "n": 40
+        },
+        {
+          "metric": "Plastic and E-waste Percentage",
+          "pillar": "Environmental",
+          "phi": 0.4763,
+          "mean_score_0_10": 7.473,
+          "n": 41
+        },
+        {
+          "metric": "Hazardous Waste Percentage",
+          "pillar": "Environmental",
+          "phi": 0.4679,
+          "mean_score_0_10": 7.409,
+          "n": 41
+        },
+        {
+          "metric": "Anti-Corruption Policy",
+          "pillar": "Governance",
+          "phi": 0.4545,
+          "mean_score_0_10": 9.783,
+          "n": 46
+        }
+      ],
+      "sum_phi_mean": 13.242
+    },
+    "metric_coverage": {
+      "expected": 52,
+      "companies": 46,
+      "found_usable": 49.15,
+      "quarantined": 1.24,
+      "not_found": 1.61,
+      "coverage": 0.9452,
+      "by_pillar": {
+        "Environmental": {
+          "expected": 17,
+          "found": 15.02,
+          "quarantined": 1.24,
+          "not_found": 0.74,
+          "coverage": 0.8836
+        },
+        "Governance": {
+          "expected": 14,
+          "found": 13.37,
+          "quarantined": 0.0,
+          "not_found": 0.63,
+          "coverage": 0.955
+        },
+        "Social": {
+          "expected": 21,
+          "found": 20.76,
+          "quarantined": 0.0,
+          "not_found": 0.24,
+          "coverage": 0.9886
+        }
+      },
+      "by_company": {
+        "TCS": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "INFY": {
+          "found": 49,
+          "quarantined": 1,
+          "not_found": 2,
+          "coverage": 0.9423
+        },
+        "WIPRO": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "HCLTECH": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "TECHM": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "LTIM": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "MPHASIS": {
+          "found": 48,
+          "quarantined": 4,
+          "not_found": 0,
+          "coverage": 0.9231
+        },
+        "PERSISTENT": {
+          "found": 46,
+          "quarantined": 3,
+          "not_found": 3,
+          "coverage": 0.8846
+        },
+        "COFORGE": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "LTTS": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "TATAELXSI": {
+          "found": 49,
+          "quarantined": 3,
+          "not_found": 0,
+          "coverage": 0.9423
+        },
+        "OFSS": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "KPITTECH": {
+          "found": 48,
+          "quarantined": 4,
+          "not_found": 0,
+          "coverage": 0.9231
+        },
+        "CYIENT": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "BSOFT": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "ZENSARTECH": {
+          "found": 49,
+          "quarantined": 2,
+          "not_found": 1,
+          "coverage": 0.9423
+        },
+        "TATATECH": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "HAPPSTMNDS": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "SONATSOFTW": {
+          "found": 49,
+          "quarantined": 0,
+          "not_found": 3,
+          "coverage": 0.9423
+        },
+        "NEWGEN": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "TANLA": {
+          "found": 48,
+          "quarantined": 0,
+          "not_found": 4,
+          "coverage": 0.9231
+        },
+        "INTELLECT": {
+          "found": 47,
+          "quarantined": 1,
+          "not_found": 4,
+          "coverage": 0.9038
+        },
+        "ROUTE": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "RATEGAIN": {
+          "found": 51,
+          "quarantined": 0,
+          "not_found": 1,
+          "coverage": 0.9808
+        },
+        "ECLERX": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "DATAMATICS": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "MASTEK": {
+          "found": 49,
+          "quarantined": 1,
+          "not_found": 2,
+          "coverage": 0.9423
+        },
+        "SONACOMS": {
+          "found": 45,
+          "quarantined": 4,
+          "not_found": 3,
+          "coverage": 0.8654
+        },
+        "HGS": {
+          "found": 47,
+          "quarantined": 3,
+          "not_found": 2,
+          "coverage": 0.9038
+        },
+        "NIITLTD": {
+          "found": 42,
+          "quarantined": 2,
+          "not_found": 8,
+          "coverage": 0.8077
+        },
+        "AFFLE": {
+          "found": 37,
+          "quarantined": 5,
+          "not_found": 10,
+          "coverage": 0.7115
+        },
+        "MPSLTD": {
+          "found": 44,
+          "quarantined": 2,
+          "not_found": 6,
+          "coverage": 0.8462
+        },
+        "SUBEXLTD": {
+          "found": 44,
+          "quarantined": 1,
+          "not_found": 7,
+          "coverage": 0.8462
+        },
+        "SIS": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "ZOMATO": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "PAYTM": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "POLICYBZR": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "DELHIVERY": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "NAZARA": {
+          "found": 42,
+          "quarantined": 4,
+          "not_found": 6,
+          "coverage": 0.8077
+        },
+        "TATACOMM": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        },
+        "INDUSTOWER": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "BHARTIARTL": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        },
+        "TEJASNET": {
+          "found": 47,
+          "quarantined": 4,
+          "not_found": 1,
+          "coverage": 0.9038
+        },
+        "REDINGTON": {
+          "found": 50,
+          "quarantined": 0,
+          "not_found": 2,
+          "coverage": 0.9615
+        },
+        "MAZDOCK": {
+          "found": 50,
+          "quarantined": 1,
+          "not_found": 1,
+          "coverage": 0.9615
+        },
+        "TITAN": {
+          "found": 51,
+          "quarantined": 1,
+          "not_found": 0,
+          "coverage": 0.9808
+        }
+      },
+      "most_missing": [
+        {
+          "metric": "GHG Intensity",
+          "pillar": "Environmental",
+          "missing_share": 0.5652
+        },
+        {
+          "metric": "Related-Party Purchases Percentage",
+          "pillar": "Governance",
+          "missing_share": 0.2609
+        },
+        {
+          "metric": "Waste Intensity per INR crore",
+          "pillar": "Environmental",
+          "missing_share": 0.2391
+        },
+        {
+          "metric": "Related-Party Sales Percentage",
+          "pillar": "Governance",
+          "missing_share": 0.1957
+        },
+        {
+          "metric": "Non-metro Wages Percentage",
+          "pillar": "Social",
+          "missing_share": 0.1957
+        },
+        {
+          "metric": "Water Intensity per INR crore",
+          "pillar": "Environmental",
+          "missing_share": 0.1739
+        },
+        {
+          "metric": "Energy Intensity per INR crore",
+          "pillar": "Environmental",
+          "missing_share": 0.1304
+        },
+        {
+          "metric": "Conflict-of-Interest Process",
+          "pillar": "Governance",
+          "missing_share": 0.1304
+        },
+        {
+          "metric": "Waste Recycled or Reused Percentage",
+          "pillar": "Environmental",
+          "missing_share": 0.1304
+        },
+        {
+          "metric": "Environmental Law Compliance",
+          "pillar": "Environmental",
+          "missing_share": 0.1304
+        },
+        {
+          "metric": "Hazardous Waste Percentage",
+          "pillar": "Environmental",
+          "missing_share": 0.1087
+        },
+        {
+          "metric": "Plastic and E-waste Percentage",
+          "pillar": "Environmental",
+          "missing_share": 0.1087
+        }
+      ],
+      "metrics": null,
+      "audit_status": {
+        "VALID": 2232,
+        "REPAIRED": 29
+      }
+    },
+    "greenwashing": {
+      "companies": 46,
+      "inconsistency_risk": 3.5838,
+      "trust": 6.3757,
+      "risk_level": {
+        "Moderate": 29,
+        "High": 12,
+        "Low": 5
+      },
+      "claims_investigated": 227,
+      "inconsistency_distribution": [
+        3.375,
+        1.875,
+        3.0,
+        3.75,
+        3.375,
+        3.375,
+        4.5,
+        2.812,
+        3.854,
+        3.375,
+        4.312,
+        3.0,
+        4.5,
+        3.375,
+        3.375,
+        1.125,
+        3.375,
+        3.375,
+        1.5,
+        4.042,
+        3.0,
+        3.938,
+        3.0,
+        3.375,
+        3.0,
+        5.0,
+        3.75,
+        6.5,
+        1.5,
+        2.625,
+        1.5,
+        6.125,
+        3.875,
+        4.5,
+        6.229,
+        3.375,
+        3.938,
+        4.5,
+        4.5,
+        3.938,
+        2.75,
+        3.0,
+        5.167,
+        3.0,
+        3.75,
+        3.75
+      ]
+    },
+    "claims": {
+      "claims": 227,
+      "verdicts": {
+        "potential_inconsistency": 151,
+        "consistent": 66,
+        "insufficient_evidence": 10
+      },
+      "mean_confidence": 0.6282,
+      "judgement_source": {
+        "rule": 227
+      },
+      "confidence_values": [
+        0.9,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.6,
+        0.5,
+        0.5,
+        0.5,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.8,
+        0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.8,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.9,
+        0.9,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.6,
+        0.6,
+        0.7,
+        0.8,
+        0.6,
+        0.6,
+        0.9,
+        0.9,
+        0.6,
+        0.9,
+        0.9,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.7,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "llm_judged": 0
+    },
+    "confidence": {
+      "agent1": {
+        "value": 0.9226,
+        "basis": "mean extraction confidence of scored metrics"
+      },
+      "agent2": {
+        "value": 0.7671,
+        "basis": "mean location-evidence confidence"
+      },
+      "agent3": {
+        "value": 0.1702,
+        "basis": "mean sentiment reliability (shrinkage)"
+      },
+      "agent4": {
+        "value": 1.0,
+        "basis": "share of companies with price data (coverage, not a confidence)"
+      },
+      "agent5": {
+        "value": 0.6282,
+        "basis": "mean claim-verdict confidence"
+      },
+      "agent6": {
+        "value": 0.9227,
+        "basis": "mean evidence confidence of the final score"
+      }
+    }
+  },
+  "tests": null,
+  "latest_tests": {
+    "run_id": "TESTS_20261206_081808",
+    "run_mode": "offline",
+    "llm_variant": "no_llm",
+    "timestamp": "2026-12-06T02:46:05+00:00",
+    "dir": "D:\\capstone-v5.4\\outputs\\runs\\offline\\no_llm\\TESTS_20261206_081808",
+    "total": 168,
+    "passed": 166,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "edge_case_tests": 33,
+    "edge_case_passed": 33,
+    "pass_rate": 0.9881,
+    "sum_test_seconds": 71.8839,
+    "modules": {
+      "test_agents": {
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.0563,
+        "edge_case_tests": 10,
+        "edge_case_passed": 10,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3704
+      },
+      "test_core_metrics": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.313,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0833
+      },
+      "test_engine": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 6.2635,
+        "edge_case_tests": 2,
+        "edge_case_passed": 2,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1538
+      },
+      "test_framework": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.1744,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1579
+      },
+      "test_live_feeds": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.9986,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0385
+      },
+      "test_metric_statistics": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.8039,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3333
+      },
+      "test_mode_agreement": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 18.3277,
+        "edge_case_tests": 0,
+        "edge_case_passed": 0,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0
+      },
+      "test_pdf_audit": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.341,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.4286
+      },
+      "test_pipeline": {
+        "total": 9,
+        "passed": 7,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.319,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 0.7778,
+        "edge_case_share": 0.1111
+      },
+      "test_telemetry": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 30.391,
+        "edge_case_tests": 2,
+        "edge_case_passed": 2,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1818
+      },
+      "test_v54": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.6608,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2
+      },
+      "test_v55": {
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.2347,
+        "edge_case_tests": 6,
+        "edge_case_passed": 6,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2609
+      }
+    },
+    "slowest": [
+      {
+        "id": "test_mode_agreement.ModeAgreementTests.test_score_and_market_window_agreement_report",
+        "seconds": 18.2791
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_ablation_chart_needs_both_variants_and_is_mirrored",
+        "seconds": 8.1625
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_llm_calls_are_counted_only_when_a_model_is_really_reachable",
+        "seconds": 7.4849
+      },
+      {
+        "id": "test_engine.CohortCoverage.test_every_filing_is_the_target_year_and_governance_is_covered",
+        "seconds": 6.0253
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_different_companies_are_never_paired",
+        "seconds": 5.919
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_layout_schema_and_charts",
+        "seconds": 3.9041
+      },
+      {
+        "id": "test_pdf_audit.DirectPdfMetricTests.test_company_audit_uses_hcltech_intensity_units_and_page_evidence",
+        "seconds": 2.9941
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_missing_results_do_not_break_the_charts",
+        "seconds": 2.2162
+      }
+    ],
+    "failures": [
+      {
+        "id": "test_pipeline.GoldenPipeline.test_every_metric_row_is_traceable",
+        "outcome": "failed",
+        "message": "np.False_ is not true"
+      },
+      {
+        "id": "test_pipeline.GoldenPipeline.test_scores_match_golden",
+        "outcome": "failed",
+        "message": "np.float64(76.45) != 77.74 within 1 places (np.float64(1.289999999999992) difference) : HCLTECH"
+      }
+    ],
+    "edge_case_method": "heuristic: test name or first docstring line contains an edge-case keyword (empty, missing, invalid, nan, zero, fallback, reject, ...)",
+    "tests_run": 168,
+    "wall_seconds": 123.2474
+  },
+  "artifacts": {
+    "charts_dir": "charts",
+    "charts": [
+      "01_test_coverage.png",
+      "01_test_coverage.svg",
+      "02_execution_latency.png",
+      "02_execution_latency.svg",
+      "03_agent_contributions.png",
+      "03_agent_contributions.svg",
+      "04_model_explainability.png",
+      "04_model_explainability.svg",
+      "05_system_overview_dashboard.png",
+      "05_system_overview_dashboard.svg",
+      "06_llm_ablation_delta.png",
+      "06_llm_ablation_delta.svg",
+      "07_metric_coverage.png",
+      "07_metric_coverage.svg"
+    ]
+  },
+  "ablation": {
+    "status": "ok",
+    "pair": {
+      "llm": "ALL_20261206_093527",
+      "no_llm": "ALL_20261206_092819"
+    },
+    "compare_dir": "runs/dynamic/compare/ALL",
+    "timing": {
+      "total_with_llm": 3885.994,
+      "total_without_llm": 323.8088,
+      "delta_seconds": 3562.1852,
+      "delta_pct": 1100.09,
+      "llm_seconds": 4450.9301
+    },
+    "scores": {
+      "master": -0.068,
+      "base": 0.024,
+      "environmental": 0.0856,
+      "social": -0.0061,
+      "governance": -0.0063,
+      "trust_10": -0.0042,
+      "evidence_confidence": 0.0001,
+      "metric_coverage": -0.0008,
+      "inconsistency_risk": 0.0041
+    },
+    "llm_calls": 396
+  }
+}

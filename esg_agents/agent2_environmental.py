@@ -57,9 +57,17 @@ PROXIES = {"navi mumbai": "mumbai", "noida": "delhi", "gurugram": "delhi",
 
 
 def cpcb_sub_index(pollutant: str, conc: float) -> Optional[float]:
-    for lo, hi, ilo, ihi in BREAKPOINTS.get(pollutant, []):
+    bands = BREAKPOINTS.get(pollutant, [])
+    for lo, hi, ilo, ihi in bands:
         if lo <= conc <= hi:
             return ilo + (conc - lo) * (ihi - ilo) / (hi - lo) if hi > lo else float(ilo)
+    # the published tables are labelled in whole numbers (0-30, 31-60, ...), so a fractional concentration such as
+    # 30.4 or a modelled value falls between two bands: score it as the start of the next band
+    for lo, hi, ilo, ihi in bands:
+        if conc < lo:
+            return float(ilo)
+    if bands and conc > bands[-1][1]:
+        return float(bands[-1][3])                      # beyond the scale: capped at 500
     return None
 
 
@@ -145,13 +153,22 @@ class EnvironmentalAgent(BaseAgent):
             raw = pd.DataFrame()
         else:
             raw = pd.read_csv(rp)
+        rt_kind = "static"
         if self.dynamic:
-            from .data_providers import fetch_cpcb_realtime
-            result = fetch_cpcb_realtime(self.tracker)
-            info["live_cpcb"] = result.provenance.get("note") or result.status
-            if result.payload is not None:
+            from .data_providers import fetch_live_air
+            cities = sorted({o["city"] for c in self.codes for o in
+                             [COMPANIES[c]["headquarters"], *COMPANIES[c].get("major_offices", [])]}
+                            | set(PROXIES.values()) | set(ALIASES.values()))
+            result = fetch_live_air(cities, self.tracker)
+            info["live_air"] = result.provenance.get("note") or result.status
+            if result.payload is not None and not result.payload.empty and \
+                    all(c in result.payload.columns for c in ("city", "station", "pollutant_id", "pollutant_avg")):
                 raw = result.payload
-            if result.provenance.get("kind") in ("live", "cache"):
+            else:
+                info["live_air"] = "live air frame unusable (missing columns); bundled snapshot used"
+                result.provenance["kind"] = "bundled"
+            rt_kind = result.provenance.get("kind", "bundled")
+            if rt_kind in ("live", "cache"):
                 info["realtime_source"] = result.provenance["source"]
         elif self.tracker:
             dates = (pd.to_datetime(raw["last_update"], errors="coerce", dayfirst=True).dropna()
@@ -180,18 +197,22 @@ class EnvironmentalAgent(BaseAgent):
                 pols = set(grp["pollutant_id"])
                 # CPCB rule: >=3 pollutants and at least one particulate
                 if len(pols) >= 3 and ({"PM2.5", "PM10"} & pols):
-                    rows.append({"city": city.lower(), "station": station,
-                                 "aqi": grp["sub"].max()})
+                    stamp = pd.to_datetime(grp["last_update"], errors="coerce", dayfirst=True).max() \
+                        if "last_update" in grp else pd.NaT
+                    rows.append({"city": str(city).lower().replace("_", " ").strip(), "station": station,
+                                 "aqi": grp["sub"].max(),
+                                 "as_of": None if pd.isna(stamp) else stamp.strftime("%Y-%m-%d %H:%M")})
             st = pd.DataFrame(rows)
             if st.empty:
                 rt = pd.DataFrame(columns=["city", "aqi", "n", "max", "min"])
             else:
                 g = st.groupby("city")["aqi"]
                 rt = pd.DataFrame({"aqi": g.mean(), "n": g.size(), "max": g.max(),
-                                   "min": g.min()}).reset_index()
+                                   "min": g.min(), "as_of": st.groupby("city")["as_of"].max()}).reset_index()
             info["realtime"] = {"cities_with_computed_aqi": int(len(rt)),
                                 "note": "single-hour snapshot; lower confidence"}
-        self.memory.update({"hist": hist, "rt": rt, "loaded": True})
+        self.memory.update({"hist": hist, "rt": rt, "loaded": True, "rt_kind": rt_kind,
+                            "rt_source": info.get("realtime_source", "bundled CPCB snapshot")})
         return {"ok": True, **info}
 
     # --------------------------------------------------------------- resolving
@@ -211,7 +232,10 @@ class EnvironmentalAgent(BaseAgent):
             r_ = rt[rt["city"] == name]
             if not r_.empty:
                 r = r_.iloc[0]
-                return {"source": "CPCB real-time snapshot (computed AQI)",
+                live_kind = self.dynamic and self.memory.get("rt_kind") in ("live", "cache")
+                label = (f"{self.memory.get('rt_source')} (computed AQI)" if live_kind
+                         else "CPCB real-time snapshot (computed AQI)")
+                return {"source": label,
                         "aqi": float(r["aqi"]), "max": float(r["max"]),
                         "min": float(r["min"]), "records": int(r["n"]),
                         "base_conf": 0.6}
@@ -235,7 +259,16 @@ class EnvironmentalAgent(BaseAgent):
                             "matched_city": name.title(), "confidence": conf}
         if best:
             result.update(best)
-        else:
+        live = self._live_reading(key)
+        if live:
+            result.update(live)
+            if not best:        # no multi-year record for this city: the live reading is the only evidence
+                result.update({"method": live["live_method"], "matched_city": live["live_matched"],
+                               "source": live["live_source"], "aqi": live["live_aqi"], "max": live["live_max"],
+                               "min": live["live_min"], "records": live["live_n"],
+                               "confidence": live["live_confidence"]})
+                best = result
+        if not best:
             monitored = sorted(set(hist["city"]) | set(rt["city"]))
             from difflib import get_close_matches
             near = get_close_matches(key, monitored, n=5, cutoff=0.5)
@@ -260,6 +293,30 @@ class EnvironmentalAgent(BaseAgent):
         self.memory["city_cache"][key] = result
         return result
 
+    def _live_reading(self, key: str) -> Optional[Dict[str, Any]]:
+        """Most recent live/cached reading for a city (exact -> alias -> proxy), only in dynamic mode."""
+        if not self.dynamic or self.memory.get("rt_kind") not in ("live", "cache"):
+            return None
+        rt = self.memory["rt"]
+        if rt is None or rt.empty:
+            return None
+        modelled = "Open-Meteo" in str(self.memory.get("rt_source", ""))
+        base_conf = 0.7 if modelled else 0.85
+        for method, name, factor in (("exact", key, 1.0), ("alias", ALIASES.get(key), 0.95),
+                                     ("proxy", PROXIES.get(key), 0.55)):
+            if not name:
+                continue
+            r_ = rt[rt["city"] == name]
+            if r_.empty:
+                continue
+            r = r_.iloc[0]
+            return {"live_aqi": float(r["aqi"]), "live_max": float(r["max"]), "live_min": float(r["min"]),
+                    "live_n": int(r["n"]), "live_as_of": r.get("as_of"), "live_method": method,
+                    "live_matched": name.title(), "live_confidence": round(base_conf * factor, 2),
+                    "live_source": ("Open-Meteo CAMS model (24 h, CPCB method)" if modelled
+                                    else "data.gov.in CPCB stations (live)")}
+        return None
+
     def _known_cities(self) -> List[str]:
         h, r = self.memory.get("hist"), self.memory.get("rt")
         names = set(ALIASES) | set(ALIASES.values()) | set(PROXIES)
@@ -274,7 +331,9 @@ class EnvironmentalAgent(BaseAgent):
         info = COMPANIES[code]
         hq = dict(info["headquarters"])
         locs: List[Dict[str, str]] = []
-        xml = next(iter(sorted(XBRL_RAW_DIR.glob(f"{code}_BRSR_*.xml"))), None)
+        from . import filings
+        from .common import TARGET_FY
+        xml = filings.xbrl_path(code, TARGET_FY)
         filing_locs = []
         if xml is not None:
             try:
@@ -327,7 +386,11 @@ class EnvironmentalAgent(BaseAgent):
                 "Data_Records": ev.get("records", 0), "Analysis_Date": today,
                 "AQI_Source": ev.get("source"), "Match_Method": ev["method"], "Location_Evidence": loc.get("evidence"),
                 "Matched_City": ev.get("matched_city"),
-                "Evidence_Confidence": ev.get("confidence", 0.0)})
+                "Evidence_Confidence": ev.get("confidence", 0.0),
+                "Live_AQI": ev.get("live_aqi"),
+                "Live_Risk_Level": risk_level(ev["live_aqi"]) if ev.get("live_aqi") is not None else None,
+                "Live_AQI_Source": ev.get("live_source"), "Live_AQI_AsOf": ev.get("live_as_of"),
+                "Live_Confidence": ev.get("live_confidence")})
             if ers is not None:
                 w = 2.0 if loc["type"] == "Headquarters" else 1.0
                 wsum += w * ers

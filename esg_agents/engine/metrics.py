@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
+from .core_metrics import CORE_UNITS, extract_core
 from .xbrl import Fact, XbrlFiling, truthy
 
 # kWh per unit of the energy unit label used in the filing
@@ -67,6 +68,8 @@ METRIC_UNITS: Dict[str, tuple] = {
     "Board Sustainability Committee": ("Governance", "flag"),
     "Board Size": ("Governance", "count"),
 }
+
+METRIC_UNITS.update(CORE_UNITS)        # the BRSR Core KPIs added in v5.6 (engine/core_metrics.py)
 
 
 def _unit_key(filing: XbrlFiling, fact: Fact) -> str:
@@ -268,4 +271,5 @@ def extract_all(filing: XbrlFiling, scales: Optional[Dict[str, float]] = None) -
     b = truthy(cm.text if cm else None)
     put("Board Sustainability Committee", (1.0 if b else 0.0) if b is not None else None, concept=cm.concept if cm else "", context="DCYMain",
         raw=cm.text if cm else "", note="" if b is not None else "sustainability committee question not answered")
+    extract_core(filing, sc, put)
     return out

@@ -1,26 +1,29 @@
 {
-  "written": "2026-11-25T15:18:55+00:00",
+  "written": "2026-12-06T03:23:00+00:00",
   "report": {
     "agent_id": "agent1",
     "name": "Agent 1 - BRSR Extraction & Audit Agent",
     "status": "completed",
-    "steps": 229,
-    "seconds": 10.26,
+    "steps": 227,
+    "seconds": 442.05,
     "decisions_by_source": {
       "llm": 0,
-      "policy": 229,
+      "policy": 227,
       "guardrail": 0
     },
     "summary": "all companies extracted, corroborated and audited; files written",
     "findings": [],
     "artifacts": [
-      ".batch_offline_ce4a27b3039649ae9c7448dd6cc62136.staging\\brsr_extracted_metrics.csv"
+      ".batch_offline_8093015b9ec34b13b93d3fbd277992bf.staging\\brsr_extracted_metrics.csv"
     ],
-    "llm_mode": false,
+    "llm_mode": true,
     "llm_errors": [],
-    "judgements_by_source": {},
-    "judge_calls": 0,
-    "judge_seconds": 0.0,
+    "judgements_by_source": {
+      "rule_fallback": 4,
+      "llm": 40
+    },
+    "judge_calls": 44,
+    "judge_seconds": 422.602,
     "judge_budget": 300,
     "judge_time_budget_seconds": 1800.0,
     "judge_budget_reached": false,
@@ -28,10 +31,10 @@
     "planner_mode": "recover",
     "llm_planning_calls": 0,
     "llm_planning_decisions": 0,
-    "llm_judgements": 0,
+    "llm_judgements": 44,
     "budget_reason": "none",
     "llm_planning_seconds": 0.0,
-    "llm_judging_seconds": 0.0,
+    "llm_judging_seconds": 422.553,
     "guardrail_rejections": []
   },
   "history": [
@@ -43,7 +46,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TCS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 2.91}"
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"status\": \"read\", \"metrics_found\": 69, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Top-10 Dealer Sales Concentration\"], \"_seconds\": 3.41}"
     },
     {
       "step": 2,
@@ -53,7 +56,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INFY\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.38}"
+      "observation": "{\"ok\": true, \"company\": \"INFY\", \"status\": \"read\", \"metrics_found\": 64, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.28}"
     },
     {
       "step": 3,
@@ -63,7 +66,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"WIPRO\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.12}"
+      "observation": "{\"ok\": true, \"company\": \"WIPRO\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\"], \"_seconds\": 0.2}"
     },
     {
       "step": 4,
@@ -73,7 +76,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.12}"
+      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"status\": \"read\", \"metrics_found\": 68, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.31}"
     },
     {
       "step": 5,
@@ -83,7 +86,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.13}"
+      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.21}"
     },
     {
       "step": 6,
@@ -93,7 +96,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.18}"
+      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"status\": \"read\", \"metrics_found\": 65, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\", \"BRSR Core Assurance\"], \"_seconds\": 0.18}"
     },
     {
       "step": 7,
@@ -103,7 +106,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"status\": \"read\", \"metrics_found\": 67, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.2}"
     },
     {
       "step": 8,
@@ -113,7 +116,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"status\": \"read\", \"metrics_found\": 62, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Non-metro Wages Percentage\", \"Customer Complaints Pending Percentage\", \"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.32}"
     },
     {
       "step": 9,
@@ -123,7 +126,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.14}"
+      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"status\": \"read\", \"metrics_found\": 65, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Purchases Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.14}"
     },
     {
       "step": 10,
@@ -133,7 +136,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.12}"
+      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"status\": \"read\", \"metrics_found\": 65, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\", \"BRSR Core Assurance\"], \"_seconds\": 0.17}"
     },
     {
       "step": 11,
@@ -143,7 +146,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"status\": \"read\", \"metrics_found\": 65, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 12,
@@ -153,7 +156,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"status\": \"read\", \"metrics_found\": 65, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Scope 3 Emissions\", \"Value Chain Safety Assessment\", \"Related-Party Loans Percentage\", \"Top-10 Trading-House Purchase Concentration\", \"Conflict-of-Interest Process\"], \"_seconds\": 0.14}"
     },
     {
       "step": 13,
@@ -163,7 +166,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.12}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 14,
@@ -173,7 +176,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"CYIENT\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.11}"
+      "observation": "{\"ok\": true, \"company\": \"CYIENT\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Sustainably Sourced Inputs Percentage\", \"Customer Complaints Pending Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 15,
@@ -183,7 +186,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.11}"
+      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"status\": \"read\", \"metrics_found\": 68, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 16,
@@ -193,7 +196,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"status\": \"read\", \"metrics_found\": 64, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.12}"
     },
     {
       "step": 17,
@@ -203,7 +206,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.07}"
+      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"status\": \"read\", \"metrics_found\": 68, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Scope 3 Emissions\", \"Top-10 Dealer Sales Concentration\"], \"_seconds\": 0.14}"
     },
     {
       "step": 18,
@@ -213,7 +216,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"status\": \"read\", \"metrics_found\": 67, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Related-Party Purchases Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 19,
@@ -223,7 +226,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"status\": \"read\", \"metrics_found\": 62, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Non-metro Wages Percentage\", \"Customer Complaints Pending Percentage\", \"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.18}"
     },
     {
       "step": 20,
@@ -233,7 +236,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.07}"
+      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"status\": \"read\", \"metrics_found\": 63, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Scope 3 Emissions\", \"Customer Complaints Pending Percentage\", \"Value Chain Safety Assessment\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\", \"Conflict-of-Interest Process\"], \"_seconds\": 0.14}"
     },
     {
       "step": 21,
@@ -243,7 +246,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TANLA\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"TANLA\", \"status\": \"read\", \"metrics_found\": 60, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Environmental Law Compliance\", \"Sustainably Sourced Inputs Percentage\", \"Non-metro Wages Percentage\", \"Customer Complaints Pending Percentage\", \"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.18}"
     },
     {
       "step": 22,
@@ -253,7 +256,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"status\": \"read\", \"metrics_found\": 22, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Employee Wellbeing Spend\"], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"status\": \"read\", \"metrics_found\": 59, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Employee Wellbeing Spend\", \"Women's Share of Wages\", \"Non-metro Wages Percentage\", \"Value Chain Safety Assessment\", \"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.16}"
     },
     {
       "step": 23,
@@ -263,7 +266,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ROUTE\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"ROUTE\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Environmental Law Compliance\", \"Customer Complaints Pending Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.16}"
     },
     {
       "step": 24,
@@ -273,7 +276,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.07}"
+      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Environmental Law Compliance\", \"Sustainably Sourced Inputs Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.13}"
     },
     {
       "step": 25,
@@ -283,7 +286,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"status\": \"read\", \"metrics_found\": 65, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.14}"
     },
     {
       "step": 26,
@@ -293,7 +296,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.13}"
     },
     {
       "step": 27,
@@ -303,7 +306,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MASTEK\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"MASTEK\", \"status\": \"read\", \"metrics_found\": 64, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Non-metro Wages Percentage\", \"Customer Complaints Pending Percentage\", \"Related-Party Purchases Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.13}"
     },
     {
       "step": 28,
@@ -313,7 +316,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"status\": \"read\", \"metrics_found\": 60, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Environmental Law Compliance\", \"Scope 3 Emissions\", \"Customer Complaints Pending Percentage\", \"Value Chain Safety Assessment\", \"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.14}"
     },
     {
       "step": 29,
@@ -323,7 +326,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HGS\", \"status\": \"read\", \"metrics_found\": 22, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Employee Wellbeing Spend\"], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"HGS\", \"status\": \"read\", \"metrics_found\": 63, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Employee Wellbeing Spend\", \"Scope 3 Emissions\", \"Non-metro Wages Percentage\", \"Value Chain Safety Assessment\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\", \"Conflict-of-Interest Process\"], \"_seconds\": 0.16}"
     },
     {
       "step": 30,
@@ -333,7 +336,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NIITLTD\", \"status\": \"read\", \"metrics_found\": 21, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\", \"Employee Wellbeing Spend\"], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"NIITLTD\", \"status\": \"read\", \"metrics_found\": 56, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\", \"Employee Wellbeing Spend\", \"Hazardous Waste Percentage\", \"Plastic and E-waste Percentage\", \"Landfill Disposal Percentage\", \"Waste Recycled or Reused Percentage\", \"Women's Share of Wages\", \"Customer Complaints Pending Percentage\", \"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\"], \"_seconds\": 0.13}"
     },
     {
       "step": 31,
@@ -343,7 +346,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"status\": \"read\", \"metrics_found\": 17, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Total Energy Consumption\", \"Renewable Energy Percentage\", \"Energy Intensity\", \"Scope 1 and 2 Emissions\", \"GHG Intensity\", \"Waste Recovered Percentage\"], \"_seconds\": 0.07}"
+      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"status\": \"read\", \"metrics_found\": 49, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Total Energy Consumption\", \"Renewable Energy Percentage\", \"Energy Intensity\", \"Scope 1 and 2 Emissions\", \"GHG Intensity\", \"Waste Recovered Percentage\", \"Renewable Electricity Percentage\", \"Hazardous Waste Percentage\", \"Plastic and E-waste Percentage\", \"Landfill Disposal Percentage\"], \"_seconds\": 0.11}"
     },
     {
       "step": 32,
@@ -353,7 +356,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPSLTD\", \"status\": \"read\", \"metrics_found\": 22, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\"], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"MPSLTD\", \"status\": \"read\", \"metrics_found\": 58, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\", \"Hazardous Waste Percentage\", \"Plastic and E-waste Percentage\", \"Landfill Disposal Percentage\", \"Waste Recycled or Reused Percentage\", \"Scope 3 Emissions\", \"Sustainably Sourced Inputs Percentage\", \"Non-metro Wages Percentage\", \"Customer Complaints Pending Percentage\", \"Value Chain Safety Assessment\"], \"_seconds\": 0.13}"
     },
     {
       "step": 33,
@@ -363,7 +366,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"status\": \"read\", \"metrics_found\": 22, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\"], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"status\": \"read\", \"metrics_found\": 58, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\", \"Hazardous Waste Percentage\", \"Plastic and E-waste Percentage\", \"Landfill Disposal Percentage\", \"Waste Recycled or Reused Percentage\", \"Environmental Law Compliance\", \"Scope 3 Emissions\", \"Customer Complaints Pending Percentage\", \"Value Chain Safety Assessment\", \"Top-10 Dealer Sales Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 34,
@@ -373,7 +376,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SIS\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"SIS\", \"status\": \"read\", \"metrics_found\": 65, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Sustainably Sourced Inputs Percentage\", \"Customer Complaints Pending Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.16}"
     },
     {
       "step": 35,
@@ -383,7 +386,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"status\": \"read\", \"metrics_found\": 68, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.13}"
     },
     {
       "step": 36,
@@ -393,7 +396,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"status\": \"read\", \"metrics_found\": 67, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Sustainably Sourced Inputs Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 37,
@@ -403,7 +406,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"status\": \"read\", \"metrics_found\": 67, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Scope 3 Emissions\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 38,
@@ -413,7 +416,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Environmental Law Compliance\", \"Customer Complaints Pending Percentage\", \"Value Chain Safety Assessment\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 39,
@@ -423,7 +426,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"status\": \"read\", \"metrics_found\": 22, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\"], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"status\": \"read\", \"metrics_found\": 60, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Waste Recovered Percentage\", \"Hazardous Waste Percentage\", \"Plastic and E-waste Percentage\", \"Landfill Disposal Percentage\", \"Waste Recycled or Reused Percentage\", \"Scope 3 Emissions\", \"Non-metro Wages Percentage\", \"Customer Complaints Pending Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 40,
@@ -433,7 +436,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"status\": \"read\", \"metrics_found\": 69, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Top-10 Dealer Sales Concentration\"], \"_seconds\": 0.17}"
     },
     {
       "step": 41,
@@ -443,7 +446,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"status\": \"read\", \"metrics_found\": 67, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Customer Complaints Pending Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.18}"
     },
     {
       "step": 42,
@@ -453,7 +456,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.1}"
+      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"status\": \"read\", \"metrics_found\": 68, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Scope 3 Emissions\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.19}"
     },
     {
       "step": 43,
@@ -463,7 +466,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"status\": \"read\", \"metrics_found\": 67, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Gender Pay Ratio\", \"Customer Complaints Pending Percentage\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 44,
@@ -473,7 +476,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"REDINGTON\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"REDINGTON\", \"status\": \"read\", \"metrics_found\": 66, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Related-Party Purchases Percentage\", \"Related-Party Sales Percentage\", \"Related-Party Loans Percentage\", \"Related-Party Investments Percentage\"], \"_seconds\": 0.15}"
     },
     {
       "step": 45,
@@ -483,7 +486,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MAZDOCK\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"company\": \"MAZDOCK\", \"status\": \"read\", \"metrics_found\": 64, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [\"Sustainably Sourced Inputs Percentage\", \"Customer Complaints Pending Percentage\", \"Related-Party Purchases Percentage\", \"Related-Party Loans Percentage\", \"Top-10 Dealer Sales Concentration\", \"Top-10 Trading-House Purchase Concentration\"], \"_seconds\": 0.15}"
     },
     {
       "step": 46,
@@ -493,7 +496,7 @@
       },
       "thought": "extract exact XBRL concepts",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"status\": \"read\", \"metrics_found\": 23, \"metrics_total\": 23, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"status\": \"read\", \"metrics_found\": 70, \"metrics_total\": 70, \"period\": [\"2024-04-01\", \"2025-03-31\"], \"missing\": [], \"_seconds\": 0.18}"
     },
     {
       "step": 47,
@@ -503,7 +506,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TCS\", \"pdf\": \"TCS_BR_24-25.pdf\", \"pages\": 43, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"pdf\": \"TCS_BR_24-25.pdf\", \"pages\": 43, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.05}"
     },
     {
       "step": 48,
@@ -513,7 +516,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INFY\", \"pdf\": \"INFY_BR_24-25.pdf\", \"pages\": 369, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.12}"
+      "observation": "{\"ok\": true, \"company\": \"INFY\", \"pdf\": \"INFY_BR_24-25.pdf\", \"pages\": 369, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.2}"
     },
     {
       "step": 49,
@@ -523,7 +526,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"WIPRO\", \"pdf\": \"WIPRO_BR_24-25.pdf\", \"pages\": 51, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"WIPRO\", \"pdf\": \"WIPRO_BR_24-25.pdf\", \"pages\": 51, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.05}"
     },
     {
       "step": 50,
@@ -533,7 +536,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"pdf\": \"HCLTECH_BR_24-25.pdf\", \"pages\": 69, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"pdf\": \"HCLTECH_BR_24-25.pdf\", \"pages\": 69, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.05}"
     },
     {
       "step": 51,
@@ -543,7 +546,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"pdf\": \"TECHM_BR_24-25.pdf\", \"pages\": 43, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"pdf\": \"TECHM_BR_24-25.pdf\", \"pages\": 43, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.04}"
     },
     {
       "step": 52,
@@ -553,7 +556,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"pdf\": \"LTIM_BR_24-25.pdf\", \"pages\": 238, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.14}"
+      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"pdf\": \"LTIM_BR_24-25.pdf\", \"pages\": 238, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.18}"
     },
     {
       "step": 53,
@@ -563,7 +566,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"pdf\": \"MPHASIS_BR_24-25.pdf\", \"pages\": 295, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.14}"
+      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"pdf\": \"MPHASIS_BR_24-25.pdf\", \"pages\": 295, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.21}"
     },
     {
       "step": 54,
@@ -573,7 +576,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"pdf\": \"PERSISTENT_BR_24-25.pdf\", \"pages\": 35, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"pdf\": \"PERSISTENT_BR_24-25.pdf\", \"pages\": 35, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.06}"
     },
     {
       "step": 55,
@@ -583,7 +586,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"pdf\": \"COFORGE_BR_24-25.pdf\", \"pages\": 45, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"pdf\": \"COFORGE_BR_24-25.pdf\", \"pages\": 45, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.04}"
     },
     {
       "step": 56,
@@ -593,7 +596,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"pdf\": \"LTTS_BR_24-25.pdf\", \"pages\": 444, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.11}"
+      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"pdf\": \"LTTS_BR_24-25.pdf\", \"pages\": 444, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.17}"
     },
     {
       "step": 57,
@@ -603,7 +606,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"pdf\": \"TATAELXSI_BR_24-25.pdf\", \"pages\": 47, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"pdf\": \"TATAELXSI_BR_24-25.pdf\", \"pages\": 47, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
     },
     {
       "step": 58,
@@ -613,7 +616,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"pdf\": \"OFSS_BR_24-25.pdf\", \"pages\": 25, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"pdf\": \"OFSS_BR_24-25.pdf\", \"pages\": 25, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
     },
     {
       "step": 59,
@@ -623,7 +626,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"pdf\": \"KPITTECH_BR_24-25.pdf\", \"pages\": 61, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"pdf\": \"KPITTECH_BR_24-25.pdf\", \"pages\": 61, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.04}"
     },
     {
       "step": 60,
@@ -633,7 +636,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"CYIENT\", \"pdf\": \"CYIENT_BR_24-25.pdf\", \"pages\": 450, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"CYIENT\", \"pdf\": \"CYIENT_BR_24-25.pdf\", \"pages\": 450, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.14}"
     },
     {
       "step": 61,
@@ -643,7 +646,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"pdf\": \"BSOFT_BR_24-25.pdf\", \"pages\": 27, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"pdf\": \"BSOFT_BR_24-25.pdf\", \"pages\": 27, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
     },
     {
       "step": 62,
@@ -653,7 +656,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"pdf\": \"ZENSARTECH_BR_24-25.pdf\", \"pages\": 54, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 1, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"pdf\": \"ZENSARTECH_BR_24-25.pdf\", \"pages\": 54, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 1, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.06}"
     },
     {
       "step": 63,
@@ -663,7 +666,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"pdf\": \"TATATECH_BR_24-25.pdf\", \"pages\": 25, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"pdf\": \"TATATECH_BR_24-25.pdf\", \"pages\": 25, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.05}"
     },
     {
       "step": 64,
@@ -673,7 +676,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"pdf\": \"HAPPSTMNDS_BR_24-25.pdf\", \"pages\": 39, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"pdf\": \"HAPPSTMNDS_BR_24-25.pdf\", \"pages\": 39, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.08}"
     },
     {
       "step": 65,
@@ -683,7 +686,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"pdf\": \"SONATSOFTW_BR_24-25.pdf\", \"pages\": 40, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.05}"
+      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"pdf\": \"SONATSOFTW_BR_24-25.pdf\", \"pages\": 40, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
     },
     {
       "step": 66,
@@ -693,7 +696,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"pdf\": \"NEWGEN_BR_24-25.pdf\", \"pages\": 30, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"pdf\": \"NEWGEN_BR_24-25.pdf\", \"pages\": 30, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
     },
     {
       "step": 67,
@@ -703,7 +706,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TANLA\", \"pdf\": \"TANLA_BR_24-25.pdf\", \"pages\": 43, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"TANLA\", \"pdf\": \"TANLA_BR_24-25.pdf\", \"pages\": 43, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.08}"
     },
     {
       "step": 68,
@@ -713,7 +716,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"pdf\": \"INTELLECT_BR_24-25.pdf\", \"pages\": 39, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.04}"
+      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"pdf\": \"INTELLECT_BR_24-25.pdf\", \"pages\": 39, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.09}"
     },
     {
       "step": 69,
@@ -733,7 +736,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"pdf\": \"RATEGAIN_BR_24-25.pdf\", \"pages\": 46, \"MATCH\": 0, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 5, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"pdf\": \"RATEGAIN_BR_24-25.pdf\", \"pages\": 46, \"MATCH\": 0, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 5, \"_seconds\": 0.02}"
     },
     {
       "step": 71,
@@ -743,7 +746,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"pdf\": \"ECLERX_BR_24-25.pdf\", \"pages\": 37, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"pdf\": \"ECLERX_BR_24-25.pdf\", \"pages\": 37, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.04}"
     },
     {
       "step": 72,
@@ -753,7 +756,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"pdf\": \"DATAMATICS_BR_24-25.pdf\", \"pages\": 220, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 1, \"_seconds\": 0.11}"
+      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"pdf\": \"DATAMATICS_BR_24-25.pdf\", \"pages\": 220, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 1, \"_seconds\": 0.22}"
     },
     {
       "step": 73,
@@ -773,7 +776,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"pdf\": \"SONACOMS_BR_24-25.pdf\", \"pages\": 57, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"pdf\": \"SONACOMS_BR_24-25.pdf\", \"pages\": 57, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.08}"
     },
     {
       "step": 75,
@@ -783,7 +786,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HGS\", \"pdf\": \"HGS_BR_24-25.pdf\", \"pages\": 29, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"HGS\", \"pdf\": \"HGS_BR_24-25.pdf\", \"pages\": 29, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
     },
     {
       "step": 76,
@@ -803,7 +806,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"pdf\": \"AFFLE_BR_24-25.pdf\", \"pages\": 32, \"MATCH\": 1, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"pdf\": \"AFFLE_BR_24-25.pdf\", \"pages\": 32, \"MATCH\": 1, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
     },
     {
       "step": 78,
@@ -823,7 +826,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"pdf\": \"SUBEXLTD_BR_24-25.pdf\", \"pages\": 23, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"pdf\": \"SUBEXLTD_BR_24-25.pdf\", \"pages\": 23, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
     },
     {
       "step": 80,
@@ -833,7 +836,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SIS\", \"pdf\": \"SIS_BR_24-25.pdf\", \"pages\": 41, \"MATCH\": 1, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 4, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"SIS\", \"pdf\": \"SIS_BR_24-25.pdf\", \"pages\": 41, \"MATCH\": 1, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 4, \"NOT_FOUND\": 0, \"_seconds\": 0.06}"
     },
     {
       "step": 81,
@@ -843,7 +846,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"pdf\": \"ZOMATO_BR_24-25.pdf\", \"pages\": 384, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"pdf\": \"ZOMATO_BR_24-25.pdf\", \"pages\": 384, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.21}"
     },
     {
       "step": 82,
@@ -853,7 +856,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"pdf\": \"PAYTM_BR_24-25.pdf\", \"pages\": 54, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"pdf\": \"PAYTM_BR_24-25.pdf\", \"pages\": 54, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.07}"
     },
     {
       "step": 83,
@@ -863,7 +866,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"pdf\": \"POLICYBZR_BR_24-25.pdf\", \"pages\": 47, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"pdf\": \"POLICYBZR_BR_24-25.pdf\", \"pages\": 47, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.06}"
     },
     {
       "step": 84,
@@ -883,7 +886,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"pdf\": \"NAZARA_BR_24-25.pdf\", \"pages\": 344, \"MATCH\": 3, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.06}"
+      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"pdf\": \"NAZARA_BR_24-25.pdf\", \"pages\": 344, \"MATCH\": 3, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.09}"
     },
     {
       "step": 86,
@@ -893,7 +896,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"pdf\": \"TATACOMM_BR_24-25.pdf\", \"pages\": 71, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 1, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"pdf\": \"TATACOMM_BR_24-25.pdf\", \"pages\": 71, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 1, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.03}"
     },
     {
       "step": 87,
@@ -903,7 +906,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"pdf\": \"INDUSTOWER_BR_24-25.pdf\", \"pages\": 253, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.12}"
+      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"pdf\": \"INDUSTOWER_BR_24-25.pdf\", \"pages\": 253, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.19}"
     },
     {
       "step": 88,
@@ -913,7 +916,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"pdf\": \"BHARTIARTL_BR_24-25.pdf\", \"pages\": 16, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 1, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"pdf\": \"BHARTIARTL_BR_24-25.pdf\", \"pages\": 16, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 1, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
     },
     {
       "step": 89,
@@ -923,7 +926,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"pdf\": \"TEJASNET_BR_24-25.pdf\", \"pages\": 32, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"pdf\": \"TEJASNET_BR_24-25.pdf\", \"pages\": 32, \"MATCH\": 4, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 1, \"NOT_FOUND\": 0, \"_seconds\": 0.04}"
     },
     {
       "step": 90,
@@ -933,7 +936,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"REDINGTON\", \"pdf\": \"REDINGTON_BR_24-25.pdf\", \"pages\": 17, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"REDINGTON\", \"pdf\": \"REDINGTON_BR_24-25.pdf\", \"pages\": 17, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.02}"
     },
     {
       "step": 91,
@@ -953,7 +956,7 @@
       },
       "thought": "corroborate against the PDF",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"pdf\": \"TITAN_BR_24-25.pdf\", \"pages\": 455, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.13}"
+      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"pdf\": \"TITAN_BR_24-25.pdf\", \"pages\": 455, \"MATCH\": 5, \"MATCH_AFTER_SCALE\": 0, \"MISMATCH\": 0, \"NOT_FOUND\": 0, \"_seconds\": 0.2}"
     },
     {
       "step": 93,
@@ -973,7 +976,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INFY\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [1000.0, 100000.0]}], \"_seconds\": 0.04}"
+      "observation": "{\"ok\": true, \"company\": \"INFY\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [1000.0, 100000.0]}], \"_seconds\": 0.11}"
     },
     {
       "step": 95,
@@ -993,7 +996,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 1,170,550 for 223,420 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 1,170,550 for 223,420 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.09}"
     },
     {
       "step": 97,
@@ -1003,7 +1006,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.01}"
     },
     {
       "step": 98,
@@ -1013,7 +1016,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"open_issues\": [], \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.13}"
     },
     {
       "step": 99,
@@ -1023,7 +1026,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 92,710 for 12,269 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.07}"
+      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 92,710 for 12,269 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.57}"
     },
     {
       "step": 100,
@@ -1033,7 +1036,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 119,387 for 22,205 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 119,387 for 22,205 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.08}"
     },
     {
       "step": 101,
@@ -1043,7 +1046,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"open_issues\": [], \"_seconds\": 0.03}"
     },
     {
       "step": 102,
@@ -1053,7 +1056,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.12}"
     },
     {
       "step": 103,
@@ -1063,7 +1066,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 3,729 for 11,973 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0, 1000000000.0]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 3,729 for 11,973 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0, 1000000000.0]}], \"_seconds\": 0.06}"
     },
     {
       "step": 104,
@@ -1083,7 +1086,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"energy\", \"metric\": \"Total Energy Consumption\", \"reason\": \"PDF value unavailable; 7.21278e-09 outside plausible range [0.01, 5000]\", \"candidates\": [10000000.0, 1000000000.0]}, {\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"energy\", \"metric\": \"Total Energy Consumption\", \"reason\": \"PDF value unavailable; 7.21278e-09 outside plausible range [0.01, 5000]\", \"candidates\": [10000000.0, 1000000000.0]}, {\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.05}"
     },
     {
       "step": 106,
@@ -1103,7 +1106,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.02}"
     },
     {
       "step": 108,
@@ -1113,7 +1116,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.03}"
     },
     {
       "step": 109,
@@ -1173,7 +1176,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.04}"
     },
     {
       "step": 115,
@@ -1233,7 +1236,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 35,460 for 1,495 employees is implausible\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 35,460 for 1,495 employees is implausible\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.11}"
     },
     {
       "step": 121,
@@ -1243,7 +1246,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HGS\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"HGS\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.01}"
     },
     {
       "step": 122,
@@ -1263,7 +1266,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 7,144 for 617 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 7,144 for 617 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.04}"
     },
     {
       "step": 124,
@@ -1283,7 +1286,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 126,
@@ -1293,7 +1296,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SIS\", \"open_issues\": [], \"_seconds\": 0.05}"
+      "observation": "{\"ok\": true, \"company\": \"SIS\", \"open_issues\": [], \"_seconds\": 0.1}"
     },
     {
       "step": 127,
@@ -1303,7 +1306,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [1000.0]}], \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [1000.0]}], \"_seconds\": 0.19}"
     },
     {
       "step": 128,
@@ -1313,7 +1316,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [1000.0, 100000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [1000.0, 100000.0]}], \"_seconds\": 0.02}"
     },
     {
       "step": 129,
@@ -1323,7 +1326,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 4,977 for 22,329 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0, 1000000000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 4,977 for 22,329 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0, 1000000000.0]}], \"_seconds\": 0.06}"
     },
     {
       "step": 130,
@@ -1343,7 +1346,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.06}"
+      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.37}"
     },
     {
       "step": 132,
@@ -1353,7 +1356,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 23,109 for 13,047 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 23,109 for 13,047 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.1}"
     },
     {
       "step": 133,
@@ -1383,7 +1386,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 8,916 for 2,370 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"open_issues\": [{\"quantity\": \"revenue\", \"metric\": \"GHG Intensity\", \"reason\": \"revenue INR 8,916 for 2,370 employees is implausible\", \"candidates\": [100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.05}"
     },
     {
       "step": 136,
@@ -1413,7 +1416,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.04}"
+      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.11}"
     },
     {
       "step": 139,
@@ -1424,7 +1427,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule_fallback\", \"_seconds\": 24.26}"
     },
     {
       "step": 140,
@@ -1434,7 +1437,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INFY\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"INFY\", \"open_issues\": [], \"_seconds\": 0.1}"
     },
     {
       "step": 141,
@@ -1445,7 +1448,7 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 10.45}"
     },
     {
       "step": 142,
@@ -1455,7 +1458,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"open_issues\": [], \"_seconds\": 0.02}"
     },
     {
       "step": 143,
@@ -1466,7 +1469,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 25.55}"
     },
     {
       "step": 144,
@@ -1476,10 +1479,31 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 145,
+      "tool": "resolve_scale_issue",
+      "args": {
+        "company_code": "LTIM",
+        "quantity": "ghg"
+      },
+      "thought": "resolve open ghg scale issue",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 31.17}"
+    },
+    {
+      "step": 146,
+      "tool": "audit_company",
+      "args": {
+        "company_code": "LTIM"
+      },
+      "thought": "plausibility audit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"open_issues\": [], \"_seconds\": 0.12}"
+    },
+    {
+      "step": 147,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "MPHASIS",
@@ -1487,20 +1511,20 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 15.53}"
     },
     {
-      "step": 146,
+      "step": 148,
       "tool": "audit_company",
       "args": {
         "company_code": "MPHASIS"
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"open_issues\": [], \"_seconds\": 0.43}"
     },
     {
-      "step": 147,
+      "step": 149,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "PERSISTENT",
@@ -1508,10 +1532,10 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": 1000000.0, \"source\": \"llm\", \"_seconds\": 11.65}"
     },
     {
-      "step": 148,
+      "step": 150,
       "tool": "audit_company",
       "args": {
         "company_code": "PERSISTENT"
@@ -1519,27 +1543,6 @@
       "thought": "plausibility audit",
       "source": "policy",
       "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"open_issues\": [], \"_seconds\": 0.0}"
-    },
-    {
-      "step": 149,
-      "tool": "resolve_scale_issue",
-      "args": {
-        "company_code": "COFORGE",
-        "quantity": "ghg"
-      },
-      "thought": "resolve open ghg scale issue",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
-    },
-    {
-      "step": 150,
-      "tool": "audit_company",
-      "args": {
-        "company_code": "COFORGE"
-      },
-      "thought": "plausibility audit",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"open_issues\": [], \"_seconds\": 0.0}"
     },
     {
       "step": 151,
@@ -1550,7 +1553,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 22.17}"
     },
     {
       "step": 152,
@@ -1560,7 +1563,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"open_issues\": [], \"_seconds\": 0.11}"
     },
     {
       "step": 153,
@@ -1571,7 +1574,7 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 10.64}"
     },
     {
       "step": 154,
@@ -1581,7 +1584,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"open_issues\": [], \"_seconds\": 0.04}"
     },
     {
       "step": 155,
@@ -1592,7 +1595,7 @@
       },
       "thought": "resolve open energy scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"energy\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"energy\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 13.15}"
     },
     {
       "step": 156,
@@ -1602,7 +1605,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.05}"
     },
     {
       "step": 157,
@@ -1613,7 +1616,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 21.19}"
     },
     {
       "step": 158,
@@ -1623,7 +1626,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.03}"
     },
     {
       "step": 159,
@@ -1634,7 +1637,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 10.64}"
     },
     {
       "step": 160,
@@ -1644,7 +1647,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0.000304736 outside plausible range [0.005, 50000]\", \"candidates\": [1000.0, 100000.0, 1000000.0, 10000000.0]}], \"_seconds\": 0.03}"
     },
     {
       "step": 161,
@@ -1655,7 +1658,7 @@
       },
       "thought": "resolve open water scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.09}"
     },
     {
       "step": 162,
@@ -1665,7 +1668,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"open_issues\": [], \"_seconds\": 0.03}"
     },
     {
       "step": 163,
@@ -1676,7 +1679,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 20.27}"
     },
     {
       "step": 164,
@@ -1686,7 +1689,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 165,
@@ -1697,7 +1700,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 5.52}"
     },
     {
       "step": 166,
@@ -1707,7 +1710,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [1000.0, 100000.0]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [1000.0, 100000.0]}], \"_seconds\": 0.01}"
     },
     {
       "step": 167,
@@ -1718,7 +1721,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 11.42}"
     },
     {
       "step": 168,
@@ -1728,7 +1731,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 169,
@@ -1739,7 +1742,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule_fallback\", \"_seconds\": 12.14}"
     },
     {
       "step": 170,
@@ -1749,7 +1752,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 171,
@@ -1760,7 +1763,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.38}"
     },
     {
       "step": 172,
@@ -1770,7 +1773,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 173,
@@ -1781,7 +1784,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 3.85}"
     },
     {
       "step": 174,
@@ -1791,7 +1794,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 175,
@@ -1802,7 +1805,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 3.4}"
     },
     {
       "step": 176,
@@ -1812,7 +1815,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.02}"
     },
     {
       "step": 177,
@@ -1823,7 +1826,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 5.27}"
     },
     {
       "step": 178,
@@ -1833,7 +1836,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
       "step": 179,
@@ -1844,7 +1847,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 5.77}"
     },
     {
       "step": 180,
@@ -1865,7 +1868,7 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.95}"
     },
     {
       "step": 182,
@@ -1875,7 +1878,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"open_issues\": [], \"_seconds\": 0.06}"
     },
     {
       "step": 183,
@@ -1886,7 +1889,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 3.57}"
     },
     {
       "step": 184,
@@ -1896,7 +1899,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HGS\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"HGS\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.01}"
     },
     {
       "step": 185,
@@ -1907,7 +1910,7 @@
       },
       "thought": "resolve open water scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.22}"
     },
     {
       "step": 186,
@@ -1928,7 +1931,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.72}"
     },
     {
       "step": 188,
@@ -1949,7 +1952,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 3.18}"
     },
     {
       "step": 190,
@@ -1970,7 +1973,7 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 6.36}"
     },
     {
       "step": 192,
@@ -1980,7 +1983,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.03}"
     },
     {
       "step": 193,
@@ -1991,7 +1994,7 @@
       },
       "thought": "resolve open water scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 3.58}"
     },
     {
       "step": 194,
@@ -2001,7 +2004,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"open_issues\": [], \"_seconds\": 0.03}"
     },
     {
       "step": 195,
@@ -2012,7 +2015,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 6.12}"
     },
     {
       "step": 196,
@@ -2033,7 +2036,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule_fallback\", \"_seconds\": 8.9}"
     },
     {
       "step": 198,
@@ -2054,7 +2057,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 3.9}"
     },
     {
       "step": 200,
@@ -2064,31 +2067,10 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [1000.0, 100000.0, 1000000.0]}], \"_seconds\": 0.01}"
-    },
-    {
-      "step": 201,
-      "tool": "resolve_scale_issue",
-      "args": {
-        "company_code": "ZOMATO",
-        "quantity": "ghg"
-      },
-      "thought": "resolve open ghg scale issue",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.02}"
-    },
-    {
-      "step": 202,
-      "tool": "audit_company",
-      "args": {
-        "company_code": "ZOMATO"
-      },
-      "thought": "plausibility audit",
-      "source": "policy",
       "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"open_issues\": [], \"_seconds\": 0.0}"
     },
     {
-      "step": 203,
+      "step": 201,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "PAYTM",
@@ -2096,20 +2078,20 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 14.88}"
     },
     {
-      "step": 204,
+      "step": 202,
       "tool": "audit_company",
       "args": {
         "company_code": "PAYTM"
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"open_issues\": [], \"_seconds\": 0.01}"
     },
     {
-      "step": 205,
+      "step": 203,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "POLICYBZR",
@@ -2117,20 +2099,20 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.46}"
     },
     {
-      "step": 206,
+      "step": 204,
       "tool": "audit_company",
       "args": {
         "company_code": "POLICYBZR"
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"open_issues\": [], \"_seconds\": 0.03}"
     },
     {
-      "step": 207,
+      "step": 205,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "DELHIVERY",
@@ -2138,7 +2120,28 @@
       },
       "thought": "resolve open energy scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"energy\", \"decision\": 1000000000.0, \"source\": \"rule\", \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"quantity\": \"energy\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 7.18}"
+    },
+    {
+      "step": 206,
+      "tool": "audit_company",
+      "args": {
+        "company_code": "DELHIVERY"
+      },
+      "thought": "plausibility audit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [1e-05, 0.001]}], \"_seconds\": 0.0}"
+    },
+    {
+      "step": 207,
+      "tool": "resolve_scale_issue",
+      "args": {
+        "company_code": "DELHIVERY",
+        "quantity": "ghg"
+      },
+      "thought": "resolve open ghg scale issue",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.05}"
     },
     {
       "step": 208,
@@ -2148,7 +2151,7 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"Scope 1 and 2 Emissions\", \"reason\": \"PDF value unavailable; ambiguous XBRL unit\", \"candidates\": [1e-05, 0.001]}], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.0}"
     },
     {
       "step": 209,
@@ -2159,7 +2162,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 4.59}"
     },
     {
       "step": 210,
@@ -2169,31 +2172,10 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.0}"
-    },
-    {
-      "step": 211,
-      "tool": "resolve_scale_issue",
-      "args": {
-        "company_code": "DELHIVERY",
-        "quantity": "ghg"
-      },
-      "thought": "resolve open ghg scale issue",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
-    },
-    {
-      "step": 212,
-      "tool": "audit_company",
-      "args": {
-        "company_code": "DELHIVERY"
-      },
-      "thought": "plausibility audit",
-      "source": "policy",
       "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"open_issues\": [], \"_seconds\": 0.0}"
     },
     {
-      "step": 213,
+      "step": 211,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "NAZARA",
@@ -2201,7 +2183,28 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 3.43}"
+    },
+    {
+      "step": 212,
+      "tool": "audit_company",
+      "args": {
+        "company_code": "NAZARA"
+      },
+      "thought": "plausibility audit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.23}"
+    },
+    {
+      "step": 213,
+      "tool": "resolve_scale_issue",
+      "args": {
+        "company_code": "NAZARA",
+        "quantity": "water"
+      },
+      "thought": "resolve open water scale issue",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 6.96}"
     },
     {
       "step": 214,
@@ -2211,52 +2214,10 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}, {\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"open_issues\": [], \"_seconds\": 0.23}"
     },
     {
       "step": 215,
-      "tool": "resolve_scale_issue",
-      "args": {
-        "company_code": "NAZARA",
-        "quantity": "ghg"
-      },
-      "thought": "resolve open ghg scale issue",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.02}"
-    },
-    {
-      "step": 216,
-      "tool": "audit_company",
-      "args": {
-        "company_code": "NAZARA"
-      },
-      "thought": "plausibility audit",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"open_issues\": [{\"quantity\": \"water\", \"metric\": \"Water Intensity\", \"reason\": \"0 outside plausible range [0.005, 50000]\", \"candidates\": []}], \"_seconds\": 0.02}"
-    },
-    {
-      "step": 217,
-      "tool": "resolve_scale_issue",
-      "args": {
-        "company_code": "NAZARA",
-        "quantity": "water"
-      },
-      "thought": "resolve open water scale issue",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"water\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.02}"
-    },
-    {
-      "step": 218,
-      "tool": "audit_company",
-      "args": {
-        "company_code": "NAZARA"
-      },
-      "thought": "plausibility audit",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"open_issues\": [], \"_seconds\": 0.0}"
-    },
-    {
-      "step": 219,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "TATACOMM",
@@ -2264,20 +2225,41 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": 1000000.0, \"source\": \"llm\", \"_seconds\": 5.27}"
     },
     {
-      "step": 220,
+      "step": 216,
       "tool": "audit_company",
       "args": {
         "company_code": "TATACOMM"
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.02}"
     },
     {
-      "step": 221,
+      "step": 217,
+      "tool": "resolve_scale_issue",
+      "args": {
+        "company_code": "TATACOMM",
+        "quantity": "ghg"
+      },
+      "thought": "resolve open ghg scale issue",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 9.17}"
+    },
+    {
+      "step": 218,
+      "tool": "audit_company",
+      "args": {
+        "company_code": "TATACOMM"
+      },
+      "thought": "plausibility audit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"open_issues\": [], \"_seconds\": 0.02}"
+    },
+    {
+      "step": 219,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "TEJASNET",
@@ -2285,17 +2267,38 @@
       },
       "thought": "resolve open revenue scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"revenue\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 9.46}"
     },
     {
-      "step": 222,
+      "step": 220,
       "tool": "audit_company",
       "args": {
         "company_code": "TEJASNET"
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"open_issues\": [], \"_seconds\": 0.03}"
+    },
+    {
+      "step": 221,
+      "tool": "resolve_scale_issue",
+      "args": {
+        "company_code": "MAZDOCK",
+        "quantity": "ghg"
+      },
+      "thought": "resolve open ghg scale issue",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 7.01}"
+    },
+    {
+      "step": 222,
+      "tool": "audit_company",
+      "args": {
+        "company_code": "MAZDOCK"
+      },
+      "thought": "plausibility audit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"MAZDOCK\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.0}"
     },
     {
       "step": 223,
@@ -2306,7 +2309,7 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"llm\", \"_seconds\": 10.61}"
     },
     {
       "step": 224,
@@ -2316,31 +2319,10 @@
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MAZDOCK\", \"open_issues\": [{\"quantity\": \"ghg\", \"metric\": \"GHG Intensity\", \"reason\": \"ambiguous XBRL unit; PDF value unavailable\", \"candidates\": [0.001, 1000.0]}], \"_seconds\": 0.0}"
-    },
-    {
-      "step": 225,
-      "tool": "resolve_scale_issue",
-      "args": {
-        "company_code": "MAZDOCK",
-        "quantity": "ghg"
-      },
-      "thought": "resolve open ghg scale issue",
-      "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.0}"
-    },
-    {
-      "step": 226,
-      "tool": "audit_company",
-      "args": {
-        "company_code": "MAZDOCK"
-      },
-      "thought": "plausibility audit",
-      "source": "policy",
       "observation": "{\"ok\": true, \"company\": \"MAZDOCK\", \"open_issues\": [], \"_seconds\": 0.0}"
     },
     {
-      "step": 227,
+      "step": 225,
       "tool": "resolve_scale_issue",
       "args": {
         "company_code": "TITAN",
@@ -2348,26 +2330,467 @@
       },
       "thought": "resolve open ghg scale issue",
       "source": "policy",
-      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule\", \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"quantity\": \"ghg\", \"decision\": \"quarantine\", \"source\": \"rule_fallback\", \"_seconds\": 13.79}"
     },
     {
-      "step": 228,
+      "step": 226,
       "tool": "audit_company",
       "args": {
         "company_code": "TITAN"
       },
       "thought": "plausibility audit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"open_issues\": [], \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"open_issues\": [], \"_seconds\": 0.08}"
     },
     {
-      "step": 229,
+      "step": 227,
       "tool": "finalize",
       "args": {},
       "thought": "all companies audited",
       "source": "policy",
-      "observation": "{\"ok\": true, \"rows\": 1058, \"coverage\": {\"companies\": 46, \"mean_scored_metrics_per_company\": 15.09, \"companies_below_6_scored_metrics\": [], \"repairs\": 6, \"pdf_corroborated_values\": 187, \"pdf_mismatches\": 4}, \"_seconds\": 0.06}"
+      "observation": "{\"ok\": true, \"rows\": 3220, \"coverage\": {\"companies\": 46, \"mean_scored_metrics_per_company\": 49.11, \"companies_below_6_scored_metrics\": [], \"repairs\": 8, \"pdf_corroborated_values\": 186, \"pdf_mismatches\": 4}, \"_seconds\": 0.47}"
     }
   ],
-  "judgements": []
+  "judgements": [
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "rule_fallback",
+      "reason": "rejected: PDF ratio requires scale 1",
+      "key": "INFY/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "no scale passes PDF, plausibility, and company cross-checks"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HCLTECH/revenue",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence does not contain any information about the filing unit or the correct unit-scale correction for the BRSR quantity. The evidence only provides a revenue figure for HCL Technologies, which is not related to the requested scale correction."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TECHM/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence does not contain a clear scale for the PDF value. The evidence suggests the value is 89,170, but no scale is provided. The company's filing unit label is Non-SI:MtCO2e, which is not a standard unit for GHG emissions. The PDF evidence shows Scope 1 and Scope 2 emissions in metri"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "LTIM/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence does not contain a clear scale for the BRSR quantity 'ghg'. The PDF evidence shows a value of 19781.0 for the 'Scope 1: Total Scope 1 emissions (Break-up of the GHG into CO2, CH4, N2O, HFCs, PFCs, SF6, NF3, if available) Metric tonnes of CO2 equivalent' but does not provide a s"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPHASIS/revenue",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence does not contain any information about the unit scale or the correct unit for the BRSR quantity. The evidence only mentions revenue and the number of employees, but does not specify the correct unit or scale for the BRSR quantity. Therefore, it is impossible to propose a candid"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "PERSISTENT/revenue",
+      "answer": {
+        "choice": 1000000.0,
+        "reason": "The evidence suggests the revenue is likely in millions, as the amount is so large compared to the number of employees. The candidate scale of 10,000,000 is the most appropriate for this scenario."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "LTTS/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence does not contain a clear scale for the BRSR quantity, and the PDF evidence suggests a different unit. The scale provided in the evidence is 1.0, which is not applicable for the BRSR quantity. Therefore, a quarantine is proposed to ensure the correct unit is used."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATAELXSI/revenue",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence does not contain any information about the filing unit label or the actual scale used for the BRSR quantity. The scale provided (1000000000.0) is not relevant to the specific evidence given."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "KPITTECH/energy",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests a highly mis-scaled quantity (energy consumption) with a PDF value outside the plausible range. The provided candidate scales (10^8 and 10^9) are not within the plausible range and may not be accurate for this specific case. Therefore, quarantine is proposed as the appropriate "
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "KPITTECH/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about the unit scale correction for BRSR quantities."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "KPITTECH/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests an ambiguous unit and no available PDF scale, leading to a quarantine recommendation."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "KPITTECH/water",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The unit-scale correction is not applicable as the evidence suggests the quantity is within the plausible range and not mis-scaled."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "BSOFT/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests an ambiguous unit and unavailable PDF value for the BRSR quantity, leading to a potential scale issue. The provided candidate scales of 0.001 and 1000.0 do not seem appropriate for this context. The evidence also indicates a filing unit label of 'Non-SI:MtCO2e' and a PDF value "
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "ZENSARTECH/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about the unit scale correction for BRSR quantities, and the candidate scales provided (0.001, 1000.0) are not relevant to the task of proposing a unit-scale correction for a mis-scaled BRSR quantity."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "ZENSARTECH/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about the unit scale correction for the BRSR quantity. The evidence only mentions the company, quantity, metric affected, problem, candidate scales, and employees. There is no information about the unit scale correction, so it cannot be proposed"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "rule_fallback",
+      "reason": "rejected: PDF ratio requires scale 1",
+      "key": "TATATECH/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "no scale passes PDF, plausibility, and company cross-checks"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HAPPSTMNDS/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests an ambiguous unit and unavailable PDF value, leading to a quarantine of the scale until further evidence is provided."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "NEWGEN/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests an ambiguous unit and unavailable PDF value, leading to a quarantine recommendation."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "INTELLECT/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about the specific unit scale correction needed for the BRSR quantity 'ghg'."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "INTELLECT/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about the unit-scale correction for a mis-scaled BRSR quantity. The evidence only mentions the quantity 'ghg' and the filing unit label 'Non-SI:MtCO2e', but does not specify the unit or provide any scale information."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MASTEK/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests a GHG intensity value outside the plausible range, indicating potential issues with the unit-scale correction. The filing unit label 'Non-SI:MtCO2e' and the large number of employees (4332) suggest a significant impact on the environment, warranting quarantine for further inves"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "SONACOMS/revenue",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence does not contain any information about the unit scale or the correct scale for the BRSR quantity. The evidence suggests a problem with the unit scale, but it does not provide a scale to use for the correction."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HGS/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests an ambiguous unit and no available PDF value, leading to a quarantine status for the scale proposal."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HGS/water",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence does not provide any specific information about the scale correction needed for the BRSR quantity. The given information is about a water intensity metric and a filing unit label, but no scale correction is suggested."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "NIITLTD/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain a specific scale or unit for the BRSR quantity 'ghg'. The company's filing unit label and employees' count are not relevant to the scale correction needed for the BRSR quantity."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "NIITLTD/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests an ambiguous unit and no available PDF scale, leading to the recommendation to quarantine the scale until further evidence is available."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "AFFLE/revenue",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests an implausible revenue figure for the given number of employees, indicating potential mis-scaled data. The candidate scales provided are not relevant to the problem at hand, and the lack of specific context makes it difficult to propose a suitable scale. Therefore, the most app"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "AFFLE/water",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests a significant deviation from the expected range, indicating potential mis-scaled data. The unit-scale correction is recommended to ensure accurate representation and analysis."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about a unit-scale correction or a specific scale to use. The evidence suggests that the quantity is 'ghg' and the filing unit label is 'Non-SI:MtCO2e', but it does not specify the unit or provide a scale to use for the unit-scale correction."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "rule_fallback",
+      "reason": "rejected: tCO2e per kWh=7.25311e-07 outside [0.0001, 0.002]",
+      "key": "MPSLTD/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "no scale passes PDF, plausibility, and company cross-checks"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "ZOMATO/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about the unit scale correction for BRSR quantities or the specific scale used for the ZOMATO/ghg data."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "PAYTM/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The PDF evidence shows a value of 1999.54 for the quantity 'ghg', but the unit is not specified. The scale provided in the evidence is 1.0, which is not applicable. The evidence suggests the value is in metric tonnes of CO2 equivalent, but the unit is not clear. The task is to propose a unit-scale c"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "POLICYBZR/revenue",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The provided evidence suggests an implausible revenue figure for the given number of employees. The unit-scale correction is not applicable in this case as the evidence does not provide a clear scale or unit for the quantity."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "DELHIVERY/energy",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests a potential issue with the PDF value and the metric affected (Total Energy Consumption). The candidate scales provided are not directly related to the problem and do not offer a clear solution. The high volume of employees (19,984) and the lack of specific evidence further comp"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "DELHIVERY/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not specify a unit scale for the BRSR quantity, and the candidate scales given are not relevant to the scope 1 and 2 emissions of Delhivery."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "DELHIVERY/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not offer a clear unit scale for the BRSR quantity 'ghg', and the candidate scales of 0.001 and 1000.0 do not seem to match the context of the evidence."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "NAZARA/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain a specific unit-scale correction for the BRSR quantity 'ghg' or a recommended scale."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "NAZARA/water",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests a water quantity that is outside the plausible range of 0.005 to 50000, indicating potential mis-scaled data. The unit-scale correction for water quantity is typically 1000, but the evidence does not provide a specific scale for Nazara Technologies. Therefore, a quarantine is p"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATACOMM/revenue",
+      "answer": {
+        "choice": 1000000.0,
+        "reason": "The evidence suggests that the revenue is likely in the millions, given the large number of employees and the implausibility of the revenue amount. The candidate scale of 1000000.0 aligns with this reasoning."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATACOMM/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The PDF evidence shows an ambiguous unit and no available PDF value, suggesting the need for a quarantine approach to ensure accurate reporting."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TEJASNET/revenue",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any specific information about the unit scale or the correct unit for the quantity. The given candidate scales (100,000, 1,000,000, 1,000,000,000) are not relevant to the problem described. The task is to propose a unit-scale correction, but the evidence does n"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MAZDOCK/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence suggests the unit is 'Non-SI:MtCO2e', which is not a standard SI unit. The company has 975 employees, indicating a large organization. The PDF evidence is unavailable, and the problem is ambiguous. The candidate scales provided are not relevant to the unit or the company's size. Therefo"
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MAZDOCK/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "The evidence provided does not contain any information about the correct unit scale for the BRSR quantity 'ghg'. The given candidate scales [0.001, 1000.0] are not relevant to the evidence provided."
+      }
+    },
+    {
+      "task": "propose the unit-scale correction for a mis-scaled BRSR quantity",
+      "source": "rule_fallback",
+      "reason": "rejected: PDF ratio requires scale 1",
+      "key": "TITAN/ghg",
+      "answer": {
+        "choice": "quarantine",
+        "reason": "no scale passes PDF, plausibility, and company cross-checks"
+      }
+    }
+  ]
 }

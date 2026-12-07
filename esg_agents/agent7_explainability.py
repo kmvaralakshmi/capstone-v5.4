@@ -151,7 +151,12 @@ class ExplainabilityAgent(BaseAgent):
         ev["scores"] = {"id": "S1", "master": clean(r["Master_ESG_Score"]), "environmental": clean(r["Environmental_Score"]),
                         "social": clean(r["Social_Score"]), "governance": clean(r["Governance_Score"]),
                         "risk_level": r["Risk_Level"], "evidence_quality": r["Quality_Gate_Status"],
-                        "usable_scored_metrics": int(r["Usable_Metrics"]), "rank": clean(r["Rank"])}
+                        "usable_scored_metrics": int(r["Usable_Metrics"]), "rank": clean(r["Rank"]),
+                        "total_scored_metrics": int(r["Scored_Metrics_Total"]) if is_num(r.get("Scored_Metrics_Total")) else 16,
+                        "base_brsr_score": clean(r.get("Base_ESG_Score")),
+                        "live_adjustment": clean(r.get("Live_Adjustment")) if is_num(r.get("Live_Weight_Used")) and float(r.get("Live_Weight_Used") or 0) > 0 else None,
+                        "live_signals_used": str(r.get("Live_Signals_Used") or ""),
+                        "live_weight_pct": round(float(r["Live_Weight_Used"]) * 100, 1) if is_num(r.get("Live_Weight_Used")) and float(r.get("Live_Weight_Used") or 0) > 0 else None}
         m = self._row("metrics", code).sort_values("Score_0_10", ascending=False)
         ev["metrics"] = [{"id": f"M{i + 1}", "metric": x["Metric_Name"], "value": round(float(x["Value"]), 3),
                           "score_0_100": clean(float(x["Score_0_10"]) * 10),
@@ -160,7 +165,7 @@ class ExplainabilityAgent(BaseAgent):
         t = t[t["Comparable"] == True] if not t.empty and "Comparable" in t else t  # noqa: E712
         ev["trends"] = [{"id": f"T{i + 1}", "metric": x["Metric_Name"], "change": float(x["Change_Pct"]), "unit": "%",
                          "direction": {"improved": "improving", "worsened": "worsening"}.get(x["Direction"], "flat")}
-                        for i, (_, x) in enumerate(t.iterrows())]
+                        for i, (_, x) in enumerate(t[t["Change_Pct"].notna()].iterrows())]   # no % change when the prior value is 0
         n, a = self._row("news", code), self._row("articles", code)
         ev["news"] = {"id": "N1", "available": False}
         if not n.empty and is_num(n.iloc[0].get("Articles")) and n.iloc[0]["Articles"] > 0:
@@ -195,7 +200,7 @@ class ExplainabilityAgent(BaseAgent):
                                        for _, x in cl.iterrows()][:5]
         lim = []
         if r["Quality_Gate_Status"] != "Pass":
-            lim.append(f"only {int(r['Usable_Metrics'])} of 16 scored BRSR metrics were trusted")
+            lim.append(f"only {int(r['Usable_Metrics'])} of {int(r['Scored_Metrics_Total']) if is_num(r.get('Scored_Metrics_Total')) else 16} scored BRSR metrics were trusted")
         for p, nm in (("E", "Metrics_E"), ("S", "Metrics_S"), ("G", "Metrics_G")):
             if r[nm] < 2:
                 lim.append({"E": "environmental", "S": "social", "G": "governance"}[p] + " pillar has no reliable BRSR evidence")
@@ -213,13 +218,15 @@ class ExplainabilityAgent(BaseAgent):
     def _template(self, ev: Dict[str, Any]) -> str:
         s = ev["scores"]
         if ev["withheld"]:
-            return (f"{ev['company']}: no master ESG score is published [S1]. Only {s['usable_scored_metrics']} of 16 scored BRSR "
+            return (f"{ev['company']}: no master ESG score is published [S1]. Only {s['usable_scored_metrics']} of {s.get('total_scored_metrics', 16)} scored BRSR "
                     f"metrics could be trusted, which is below the evidence threshold. Limitations: "
                     f"{'; '.join(ev['limitations']['items']) or 'sparse disclosure'} [L1].")
         # rank is blank in single-company runs (a rank needs a cohort of >= 5 scored companies)
         rank_txt = f", rank {int(s['rank'])}" if s.get("rank") is not None else ""
         parts = [f"Overall assessment: {ev['company']} scores {fmt(s['master'], 1)}/100 ({s['risk_level']} risk{rank_txt}), "
-                 f"with {s['evidence_quality']} evidence quality ({s['usable_scored_metrics']}/16 scored metrics) [S1]."]
+                 f"with {s['evidence_quality']} evidence quality ({s['usable_scored_metrics']}/{s.get('total_scored_metrics', 16)} scored metrics) [S1]."]
+        if s.get("live_adjustment") is not None and s.get("live_signals_used"):
+            parts.append(f"Live signals ({s['live_signals_used'].replace('_', ' ')}, {s['live_weight_pct']:g}% of the score) moved the BRSR-only score of {fmt(s['base_brsr_score'], 1)} by {s['live_adjustment']:+.1f} points [S1].")
         top, low = ev["metrics"][:2], ev["metrics"][::-1][:2]
         if top:
             parts.append("Strengths: " + "; ".join(f"{m['metric']} = {m['value']:g} (score {fmt(m['score_0_100'], 0)}) [{m['id']}]" for m in top) + ".")

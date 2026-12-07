@@ -29,8 +29,9 @@ mode actually executed; the two result sets are never mixed. See `RUN_GUIDE.md`.
 | `data/benchmark/` | fixtures for testing/validation (prices, news, air quality, NSE Top 200 and NSE/CFA references) |
 | `data/cache/` | regenerable caches (PDF text, live API responses) |
 | `processed-data/batch_offline/`, `batch_dynamic/` | outputs of the last full batch of each mode |
+| `processed-data/statistics/{offline,dynamic_llm,dynamic_no_llm}/<run_id>/` | per-run company metric counts and metric-level availability |
 | `data/runs/{offline,dynamic}/` | on-demand single-company runs (only finished runs are listed in the dashboard) |
-| `backend/`, `frontend/` | FastAPI + 12-page dashboard |
+| `backend/`, `frontend/` | FastAPI + 13-page dashboard, including per-company ESG metric coverage |
 | `tools/` | download/discovery scripts, benchmark builder, market snapshot, paper-number export |
 | `docs/` | methodology, agents, data sources, validation, spec compliance, limitations checklist |
 

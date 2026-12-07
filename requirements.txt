@@ -20,3 +20,7 @@ uvicorn[standard]>=0.30.0
 # Optional LLM layer (the whole system also runs with no LLM)
 openai>=1.0.0
 python-dotenv>=1.0.1
+
+# Run telemetry, ablation tracking and charts
+matplotlib>=3.8.0
+psutil>=5.9.0

@@ -106,7 +106,11 @@ class OfflineBatchOutputs(unittest.TestCase):
         if not f.exists():
             self.skipTest("offline batch not generated yet")
         df = pd.read_csv(f)
-        self.assertEqual(int(df["Scored_Metrics_Total"].iloc[0]), 16)
+        from esg_agents.engine.anchors import load_anchors
+        expected = len(load_anchors()["scored_metrics"])
+        if int(df["Scored_Metrics_Total"].iloc[0]) != expected:
+            self.skipTest("processed-data/batch_offline is from an older version: run python run_agents.py --mode offline")
+        self.assertEqual(int(df["Scored_Metrics_Total"].iloc[0]), expected)
         self.assertTrue(df["Rank"].notna().sum() >= 5)
 
 

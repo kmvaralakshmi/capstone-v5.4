@@ -84,7 +84,7 @@ def evaluate_mode_agreement(offline_dir: Path, dynamic_dir: Path) -> Dict[str, A
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", type=Path, default=ROOT / "processed-data" / "batch_offline")
-    parser.add_argument("--dynamic", type=Path, default=ROOT / "processed-data" / "batch_dynamic")
+    parser.add_argument("--dynamic", type=Path, default=ROOT / "processed-data" / "batch_dynamic_llm")
     parser.add_argument("--output", type=Path, default=ROOT / "processed-data" / "mode_agreement.json")
     args = parser.parse_args()
 

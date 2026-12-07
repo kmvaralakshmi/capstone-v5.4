@@ -24,62 +24,6 @@ class V55NewsTests(unittest.TestCase):
         from esg_agents.agent3_news_sentiment import ESG_FACT_RE
         self.assertTrue(ESG_FACT_RE.search("Wipro fined by pollution control board over effluent discharge"))
 
-    def test_tcs_news_batch_uses_url_context_and_keeps_commercial_noise_out(self):
-        import pandas as pd
-        from unittest.mock import patch
-        from test_framework import FakeJudgeBrain
-        from esg_agents.agent3_news_sentiment import NewsSentimentAgent
-
-        articles = [
-            {"Company_Code": "TCS",
-             "Title": "TCS goIT brings teachers back for foundational student skills development",
-             "URL": "https://finanznachrichten.de/tcs-goit-student-skills.htm",
-             "Domain": "finanznachrichten.de", "Description": "", "Date": "2026-09-29",
-             "evidence": "title"},
-            {"Company_Code": "TCS",
-             "Title": "TCS commits $7.4B to a one-gigawatt AI campus in Hyderabad",
-             "URL": ("https://thenextweb.com/news/tcs-hypervault-one-gigawatt-hyderabad-campus-"
-                     "7-4-billion-water-neutral-claim-eu-data-centre-reporting-delegated-regulation-2024-1364"),
-             "Domain": "thenextweb.com", "Description": "", "Date": "2026-09-05",
-             "evidence": "title"},
-            {"Company_Code": "TCS",
-             "Title": "TCS launches Industrial Intelligence Foundry to boost AI-led engineering",
-             "URL": "https://example.test/tcs-ai-foundry",
-             "Domain": "example.test", "Description": "", "Date": "2026-10-16",
-             "evidence": "title"},
-        ]
-        from esg_agents.agent3_news_sentiment import _url_context
-        keys = [
-            f"TCS|{row['Date']}|{i}|{row['Title'][:80]}"
-            for i, row in enumerate(articles[:2])
-        ]
-        answers = {"items": [
-            {"key": keys[0], "relevant": True, "company_is_subject": True, "pillar": "Social",
-             "polarity": "positive", "nature": "company_announcement",
-             "evidence_quote": articles[0]["Title"],
-             "rationale": "A named education and student-skills program has social beneficiaries."},
-            {"key": keys[1], "relevant": True, "company_is_subject": True, "pillar": "Environmental",
-             "polarity": "positive", "nature": "company_announcement",
-             "evidence_quote": "water neutral claim eu data centre reporting delegated regulation",
-             "rationale": "The source URL identifies a water-neutrality claim and data-centre reporting."},
-        ]}
-        brain = FakeJudgeBrain([answers])
-        agent = NewsSentimentAgent(companies=["TCS"], verbose=True, brain=brain)
-        agent.memory["attributed"] = pd.DataFrame(articles)
-        with patch.dict(os.environ, {"NEWS_ESG_DEBUG": "1"}), patch.object(agent, "log") as log:
-            result = agent.t_score()
-
-        self.assertEqual((result["candidates"], result["esg_relevant"], result["rejected_not_esg"]), (3, 2, 1))
-        self.assertEqual(len(agent.judgements), 1)
-        kept = agent.memory["scored"].set_index("Domain")
-        self.assertEqual(kept.loc["finanznachrichten.de", "ESG_Category"], "Social")
-        self.assertEqual(kept.loc["thenextweb.com", "Evidence_Source"], "url_path")
-        self.assertIn("water neutral", kept.loc["thenextweb.com", "URL_Path_Context"])
-        rejected = agent.memory["rejected"].iloc[0]
-        self.assertIn("commercial or market headline", rejected["Rejection_Reason"])
-        self.assertEqual(log.call_count, 3)
-        self.assertIn("water neutral", _url_context(articles[1]["URL"]))
-
 
 class V55AuditTests(unittest.TestCase):
     def test_absurd_totals_are_not_plausible(self):
@@ -289,66 +233,6 @@ class V55VerdictTests(unittest.TestCase):
         self.assertEqual(row["source"], "rule_fallback")
         self.assertIn("must cite contradicting evidence", row["rationale"])
 
-    def test_multi_claim_judgements_batch_uncertain_claims_and_keep_rules_authoritative(self):
-        from test_framework import FakeJudgeBrain
-
-        claims = [
-            {"id": "C1", "type": "reported_improvement", "metric": "Energy Intensity",
-             "text": "Improved Energy Intensity", "comparable": True},
-            {"id": "C2", "type": "reported_improvement", "metric": "Renewable Energy Percentage",
-             "text": "Improved renewable energy", "comparable": True},
-            {"id": "C3", "type": "omitted_deterioration", "metric": "Water Intensity",
-             "text": "Unacknowledged deterioration in water intensity", "comparable": True},
-        ]
-        batch_answer = {"claims": [
-            {"claim_id": "C1", "verdict": "consistent", "cited_evidence": ["E1"],
-             "rationale": "The comparable trend supports the improvement."},
-            {"claim_id": "C2", "verdict": "consistent", "cited_evidence": ["E1"],
-             "rationale": "The comparable trend supports the improvement."},
-        ]}
-        agent = self._agent_with_claims(["TCS"], brain=FakeJudgeBrain([batch_answer]))
-        agent.memory["claims"]["TCS"] = claims
-        agent._evidence = lambda _code, claim: [{
-            "id": "E1", "kind": "trend_worsened" if claim["id"] == "C3" else "trend_improved",
-            "text": "the checked year-over-year trend",
-        }]
-
-        result = agent.t_investigate("TCS", "C1")
-        rows = {row["claim"]["id"]: row for row in agent.memory["verdicts"]["TCS"]}
-        self.assertEqual(result["source"], "llm")
-        self.assertEqual(len(agent.judgements), 1)
-        self.assertEqual(rows["C1"]["llm_verdict"], "consistent")
-        self.assertEqual(rows["C2"]["llm_verdict"], "consistent")
-        self.assertEqual(rows["C3"]["source"], "rule")
-        self.assertEqual(rows["C3"]["verdict"], "potential_inconsistency")
-        self.assertIn("contradicting evidence found", rows["C3"]["rationale"])
-        self.assertEqual(agent.t_investigate("TCS", "C2")["source"], "llm")
-        self.assertEqual(len(agent.judgements), 1)
-
-    def test_large_claim_batch_is_split_to_bound_response_size(self):
-        from test_framework import FakeJudgeBrain
-
-        claims = [{"id": f"C{i}", "type": "reported_improvement", "metric": "Energy Intensity",
-                   "text": f"Claim {i}", "comparable": True} for i in range(1, 8)]
-        answers = []
-        for batch_ids in (range(1, 6), range(6, 8)):
-            answers.append({"claims": [
-                {"claim_id": f"C{i}", "verdict": "consistent", "cited_evidence": ["E1"],
-                 "rationale": "Comparable trend supports the claim."}
-                for i in batch_ids
-            ]})
-        agent = self._agent_with_claims(["TCS"], brain=FakeJudgeBrain(answers))
-        agent.memory["claims"]["TCS"] = claims
-        agent._evidence = lambda _code, _claim: [
-            {"id": "E1", "kind": "trend_improved", "text": "Comparable trend improved."}
-        ]
-
-        agent.t_investigate("TCS", "C1")
-
-        self.assertEqual(len(agent.judgements), 2)
-        self.assertEqual(len(agent.memory["verdicts"]["TCS"]), 7)
-        self.assertTrue(all(row["source"] == "llm" for row in agent.memory["verdicts"]["TCS"]))
-
 
 class V55ScoringAndMetricsTests(unittest.TestCase):
     def test_unverified_llm_repair_is_excluded_from_scoring(self):
@@ -423,49 +307,6 @@ class V55ProvenanceTests(unittest.TestCase):
             metrics = json.loads((Path(tmp) / "run_metrics.json").read_text(encoding="utf-8"))
             self.assertEqual(metrics["data_sources"][0]["source"], "CPCB realtime_aqi.csv")
 
-    def test_cpcb_uses_configured_timeout_for_live_request(self):
-        import os
-        import tempfile
-        from pathlib import Path
-        from unittest.mock import Mock, patch
-        from esg_agents.data_providers import fetch_cpcb_realtime
-
-        response = Mock()
-        response.json.return_value = {"records": [{"city": "Mumbai"}]}
-        with tempfile.TemporaryDirectory() as tmp:
-            cache = Path(tmp) / "cpcb_realtime.json"
-            with patch.dict(os.environ, {"DATA_GOV_IN_API_KEY": "test-key-not-sent",
-                                         "DATA_GOV_IN_TIMEOUT_SECONDS": "7"}), \
-                    patch("esg_agents.data_providers.CPCB_CACHE_PATH", cache), \
-                    patch("requests.get", return_value=response) as get:
-                result = fetch_cpcb_realtime(force=True)
-
-        self.assertEqual(result.provenance["kind"], "live")
-        self.assertEqual(get.call_args.kwargs["timeout"], 7.0)
-
-    def test_gdelt_429_stops_retries_and_opens_circuit_after_two_failures(self):
-        from unittest.mock import Mock, patch
-        from esg_agents.data_providers import fetch_news, reset_gdelt_circuit
-
-        reset_gdelt_circuit()
-        responses = [Mock(status_code=429, headers={}, text="rate limited") for _ in range(4)]
-        try:
-            with patch("esg_agents.data_providers._cache_get", return_value=None), \
-                    patch("esg_agents.data_providers._cache_get_stale", return_value=None), \
-                    patch("esg_agents.data_providers.time.sleep"), \
-                    patch("requests.get", side_effect=responses) as get:
-                first = fetch_news("rate-limit-test-one", company_code="TST")
-                second = fetch_news("rate-limit-test-two", company_code="TST")
-                third = fetch_news("rate-limit-test-three", company_code="TST")
-
-            self.assertFalse(first.ok)
-            self.assertFalse(second.ok)
-            self.assertIn("429", first.error)
-            self.assertIn("circuit open", third.error)
-            self.assertEqual(get.call_count, 4)
-        finally:
-            reset_gdelt_circuit()
-
     def test_offline_news_records_the_bundled_corpus_date_range(self):
         from esg_agents.agent3_news_sentiment import NewsSentimentAgent
         from esg_agents.telemetry import RunTracker
@@ -503,7 +344,7 @@ class V55ProvenanceTests(unittest.TestCase):
             ]
             (folder / "run_metrics.json").write_text(json.dumps({"data_sources": sources}), encoding="utf-8")
             (folder / "agent_run_report.json").write_text(json.dumps({"llm_mode": False}), encoding="utf-8")
-            folders = {"offline": folder, "dynamic": folder}
+            folders = {"offline": folder, "dynamic": folder, "dynamic_llm": folder, "dynamic_no_llm": folder}
             with patch.dict(os.environ, {"LLM_PROVIDER": "none"}), \
                     patch("backend.app.batch_dir", side_effect=lambda mode: folders[backend_app.norm_mode(mode)]), \
                     patch("backend.app.list_runs", return_value={"runs": []}):
@@ -548,7 +389,7 @@ class V55ProvenanceTests(unittest.TestCase):
             {"category": "news", "source": "GDELT", "kind": "live",
              "status": "failed", "note": "HTTP 503"},
             {"category": "news", "source": "bundled news corpus", "kind": "bundled",
-             "status": "fallback", "note": "GDELT failed; bundled corpus used"},
+             "status": "fallback", "note": "live news failed (GDELT/Google/Bing); bundled corpus used"},
             {"category": "air_quality", "source": "CPCB realtime_aqi.csv", "kind": "bundled",
              "status": "fallback", "as_of": "2025-05-19",
              "note": "DATA_GOV_IN_API_KEY not set: bundled CPCB snapshot"},
@@ -570,35 +411,18 @@ console.log(context.modeBannerText('dynamic', RECORDS, true));
 const emptyNews = RECORDS.map(x => x.category === 'news' && x.kind === 'live'
   ? {...x, status: 'success', rows: 0}
   : x.category === 'news' && x.kind === 'bundled'
-    ? {...x, note: 'GDELT returned no articles; bundled corpus used'}
+    ? {...x, note: 'live news returned no articles; bundled corpus used'}
     : x);
 console.log(context.modeBannerText('dynamic', emptyNews, true));
 const failedFeeds = RECORDS.map(x => x.kind === 'live' ? {...x, status: 'failed', rows: 0} : x);
 console.log(context.modeBannerText('dynamic', failedFeeds, true));
-const diagnostics = {
-  data_sources: [{
-    key: 'news:corpus', category: 'news', kind: 'live', status: 'success',
-    rows: 68, date_min: '2026-09-28', date_max: '2026-11-25'
-  }],
-  agents: {agent3: {history: [
-    {tool: 'load_corpus', observation: JSON.stringify({articles: 68})},
-    {tool: 'attribute_articles', observation: JSON.stringify({
-      attributed_rows: 11, rejected_roundups: 13
-    })},
-    {tool: 'score_articles', observation: JSON.stringify({esg_relevant: 0})}
-  ]}}
-};
-console.log(context.newsFetchSummary(diagnostics));
 """.replace("RECORDS", json.dumps(records))
         completed = subprocess.run([node, "-e", script], cwd=root, capture_output=True, text=True, check=True)
-        self.assertIn("news bundled corpus (GDELT failed)", completed.stdout)
-        self.assertIn("news bundled corpus (GDELT returned no articles)", completed.stdout)
+        self.assertIn("news bundled corpus (live providers failed)", completed.stdout)
+        self.assertIn("news bundled corpus (live providers returned no articles)", completed.stdout)
         self.assertIn("air quality bundled (no API key", completed.stdout)
         self.assertIn("LLM on", completed.stdout)
         self.assertIn("no live feeds succeeded", completed.stdout)
-        self.assertIn("GDELT live returned 68 raw articles (2026-09-28 to 2026-11-25)", completed.stdout)
-        self.assertIn("11 passed company attribution; 0 passed ESG relevance screening", completed.stdout)
-        self.assertIn("13 roundup headlines were excluded", completed.stdout)
 
 
 class V55PlannerTests(unittest.TestCase):

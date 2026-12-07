@@ -33,6 +33,26 @@ BOUNDS: Dict[str, Tuple[float, float]] = {
     "Board and KMP Disciplinary Actions": (0, 1e4), "Board and KMP Conflict of Interest Complaints": (0, 1e4),
     "Anti-Corruption Policy": (0, 1), "Cybersecurity and Data Privacy Policy": (0, 1), "Board Sustainability Committee": (0, 1),
     "Employee Wellbeing Spend": (0, 50),
+    # ---- v5.6 BRSR Core KPIs (percentages are 0-100; per-crore intensities are wide: only unit errors are rejected)
+    "Energy Intensity per INR crore": (1.0, 1.0e8), "Water Intensity per INR crore": (0.001, 1.0e6),
+    "Waste Intensity per INR crore": (1.0e-5, 1.0e4),
+    "Renewable Electricity Percentage": (0, 100), "Untreated Water Discharge Percentage": (0, 100),
+    "Hazardous Waste Percentage": (0, 100), "Plastic and E-waste Percentage": (0, 100), "Landfill Disposal Percentage": (0, 100),
+    "Waste Recycled or Reused Percentage": (0, 100), "Environmental Data Assurance Coverage": (0, 100),
+    "Sustainably Sourced Inputs Percentage": (0, 100), "Scope 3 Emissions": (1.0, 1.0e9), "Total Water Withdrawal": (1.0, 1.0e9),
+    "Scope 3 Emissions Disclosed": (0, 1), "Environmental Law Compliance": (0, 1),
+    "Health Insurance Coverage": (0, 100), "Accident Insurance Coverage": (0, 100), "Maternity Benefits Coverage": (0, 100),
+    "Paternity Benefits Coverage": (0, 100), "Work-related Fatalities": (0, 1.0e4), "Recordable Injuries per 1000 Employees": (0, 1000),
+    "Women's Share of Wages": (0, 100), "Gender Pay Ratio": (0.05, 20), "Non-metro Wages Percentage": (0, 100),
+    "MSME and Small Producer Sourcing": (0, 100), "Local District Sourcing": (0, 100), "Health and Safety Assessment Coverage": (0, 100),
+    "Customer Data Breaches": (0, 1.0e5), "Customer Complaints Pending Percentage": (0, 100), "Value Chain Safety Assessment": (0, 100),
+    "POSH Complaints per 1000 Employees": (0, 100), "Customer Complaints Received": (0, 1.0e7),
+    "Accessible Premises": (0, 1), "Equal Opportunity Policy": (0, 1), "Occupational Health and Safety System": (0, 1),
+    "Related-Party Purchases Percentage": (0, 100), "Related-Party Sales Percentage": (0, 100),
+    "Related-Party Loans Percentage": (0, 100), "Related-Party Investments Percentage": (0, 100),
+    "Top-10 Dealer Sales Concentration": (0, 100), "Top-10 Trading-House Purchase Concentration": (0, 100),
+    "Board Ethics Awareness Coverage": (0, 100), "KMP Ethics Awareness Coverage": (0, 100), "Employee Ethics Awareness Coverage": (0, 100),
+    "Board-Approved Policy Coverage": (0, 100), "BRSR Core Assurance": (0, 1), "Conflict-of-Interest Process": (0, 1),
 }
 REVENUE_PER_EMPLOYEE_CRORE = (0.002, 60.0)
 
@@ -85,9 +105,11 @@ def total_scale_candidates(metric: str, value: Optional[float]) -> List[float]:
 
 @dataclass(frozen=True)
 class PdfMetricValue:
-    value: float
+    value: Optional[float]
     page: int
     evidence: str
+    unit: str = ""
+    status: str = "reported"
 
 
 _PDF_ROW_LABELS = {
@@ -129,21 +151,225 @@ def _unit_multiplier(metric: str, text: str) -> float:
         if re.search(r"\bMWh\b", unit_text, re.I):
             return 1 / 1e3
         return 1.0
-    if metric == "Energy Intensity":
+    if metric in ("Energy Intensity", "Energy Intensity per INR crore"):
         if re.search(r"\bGJ\b", unit_text, re.I):
             return 1000 / 3.6
         if re.search(r"\bMJ\b", unit_text, re.I):
             return 1 / 3.6
         return 1.0
-    if metric == "Total Water Consumption" and re.search(r"\b(?:litres?|l)\b", unit_text, re.I):
+    if metric in ("Total Water Consumption", "Water Intensity per INR crore") and re.search(r"\b(?:litres?|l)\b", unit_text, re.I):
         return 1e-3
-    if metric == "Total Waste Generated" and re.search(r"\bkg\b", unit_text, re.I):
+    if metric in ("Total Waste Generated", "Waste Intensity per INR crore") and re.search(r"\bkg\b", unit_text, re.I):
         return 1e-3
     return 1.0
 
 
+_DIRECT_PDF_ROWS = {
+    "GHG Intensity": re.compile(
+        r"total\s+scope\s*1\s+and\s+scope\s*2.{0,240}?turnover", re.I
+    ),
+    "Energy Intensity per INR crore": re.compile(
+        r"energy\s+intensity\s+per\s+.{1,100}?turnover", re.I
+    ),
+    "Water Intensity per INR crore": re.compile(
+        r"water\s+intensity\s+per\s+.{1,100}?turnover", re.I
+    ),
+    "Waste Intensity per INR crore": re.compile(
+        r"waste\s+intensity\s+per\s+.{1,100}?turnover", re.I
+    ),
+    "Women's Share of Wages": re.compile(
+        r"gross\s+wages\s+paid\s+to\s+females?.{0,180}?(?:%|percentage)", re.I
+    ),
+}
+
+_DIRECT_PDF_ROW_STOPS = {
+    "GHG Intensity": re.compile(
+        r"total\s+scope\s*1\s+and\s+scope\s*2.{0,140}?"
+        r"(?:physical\s+output|optional)", re.I
+    ),
+    "Energy Intensity per INR crore": re.compile(
+        r"energy\s+intensity\s+(?:in\s+terms\s+of\s+physical\s+output|optional)|"
+        r"water\s+intensity", re.I
+    ),
+    "Water Intensity per INR crore": re.compile(
+        r"water\s+intensity\s+(?:in\s+terms\s+of\s+physical\s+output|optional)|"
+        r"waste\s+intensity", re.I
+    ),
+    "Waste Intensity per INR crore": re.compile(
+        r"waste\s+intensity\s+(?:in\s+terms\s+of\s+physical\s+output|optional)|"
+        r"total\s+waste\s+recovered", re.I
+    ),
+    "Women's Share of Wages": re.compile(
+        r"gross\s+wages\s+paid\s+to\s+males?|number\s+of\s+employees", re.I
+    ),
+}
+
+
+def _pdf_number_tokens(text: str) -> List[float]:
+    cleaned = re.sub(r"\([^()]*\)", " ", text)
+    cleaned = re.sub(r"(?i)\bfy\s*20\d{2}[-/]\d{2,4}\b", " ", cleaned)
+    cleaned = re.sub(r"(?i)\bscope\s*[123]\b", " ", cleaned)
+    cleaned = re.sub(r"(?i)\b(?:co2e?|ch4|n2o|sf6|nf3)\b", " ", cleaned)
+    values = []
+    for token in _NUM.findall(cleaned):
+        value = _to_float(token)
+        if value is not None:
+            values.append(value)
+    return values
+
+
+def _explicitly_not_reported(text: str) -> bool:
+    cleaned = re.sub(r"(?i)\bfy\s*20\d{2}[-/]\s*\d{2,4}\b", " ", text)
+    if re.search(r"\b(?:not\s+reported|not\s+applicable|n/?a)\b", cleaned, re.I):
+        return True
+    return bool(re.search(r"(?:^|\s)[\-–—](?:\s|$)", cleaned))
+
+
+def _revenue_denominator_multiplier(text: str) -> Optional[float]:
+    lower = text.lower()
+    if re.search(r"\b(?:usd|us\s*dollar|ppp)\b", lower):
+        return None
+    if re.search(r"\b(?:crores?|crore)\b", lower):
+        return 1.0
+    if re.search(r"\bmillions?\b", lower):
+        return 10.0
+    if re.search(r"\blakhs?\b", lower):
+        return 100.0
+    if re.search(r"\b(?:rupees?|inr|rs\.?)\b|₹", lower):
+        return 1e7
+    return None
+
+
+def _source_numerator_multiplier(metric: str, row_context: str) -> Optional[float]:
+    unit_lower = row_context.lower()
+    if metric == "GHG Intensity":
+        if re.search(r"\bkg\s*(?:of\s*)?co2e?\b", unit_lower):
+            numerator = 1e-3
+        elif re.search(r"\bkt\s*(?:of\s*)?co2e?\b", unit_lower):
+            numerator = 1e3
+        elif re.search(r"\b(?:metric\s+tons?|metric\s+tonnes?|tco2e?|mtco2e?)\b", unit_lower):
+            numerator = 1.0
+        else:
+            return None
+    elif metric == "Energy Intensity per INR crore":
+        energy_units = (
+            (r"\b(?:terajoules?|tj)\b", 1e6 / 3.6),
+            (r"\b(?:gigajoules?|gj)\b", 1000 / 3.6),
+            (r"\b(?:megajoules?|mj)\b", 1 / 3.6),
+            (r"\bkilowatt[\s-]*hours?\b|\bkwh\b", 1.0),
+            (r"\bmegawatt[\s-]*hours?\b|\bmwh\b", 1e3),
+            (r"\bgigawatt[\s-]*hours?\b|\bgwh\b", 1e6),
+        )
+        numerator = next((factor for pattern, factor in energy_units
+                          if re.search(pattern, row_context, re.I)), None)
+        if numerator is None:
+            return None
+    elif metric == "Water Intensity per INR crore":
+        if re.search(r"\b(?:kilolitres?|kiloliters?|kl|m3)\b", unit_lower):
+            numerator = 1.0
+        elif re.search(r"\b(?:litres?|liters?|l)\b", unit_lower):
+            numerator = 1e-3
+        elif re.search(r"\b(?:megalitres?|megaliters?|ml)\b", unit_lower):
+            numerator = 1e3
+        else:
+            return None
+    else:
+        if re.search(r"\bkilograms?\b|\bkg\b", unit_lower):
+            numerator = 1e-3
+        elif re.search(r"\b(?:metric\s+tons?|metric\s+tonnes?|tonnes?|tons?|mt)\b", unit_lower):
+            numerator = 1.0
+        else:
+            return None
+    return numerator
+
+
+def _source_intensity_multiplier(metric: str, unit_context: str) -> Optional[float]:
+    denominator = _revenue_denominator_multiplier(unit_context)
+    numerator = _source_numerator_multiplier(metric, unit_context)
+    if denominator is None or numerator is None:
+        return None
+    return numerator * denominator
+
+
+def _direct_pdf_metric_value(pages: List[str], metric: str) -> Optional[PdfMetricValue]:
+    pattern = _DIRECT_PDF_ROWS.get(metric)
+    if pattern is None:
+        return None
+    stop_pattern = _DIRECT_PDF_ROW_STOPS[metric]
+    rows = []
+    for page_no, page in enumerate(pages, start=1):
+        text = re.sub(r"\s+", " ", page)
+        matches = list(pattern.finditer(text))
+        for index, match in enumerate(matches):
+            if re.search(r"adjusted\s+for|purchasing\s+power|per\s+employee", match.group(), re.I):
+                continue
+            later = [item.start() for item in matches[index + 1:]]
+            stop = stop_pattern.search(text, match.end())
+            boundaries = later + ([stop.start()] if stop else [])
+            end = min(boundaries) if boundaries else len(text)
+            segment = text[match.end():end]
+            row_context = text[match.start():end]
+            evidence = re.sub(r"\s+", " ", text[match.start():min(end, match.start() + 520)]).strip()
+            rows.append((page_no, segment, row_context, evidence))
+
+    for row_record in rows:
+        page_no, segment, row_context, evidence = row_record
+        if metric == "Women's Share of Wages":
+            values = _pdf_number_tokens(segment)
+            if values:
+                return PdfMetricValue(values[0], page_no, evidence, "%")
+            if _explicitly_not_reported(segment):
+                return PdfMetricValue(None, page_no, evidence, "%", "not_reported")
+            continue
+
+        denominator = _revenue_denominator_multiplier(segment)
+        multiplier = _source_intensity_multiplier(metric, segment)
+        values = _pdf_number_tokens(segment)
+        if (multiplier is None and metric == "Waste Intensity per INR crore"
+                and denominator is not None and values):
+            printed_value = values[0]
+            corroborated_unit = False
+            for other_record in rows:
+                if other_record is row_record:
+                    continue
+                _, other_segment, _, _ = other_record
+                other_values = _pdf_number_tokens(other_segment)
+                if (other_values
+                        and math.isclose(other_values[0], printed_value, rel_tol=0.005, abs_tol=1e-12)
+                        and _source_numerator_multiplier(metric, other_segment) is not None):
+                    corroborated_unit = True
+                    break
+            if corroborated_unit:
+                multiplier = denominator
+        if multiplier is not None and values:
+            return PdfMetricValue(values[0] * multiplier, page_no, evidence, row_context)
+        if _explicitly_not_reported(segment) and multiplier is not None:
+            return PdfMetricValue(None, page_no, evidence, row_context, "not_reported")
+    return None
+
+
 def pdf_metric_value(pages: List[str], metric: str) -> Optional[PdfMetricValue]:
     """Read a metric value from its labeled PDF row and convert it to the canonical metric unit."""
+    if metric in _DIRECT_PDF_ROWS:
+        return _direct_pdf_metric_value(pages, metric)
+    if metric == "Occupational Health and Safety System":
+        pattern = re.compile(
+            r"whether\s+an\s+occupational\s+health\s+and\s+safety\s+management\s+system"
+            r".{0,180}?(?:implemented|established)", re.I
+        )
+        for page_no, text in enumerate(pages, start=1):
+            match = pattern.search(text)
+            if not match:
+                continue
+            answer_text = text[match.end():match.end() + 260]
+            answer_text = re.sub(r"\(\s*yes\s*/\s*no\s*\)", " ", answer_text, flags=re.I)
+            answer_text = re.sub(r"\bif\s+yes\b[^?.]{0,180}[?.]", " ", answer_text, flags=re.I)
+            answer = re.search(r"\b(yes|no)\b", answer_text, re.I)
+            if answer:
+                value = 1.0 if answer.group(1).lower() == "yes" else 0.0
+                evidence = re.sub(r"\s+", " ", text[match.start():match.end() + 260]).strip()[:420]
+                return PdfMetricValue(value, page_no, evidence, "Yes/No")
+        return None
     if metric == "Scope 1 and 2 Emissions":
         components = []
         for scope in (1, 2):

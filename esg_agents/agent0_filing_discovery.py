@@ -122,8 +122,10 @@ class FilingDiscoveryAgent(BaseAgent):
         return {"ok": True, "company_code": sym, "name": info["full_name"], "match": "registered_new"}
 
     def _paths(self, code: str):
-        hit = sorted(BRSR_PDF_DIR.glob(f"{code}_BR_*.pdf"))
-        return (hit[0] if hit else BRSR_PDF_DIR / f"{code}_BR_24-25.pdf"), XBRL_RAW_DIR / f"{code}_BRSR_2024_25.xml"
+        from . import filings
+        from .common import TARGET_FY
+        return (filings.pdf_path(code, TARGET_FY) or BRSR_PDF_DIR / f"{code}_BR_24-25.pdf",
+                filings.xbrl_path(code, TARGET_FY) or XBRL_RAW_DIR / f"{code}_BRSR_2024_25.xml")
 
     def t_local(self, company_code: str) -> Dict[str, Any]:
         code = company_code.upper()

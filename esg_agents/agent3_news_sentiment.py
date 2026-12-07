@@ -26,10 +26,8 @@ WHAT MAKES IT AN AGENT
 from __future__ import annotations
 
 import re
-import os
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import unquote, urlsplit
 
 from .common import (BENCH_RAW, COMPANIES, PROCESSED, ROOT, OUTPUT_FILES, clean, np, pd)
 from .data_providers import fetch_news, reset_gdelt_circuit, gdelt_last_error
@@ -63,12 +61,76 @@ CATEGORY_WORDS = {
     "Environmental": ["emission", "carbon", "climate", "pollution", "renewable", "solar", "water", "waste",
                       "energy", "net zero", "biodiversity", "sustainab", "effluent", "decarbon"],
     "Social": ["employee", "layoff", "diversity", "inclusion", "gender", "women", "safety", "labour",
-               "labor", "csr", "community", "wage", "attrition", "union", "harass", "education",
-               "skilling", "student", "school", "teacher"],
+               "labor", "csr", "community", "wage", "attrition", "union", "harass"],
     "Governance": ["board", "audit", "fraud", "governance", "bribery", "corruption", "penalty", "fine",
-                   "lawsuit", "sebi", "probe", "ethic", "compliance", "whistle", "scam", "insider",
-                   "regulation"],
+                   "lawsuit", "sebi", "probe", "ethic", "compliance", "whistle", "scam", "insider"],
 }
+
+
+STORY_STOPWORDS = set("""about after against amid among and are for from has have how into its new not over says still than that the their
+this what when where which who will with without why you your more most after before news report reports week today""".split())
+
+
+def _story_tokens(title: str, aliases: List[str]) -> set:
+    skip = {w for a in aliases for w in re.findall(r"[a-z0-9]+", a.lower())}
+    return {w for w in re.findall(r"[a-z0-9]+", title.lower())
+            if len(w) >= 4 and w not in STORY_STOPWORDS and w not in skip}
+
+
+def merge_same_story(att: pd.DataFrame, aliases_by_code: Dict[str, List[str]], days: int = 7) -> Tuple[pd.DataFrame, int]:
+    """One event reported by many outlets must count once: otherwise a single syndicated story (e.g. 13 copies of the
+    same green-card headline) outweighs everything else and fakes both a strong signal and a high reliability.
+
+    Two headlines of one company are the same story when they are within `days` days and either share >= 50 % of their
+    distinctive words (Jaccard), at least 3 distinctive words, or 2 when published within 3 days. The earliest copy is kept; `Story_Copies` records
+    how many outlets carried it."""
+    if att.empty:
+        return att, 0
+    keep, copies = [], {}
+    d = att.copy()
+    d["_dt"] = pd.to_datetime(d["Date"], errors="coerce")
+    d = d.sort_values(["Company_Code", "_dt"], na_position="last")
+    reps: Dict[str, List[Tuple[int, set, Any]]] = {}
+    for idx, r in d.iterrows():
+        toks = _story_tokens(str(r["Title"]), aliases_by_code.get(r["Company_Code"], []))
+        placed = None
+        for rep_idx, rep_toks, rep_dt in reps.get(r["Company_Code"], []):
+            near = pd.isna(r["_dt"]) or pd.isna(rep_dt) or abs((r["_dt"] - rep_dt).days) <= days
+            if not near or not toks or not rep_toks:
+                continue
+            shared = len(toks & rep_toks)
+            close = not (pd.isna(r["_dt"]) or pd.isna(rep_dt)) and abs((r["_dt"] - rep_dt).days) <= 3
+            if shared >= 3 or shared / len(toks | rep_toks) >= 0.5 or (shared >= 2 and close):
+                placed = rep_idx
+                break
+        if placed is None:
+            reps.setdefault(r["Company_Code"], []).append((idx, toks, r["_dt"]))
+            keep.append(idx)
+            copies[idx] = 1
+        else:
+            copies[placed] += 1
+    out = d.loc[keep].drop(columns="_dt").copy()
+    out["Story_Copies"] = [copies[i] for i in keep]
+    return out.sort_index(), len(d) - len(keep)
+
+
+ALLEGATION_RE = re.compile(r"\b(alleg\w+|accus\w+|probe[sd]?|investigat\w+|lawsuit|sued|complaint|whistle\w*|raid\w*|"
+                           r"notice|petition|controvers\w+|scandal)\b", re.I)
+FINDING_RE = re.compile(r"\b(fined?|penalt\w+|penali[sz]ed|convict\w+|violations?|breach(es|ed)?|banned?|"
+                        r"ordered to pay|court (?:rules|orders|held)|sebi order)\b", re.I)
+ANNOUNCE_RE = re.compile(r"\b(announce[sd]?|commit\w*|pledge\w*|target\w*|achiev\w*|launch\w*|unveil\w*|"
+                         r"inaugurat\w+|award\w*|recogni[sz]ed|rank(?:s|ed)?|certif\w+|set(?:s)? up)\b", re.I)
+
+
+def rule_nature(text: str) -> str:
+    """Deterministic stand-in for the LLM's 'nature' label (used when no LLM judged the article)."""
+    if FINDING_RE.search(text):
+        return "verified_finding"
+    if ALLEGATION_RE.search(text):
+        return "allegation"
+    if ANNOUNCE_RE.search(text):
+        return "company_announcement"
+    return "other"
 
 
 def categorize(text: str) -> str:
@@ -80,20 +142,18 @@ def categorize(text: str) -> str:
 # An article is ESG-relevant only if it reports an environmental, social or governance FACT. Product
 # launches, partnerships, deals, investments and market commentary are business news, whatever an LLM thinks.
 ESG_FACT_RE = re.compile(
-    r"\b(water[- ]?neutral|emission|carbon|climate|net[- ]?zero|renewable|solar|wind power|energy efficien|water|waste|recycl|"
+    r"\b(emission|carbon|climate|net[- ]?zero|renewable|solar|wind power|energy efficien|water|waste|recycl|"
     r"biodivers|pollut|esg|sustainab|diversity|inclusion|gender|women|workforce|layoff|attrition|labou?r|union|"
     r"wage|safety|injur|fatal|harass|human rights|ethic|corrupt|bribe|fraud|whistle|governance|board|audit|"
     r"penalt|fine[sd]?\b|lawsuit|probe|sebi|complian|breach|privacy|cyber|csr|education|skilling|scholarship|"
-    r"student|school|teacher|community|volunteer|social impact|green|regulat\w*)", re.I)
+    r"student|school|teacher|community|volunteer|social impact|green)", re.I)
 BUSINESS_NOISE_RE = re.compile(
     r"\b(launch(es|ed)?|unveil\w*|partner(s|ship)?|mou|collaborat\w*|invest(s|ing|ment)?|deal|contract|"
     r"order win|wins?|acquir\w*|sponsor\w*|appoint\w*|stock|share price|target price|results?|earnings|"
     r"dividend|buyback|ai[- ]led)\b", re.I)
 MARKET_NOISE_RE = re.compile(
     r"\b(msci|rejig|f&o|futures|options|index|inflow|outflow|discretionary spend|"
-    r"global environment|shares?|stock|target price|says (?:ceo|chairman)|entrants?|bullish|bearish|"
-    r"market outlook|stock picks?)\b", re.I)
-NEWS_CLASSIFICATION_BATCH_SIZE = 6
+    r"global environment|shares?|stock|target price|says (?:ceo|chairman)|entrants?)\b", re.I)
 
 
 NAME_STOP = {"limited", "ltd", "technologies", "technology", "services", "systems",
@@ -114,15 +174,6 @@ def aliases_for(code: str, full_name: str) -> List[str]:
     if len(code) <= 3 and code.isalpha() and code in ("TCS",):
         out.add(code.lower())  # TCS is unambiguous in practice
     return sorted(a for a in out if len(a) >= 3)
-
-
-def _url_context(url: str) -> str:
-    try:
-        slug = unquote(urlsplit(str(url)).path.rsplit("/", 1)[-1])
-    except ValueError:
-        return ""
-    slug = re.sub(r"\.(?:html?|aspx?)$", "", slug, flags=re.I)
-    return re.sub(r"\s+", " ", re.sub(r"[-_]+", " ", slug)).strip()[:500]
 
 
 class NewsSentimentAgent(BaseAgent):
@@ -175,6 +226,7 @@ class NewsSentimentAgent(BaseAgent):
     def _load_dynamic(self):
         """GDELT per company (rate-limited ~1 request / 5 s; cached 3 h)."""
         frames, ok_n, failed, no_articles = [], 0, [], []
+        used: Dict[str, int] = {}
         reset_gdelt_circuit()
         for i, c in enumerate(self.codes):
             res = fetch_news(COMPANIES[c]["full_name"], tracker=self.tracker, company_code=c)
@@ -183,6 +235,7 @@ class NewsSentimentAgent(BaseAgent):
                 break
             if res.ok and res.payload:
                 ok_n += 1
+                used[res.source] = used.get(res.source, 0) + 1
                 d = pd.DataFrame(res.payload)
                 for col in ("title", "url", "seendate", "domain"):
                     if col not in d:
@@ -194,23 +247,21 @@ class NewsSentimentAgent(BaseAgent):
                 no_articles.append(c)
             else:
                 failed.append(c)
-            if res.status == "success" and i < len(self.codes) - 1:
-                time.sleep(5.2)          # respect GDELT's rate limit
+        self.memory["news_providers"] = used
         if not frames:
             return None, {"failed": failed, "no_articles": no_articles}
         df = pd.concat(frames).drop_duplicates(["Title", "Query_Company"]).reset_index(drop=True)
         if self.tracker:
             dates = pd.to_datetime(df["Date"], errors="coerce").dropna()
             self.tracker.record_data_source("news:corpus", {
-                "category": "news", "source": "GDELT", "kind": "live",
+                "category": "news", "source": " + ".join(sorted(used)) or "live news", "kind": "live",
                 "date_min": dates.min().date().isoformat() if not dates.empty else None,
                 "date_max": dates.max().date().isoformat() if not dates.empty else None,
                 "rows": len(df), "status": "success",
                 "note": "; ".join(note for note in (
-                    (f"GDELT failed for {len(failed)} company quer{'y' if len(failed) == 1 else 'ies'}"
-                     + (f": {gdelt_last_error()}" if gdelt_last_error() else ""))
+                    f"live news failed for {len(failed)} company quer{'y' if len(failed) == 1 else 'ies'}"
                     if failed else "",
-                    f"GDELT returned no articles for {len(no_articles)} company quer{'y' if len(no_articles) == 1 else 'ies'}"
+                    f"live news returned no articles for {len(no_articles)} company quer{'y' if len(no_articles) == 1 else 'ies'}"
                     if no_articles else "",
                 ) if note),
             })
@@ -220,18 +271,19 @@ class NewsSentimentAgent(BaseAgent):
         if self.dynamic:
             df, info = self._load_dynamic()
             if df is not None and len(df):
-                self.memory.update({"corpus": df, "corpus_source": "GDELT"})
+                label = " + ".join(sorted(self.memory.get("news_providers", {}))) or "live news"
+                self.memory.update({"corpus": df, "corpus_source": label})
                 self.memory["diag"]["roundup_like_titles"] = int(df["Title"].str.contains(ROUNDUP_PAT).sum())
                 if info["failed"] or info["no_articles"]:
-                    self.add_finding("gdelt_gaps", "medium",
-                                     f"GDELT failed for {len(info['failed'])} companies and returned no articles for "
+                    self.add_finding("news_gaps", "medium",
+                                     f"live news failed for {len(info['failed'])} companies and returned no articles for "
                                      f"{len(info['no_articles'])} companies",
                                      companies=info["failed"] + info["no_articles"])
-                return {"ok": True, "source": "GDELT", "articles": len(df), **info}
+                return {"ok": True, "source": label, "articles": len(df), **info}
             failure_reason = gdelt_last_error()
             no_articles = bool(info.get("no_articles"))
-            self.add_finding("gdelt_unavailable", "high",
-                             f"GDELT returned no usable articles; using bundled corpus. "
+            self.add_finding("news_unavailable", "high",
+                             f"No live news provider returned usable articles; using bundled corpus. "
                              f"Fetch error: {failure_reason or 'none'}")
             if self.tracker:
                 self.tracker.mark_fallback("news:fallback_to_bundled_csv", "bundled benchmark news csv",
@@ -253,8 +305,8 @@ class NewsSentimentAgent(BaseAgent):
         self.memory["diag"]["roundup_like_titles"] = int(roundup.sum())
         if self.tracker:
             dates = df["Date"].dropna()
-            note = (("GDELT failed; bundled corpus used: " + gdelt_last_error()
-                     if gdelt_last_error() else "GDELT returned no articles; bundled corpus used")
+            note = (("live news failed (GDELT/Google/Bing); bundled corpus used: " + gdelt_last_error()
+                     if gdelt_last_error() else "live news returned no articles; bundled corpus used")
                     if self.dynamic else "Offline mode: bundled news corpus; no network requested")
             self.tracker.record_data_source("news:corpus", {
                 "category": "news",
@@ -299,9 +351,11 @@ class NewsSentimentAgent(BaseAgent):
                              "Description": r["Description"], "Date": r["Date"],
                              "evidence": "title" if hits_title else "lead"})
         att = pd.DataFrame(rows)
+        att, merged = merge_same_story(att, {c: aliases_for(c, COMPANIES[c]["full_name"]) for c in self.codes})
         self.memory["attributed"] = att
         per = att.groupby("Company_Code").size() if not att.empty else pd.Series(dtype=int)
-        return {"ok": True, "attributed_rows": len(att), "rejected_roundups": rejected_roundup,
+        return {"ok": True, "attributed_rows": len(att), "same_story_copies_merged": merged,
+                "rejected_roundups": rejected_roundup,
                 "rejected_ambiguous": rejected_multi,
                 "companies_with_articles": int(per.shape[0]),
                 "companies_with_5plus": int((per >= 5).sum())}
@@ -318,222 +372,103 @@ class NewsSentimentAgent(BaseAgent):
         vals = [self.vader.polarity_scores(s)["compound"] for s in sents if s.strip()]
         return float(np.mean(vals)) if vals else 0.0
 
-    @staticmethod
-    def _normalise_quote(text: str) -> str:
-        return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", text.lower())).strip()
+    def _classify(self, code: str, title: str, description: str, rule: Dict[str, Any]) -> Dict[str, Any]:
+        """ESG relevance / pillar / polarity / nature of one article: an LLM judgement verified by code
+        (the quote must be in the article, the labels must be from fixed sets); rule fallback otherwise."""
+        text = f"{title}. {description}".strip()
+        evidence = {"key": f"{code}|{title[:60]}", "company": COMPANIES[code]["full_name"], "title": title[:300],
+                    "snippet": description[:500]}
 
-    def _classification_evidence(self, code: str, title: str, description: str,
-                                 url: str, row_index: int = 0, article_date: Any = "") -> Dict[str, Any]:
-        context = _url_context(url)
-        key = f"{code}|{str(article_date)[:10]}|{row_index}|{title[:80]}"
-        return {"key": key, "company": COMPANIES[code]["full_name"], "title": title[:300],
-                "snippet": description[:500], "url_path_context": context}
+        def verify(ans, ev):
+            pillar = ans.get("pillar")
+            pol = ans.get("polarity")
+            nat = ans.get("nature")
+            q = str(ans.get("evidence_quote", "")).strip()
+            if not isinstance(ans.get("relevant"), bool):
+                return False, None, "'relevant' must be true or false"
+            if ans["relevant"]:
+                if not ESG_FACT_RE.search(ev["title"] + " " + ev["snippet"]):
+                    return False, None, ("no environmental/social/governance fact in the title or snippet: product "
+                                         "launches, partnerships, deals and investments are NOT ESG articles")
+                if pillar not in ("Environmental", "Social", "Governance"):
+                    return False, None, "pillar must be Environmental, Social or Governance for a relevant article"
+                if pol not in ("negative", "neutral", "positive"):
+                    return False, None, "polarity must be negative, neutral or positive"
+                if nat not in ("allegation", "verified_finding", "company_announcement", "other"):
+                    return False, None, "nature must be allegation, verified_finding, company_announcement or other"
+                hay = re.sub(r"\s+", " ", (ev["title"] + " " + ev["snippet"]).lower())
+                if len(q) < 8 or re.sub(r"\s+", " ", q.lower()) not in hay:
+                    return False, None, "evidence_quote must be copied verbatim from the title or snippet"
+            return True, {"relevant": ans["relevant"], "pillar": pillar, "polarity": pol, "nature": nat,
+                          "evidence_quote": q[:200], "company_is_subject": bool(ans.get("company_is_subject", True))}, ""
 
-    def _verify_classification(self, answer: Dict[str, Any], evidence: Dict[str, Any]):
-        relevant = answer.get("relevant")
-        company_is_subject = answer.get("company_is_subject")
-        if not isinstance(relevant, bool):
-            return False, None, "'relevant' must be true or false"
-        if not isinstance(company_is_subject, bool):
-            return False, None, "'company_is_subject' must be true or false"
-        rationale = answer.get("rationale")
-        if not isinstance(rationale, str) or not rationale.strip():
-            return False, None, "rationale must explain why the article passed or failed"
-        rationale = rationale.strip()[:300]
-        quote = str(answer.get("evidence_quote", "")).strip()
-        pillar, polarity, nature = answer.get("pillar"), answer.get("polarity"), answer.get("nature")
-        source = ""
-        if relevant:
-            if not company_is_subject:
-                return False, None, "a relevant article must identify the company as its subject"
-            context = " ".join((evidence["title"], evidence["snippet"], evidence["url_path_context"]))
-            if not ESG_FACT_RE.search(context):
-                return False, None, "no specific ESG fact or claim appears in title, snippet, or URL path"
-            if pillar not in ("Environmental", "Social", "Governance"):
-                return False, None, "pillar must be Environmental, Social or Governance for a relevant article"
-            if polarity not in ("negative", "neutral", "positive"):
-                return False, None, "polarity must be negative, neutral or positive"
-            if nature not in ("allegation", "verified_finding", "company_announcement"):
-                return False, None, "relevant nature must be allegation, verified_finding or company_announcement"
-            quote_norm = self._normalise_quote(quote)
-            if len(quote_norm) < 8:
-                return False, None, "evidence_quote must contain at least 8 characters"
-            for name in ("title", "snippet", "url_path_context"):
-                if quote_norm in self._normalise_quote(evidence[name]):
-                    source = {"title": "title", "snippet": "snippet", "url_path_context": "url_path"}[name]
-                    break
-            if not source:
-                return False, None, "evidence_quote must match the title, snippet, or disclosed URL path context"
-        else:
-            pillar = pillar if pillar in ("Environmental", "Social", "Governance") else None
-            polarity = polarity if polarity in ("negative", "neutral", "positive") else "neutral"
-            nature = nature if nature in ("allegation", "verified_finding", "company_announcement", "other") else "other"
-        return True, {"relevant": relevant, "pillar": pillar, "polarity": polarity, "nature": nature,
-                      "evidence_quote": quote[:200], "evidence_source": source,
-                      "company_is_subject": company_is_subject, "rationale": rationale}, ""
+        def fallback(ev):
+            comp = rule["compound"]
+            return {"relevant": rule["ok"], "pillar": rule["category"] if rule["category"] != "General" else None,
+                    "polarity": "positive" if comp >= 0.15 else "negative" if comp <= -0.15 else "neutral",
+                    "nature": rule_nature(text), "evidence_quote": "", "company_is_subject": True}
 
-    @staticmethod
-    def _rule_classification(rule: Dict[str, Any]) -> Dict[str, Any]:
-        compound = rule["compound"]
-        relevant = bool(rule["ok"])
-        return {"relevant": relevant,
-                "pillar": rule["category"] if rule["category"] != "General" else None,
-                "polarity": "positive" if compound >= 0.15 else "negative" if compound <= -0.15 else "neutral",
-                "nature": "company_announcement" if relevant else "other",
-                "evidence_quote": "", "evidence_source": "rule_keywords" if relevant else "",
-                "company_is_subject": True,
-                "rationale": ("deterministic ESG keyword match" if relevant
-                              else "no specific ESG keyword matched the title, snippet, or URL path")}
-
-    def _classify_batch(self, candidates: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-        if not candidates:
-            return {}
-        articles = [item["evidence"] for item in candidates]
-        evidence = {"key": f"news-batch:{articles[0]['key']}", "articles": articles}
-        by_key = {article["key"]: item for item, article in zip(candidates, articles)}
-
-        def verify(answer, package):
-            outputs = answer.get("items")
-            if not isinstance(outputs, list) or len(outputs) != len(package["articles"]):
-                return False, None, "items must contain exactly one result per input article"
-            clean, seen = [], set()
-            for output in outputs:
-                key = output.get("key") if isinstance(output, dict) else None
-                if key not in by_key or key in seen:
-                    return False, None, "each input article key must appear exactly once"
-                ok, result, why = self._verify_classification(output, by_key[key]["evidence"])
-                if not ok:
-                    return False, None, f"{key}: {why}"
-                result["key"] = key
-                clean.append(result)
-                seen.add(key)
-            if seen != set(by_key):
-                return False, None, "one or more input article keys are missing"
-            return True, {"items": clean}, ""
-
-        def fallback(_package):
-            return {"items": [{"key": item["evidence"]["key"],
-                               **self._rule_classification(item["rule"])} for item in candidates]}
-
-        instructions = (
-            'Return JSON {"items":[{"key":"input key","relevant":bool,"company_is_subject":bool,'
-            '"pillar":"Environmental|Social|Governance|null","polarity":"negative|neutral|positive",'
-            '"nature":"allegation|verified_finding|company_announcement|other",'
-            '"evidence_quote":"verbatim phrase from supplied text or URL path","rationale":"short reason"}]}. '
-            "Return exactly one item for every input key. Decide whether the item reports a specific ESG fact, "
-            "claim, or initiative about the named company. Environmental examples include emissions, renewable "
-            "energy, water neutrality or water use, and climate impacts; social examples include workforce "
-            "conditions, safety, and concrete education/skilling/CSR programs with beneficiaries; governance "
-            "examples include board/audit matters, legal findings, penalties, and regulatory compliance. "
-            "A specific company announcement about such an initiative can be relevant. A product launch, "
-            "commercial partnership, investment, contract, sponsorship, stock roundup, or market opinion alone "
-            "is not ESG. URL path context is a noisy headline clue, not article body text; if it is the only "
-            "source for your quote, record the exact URL-path words. Do not invent details. Use nature=other "
-            "and relevant=false when the evidence is only commercial or generic."
-        )
-        answer = self.judge("classify a batch of company news articles for ESG analysis",
-                            instructions, evidence, verify, fallback)
-        out = {}
-        for item in answer["items"]:
-            key = item["key"]
-            out[key] = {**item, "_source": answer["_source"], "_reason": answer["_reason"]}
-            if answer["_source"] == "rule_fallback" and answer.get("_reason", "").startswith("rejected:"):
-                out[key]["rationale"] = f"{item.get('rationale', '')}; model response rejected: {answer['_reason'][9:]}"
-        return out
-
-    def _classify(self, code: str, title: str, description: str, rule: Dict[str, Any],
-                  url: str = "", article_date: Any = "") -> Dict[str, Any]:
-        evidence = self._classification_evidence(code, title, description, url, article_date=article_date)
-        instructions = (
-            'Return JSON {"relevant":bool,"company_is_subject":bool,'
-            '"pillar":"Environmental|Social|Governance|null","polarity":"negative|neutral|positive",'
-            '"nature":"allegation|verified_finding|company_announcement|other",'
-            '"evidence_quote":"verbatim phrase from supplied text or URL path","rationale":"short reason"}. '
-            "Relevant means a specific ESG fact, claim, or initiative about the named company. A concrete "
-            "education/skilling/CSR program with beneficiaries is Social; a specific company water-neutrality "
-            "or emissions claim is Environmental. A commercial announcement alone is not ESG. URL path context "
-            "is a noisy clue, not article body text; do not invent facts."
-        )
-        return self.judge(
-            "classify one company news article for ESG analysis", instructions, evidence,
-            lambda answer, package: self._verify_classification(answer, package),
-            lambda _package: self._rule_classification(rule),
-        )
+        ans = self.judge(
+            "classify one news article about a company for ESG analysis",
+            'Answer JSON {"relevant": bool, "company_is_subject": bool, "pillar": "Environmental|Social|Governance", '
+            '"polarity": "negative|neutral|positive", "nature": "allegation|verified_finding|company_announcement|other", '
+            '"evidence_quote": "<8+ words copied verbatim from title or snippet>"}. relevant=true ONLY if the article reports an '
+            "environmental, social or governance FACT or claim (emissions, energy, water, waste, climate, workforce, diversity, safety, labour, "
+            "human rights, ethics, regulation, penalties, board/audit, fraud, data breach). relevant=false for product launches, partnerships, "
+            "MoUs, contracts, investments, sponsorships, hiring/leadership news and market/price/earnings news. Governance means board, "
+            "audit, ethics, regulation or penalties - NOT business strategy. Polarity is about the company's ESG standing. "
+            "An allegation is not a verified finding.",
+            evidence, verify, fallback)
+        if ans["_source"] == "llm" and not ans.get("company_is_subject", True):
+            ans["relevant"] = False
+        return ans
 
     def t_score(self) -> Dict[str, Any]:
         if self.vader is None:
             return {"ok": False, "error": "vaderSentiment is not installed"}
         att = self.memory["attributed"]
-        keep, drop, general, candidates, decisions = [], [], [], [], {}
+        keep, drop, general = [], [], []
         POL = {"negative": -0.5, "neutral": 0.0, "positive": 0.5}
-        for row_index, r in att.iterrows():
-            url = str(r.get("URL", ""))
-            url_context = _url_context(url)
-            text = f"{r['Title']}. {r['Description']} {url_context}"
+        for _, r in att.iterrows():
+            text = f"{r['Title']}. {r['Description']}"
             sc, ok, inc, exc = self._relevance(text)
             comp = self._sentiment(r["Title"], r["Description"])
             general.append({"Company_Code": r["Company_Code"], "score": comp})
             has_esg = bool(ESG_FACT_RE.search(text)) or ok
-            rule = {"ok": ok and has_esg, "compound": comp, "category": categorize(text)}
-            evidence = self._classification_evidence(
-                r["Company_Code"], str(r["Title"]), str(r["Description"]), url, row_index, r.get("Date", ""))
-            candidate = {"evidence": evidence, "rule": rule, "row": r,
-                         "score": sc, "include": inc, "exclude": exc, "context": url_context,
-                         "text": text}
-            if (BUSINESS_NOISE_RE.search(r["Title"]) or MARKET_NOISE_RE.search(r["Title"])) and not has_esg:
-                candidate["classification"] = {
-                    "relevant": False, "pillar": None, "polarity": "neutral", "nature": "other",
-                    "evidence_quote": "", "evidence_source": "", "company_is_subject": True,
-                    "rationale": "commercial or market headline with no specific ESG cue",
-                    "_source": "rule_guard", "_reason": "deterministic business/market guard",
-                }
-                decisions[evidence["key"]] = candidate
+            if not has_esg or ((BUSINESS_NOISE_RE.search(r["Title"]) or MARKET_NOISE_RE.search(r["Title"])) and not has_esg):
+                # deterministic guard: business announcement with no ESG vocabulary -> never ESG news
+                cls = {"relevant": False, "pillar": None, "polarity": "neutral", "nature": "other",
+                       "evidence_quote": "", "_source": "rule_guard"}
             else:
-                candidates.append(candidate)
-                decisions[evidence["key"]] = candidate
-        classified = {}
-        for start in range(0, len(candidates), NEWS_CLASSIFICATION_BATCH_SIZE):
-            classified.update(self._classify_batch(candidates[start:start + NEWS_CLASSIFICATION_BATCH_SIZE]))
-        for key, candidate in decisions.items():
-            cls = candidate.get("classification") or classified[key]
-            if not cls.get("company_is_subject", True) or str(cls.get("nature", "other")) == "other":
+                cls = self._classify(r["Company_Code"], r["Title"], r["Description"],
+                                     {"ok": has_esg and (ok or rule_nature(text) != "other"),
+                                      "compound": comp, "category": categorize(text)})
+            if cls["_source"] == "llm" and str(cls.get("nature", "other")) == "other":
                 cls = {**cls, "relevant": False}
-            r = candidate["row"]
             base = {"Company_Code": r["Company_Code"],
                     "Company_Name": COMPANIES[r["Company_Code"]]["full_name"],
                     "Article_Title": r["Title"][:200], "Article_Date": r["Date"],
-                    "ESG_Relevance_Score": candidate["score"], "Is_ESG_Relevant": bool(cls["relevant"]),
-                    "Matched_ESG_Keywords": ", ".join(candidate["include"]),
-                    "Matched_Non_ESG_Keywords": ", ".join(candidate["exclude"]),
-                    "Attribution_Evidence": r["evidence"],
-                    "ESG_Category": cls["pillar"] or categorize(candidate["text"]),
+                    "ESG_Relevance_Score": sc, "Is_ESG_Relevant": bool(cls["relevant"]),
+                    "Matched_ESG_Keywords": ", ".join(inc), "Matched_Non_ESG_Keywords": ", ".join(exc),
+                    "Attribution_Evidence": r["evidence"], "ESG_Category": cls["pillar"] or categorize(text),
                     "URL": r.get("URL", ""), "Domain": r.get("Domain", ""),
                     "Judgement_Source": cls["_source"], "Nature": cls["nature"], "Evidence_Quote": cls["evidence_quote"],
-                    "Evidence_Source": cls.get("evidence_source", ""),
-                    "URL_Path_Context": candidate["context"],
-                    "Classifier_Rationale": cls.get("rationale", ""),
                     "Analysis_Date": date.today().isoformat()}
             if not cls["relevant"]:
-                reason = cls.get("rationale") or "classifier did not identify a specific ESG fact or claim"
+                reason = ("Nature=other; no verified ESG fact" if cls["_source"] != "rule_guard"
+                          else "Market/business headline; no specific ESG fact")
                 drop.append({**base, "Rejection_Reason": reason, "Retain_Reason": ""})
-            else:
-                vs = self.vader.polarity_scores(r["Title"])
-                score = POL[cls["polarity"]] if cls["_source"] == "llm" else candidate["rule"]["compound"]
-                keep.append({**base, "Sentiment_Score": round(score, 4),
-                             "Sentiment_Score_Rule": round(candidate["rule"]["compound"], 4),
-                             "Sentiment_Class": cls["polarity"].capitalize(),
-                             "Retain_Reason": f"Specific ESG fact; Nature={cls['nature']}",
-                             "Positive_Score": vs["pos"], "Negative_Score": vs["neg"],
-                             "Neutral_Score": vs["neu"]})
-            if os.getenv("NEWS_ESG_DEBUG", "0").strip().lower() in ("1", "true", "yes", "on"):
-                title = re.sub(r"\s+", " ", str(r["Title"]))[:180]
-                reason = re.sub(r"\s+", " ", str(cls.get("rationale", "")))[:220]
-                self.log(f"candidate {key}: relevant={bool(cls['relevant'])} source={cls['_source']} "
-                         f"title={title!r} reason={reason!r}")
+                continue
+            vs = self.vader.polarity_scores(r["Title"])
+            score = POL[cls["polarity"]] if cls["_source"] == "llm" else comp
+            keep.append({**base, "Sentiment_Score": round(score, 4), "Sentiment_Score_Rule": round(comp, 4),
+                         "Sentiment_Class": cls["polarity"].capitalize(),
+                         "Retain_Reason": f"Specific ESG fact; Nature={cls['nature']}",
+                         "Positive_Score": vs["pos"], "Negative_Score": vs["neg"], "Neutral_Score": vs["neu"]})
         self.memory["scored"] = pd.DataFrame(keep)
         self.memory["rejected"] = pd.DataFrame(drop)
         self.memory["general"] = pd.DataFrame(general)
-        return {"ok": True, "candidates": len(att), "esg_relevant": len(keep), "rejected_not_esg": len(drop),
+        return {"ok": True, "esg_relevant": len(keep), "rejected_not_esg": len(drop),
                 "judgements": self._judgement_counts()}
 
     def t_audit(self) -> Dict[str, Any]:

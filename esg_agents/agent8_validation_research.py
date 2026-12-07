@@ -61,6 +61,12 @@ def corr_report(x, y) -> Dict[str, Any]:
     return out
 
 
+def score_col(df) -> str:
+    """BRSR-only score when present (dynamic runs blend live signals into Master_ESG_Score; correlating that with the
+    same news / air / stock data would be circular)."""
+    return "Base_ESG_Score" if "Base_ESG_Score" in df.columns and df["Base_ESG_Score"].notna().any() else "Master_ESG_Score"
+
+
 class ValidationResearchAgent(BaseAgent):
     agent_id = "agent8"
     name = "Agent 8 - Validation & Research Agent"
@@ -95,7 +101,24 @@ class ValidationResearchAgent(BaseAgent):
         s = self.memory["data"]["scores"]
         return s[s["Master_ESG_Score"].notna()].copy()
 
+    def check_args(self, decision, state):
+        """Ordering guard (a small LLM planner once chose run_nse_top200 before load_results and crashed the batch)."""
+        base = super().check_args(decision, state)
+        if base:
+            return base
+        if decision.tool != "load_results" and not state["loaded"]:
+            return "load_results must run first"
+        if decision.tool == "interpret" and state["pending"]:
+            return "run every analysis before interpreting"
+        if decision.tool == "finalize" and (state["pending"] or not state["interpreted"]):
+            return "run every analysis and interpret before finalizing"
+        return None
+
     def t_run(self, name: str) -> Dict[str, Any]:
+        if self.memory["data"] is None:          # belt and braces: never run an analysis on unloaded data
+            loaded = self.t_load()
+            if not loaded.get("ok"):
+                return {"ok": False, "analysis": name, "error": loaded.get("error", "results could not be loaded")}
         res = getattr(self, f"_a_{name}")()
         self.memory["results"][name] = res
         self.memory["done"][name] = True
@@ -119,7 +142,7 @@ class ValidationResearchAgent(BaseAgent):
         rows, out = [], {"status": "ok", "cohort_scored": int(len(sc)), "cohort_in_top200_list": int(len(in_top200)),
                          "cohort_in_top200_IT_sector": int(len(it)), "caveat": ("different methodology (NSE uses SES ESG's model), "
                          "different year and scale basis; sector averages are compared, not company scores")}
-        for pillar, col in (("Overall", "Master_ESG_Score"), ("Environmental", "Environmental_Score"), ("Social", "Social_Score"),
+        for pillar, col in (("Overall", score_col(sc)), ("Environmental", "Environmental_Score"), ("Social", "Social_Score"),
                             ("Governance", "Governance_Score")):
             ref = sec[(sec["Pillar"] == pillar) & (sec["Group"] == "Information Technology")]
             if ref.empty or it.empty or it[col].notna().sum() == 0:
@@ -171,8 +194,9 @@ class ValidationResearchAgent(BaseAgent):
         out, rows = {"status": "ok"}, []
         for col in ("FY_Return_Pct", "Return_1Y_Pct", "Volatility_Pct", "Max_Drawdown_Pct"):
             if col in mk:
-                m, _ = self._pair("Master_ESG_Score", mk, col)
-                r = corr_report(m["Master_ESG_Score"], m[col])
+                sc_col = score_col(self.memory["data"]["scores"])
+                m, _ = self._pair(sc_col, mk, col)
+                r = corr_report(m[sc_col], m[col])
                 out[col] = r
                 rows.append({"Analysis": f"ESG vs {col}", **r})
         pd.DataFrame(rows).to_csv(PROCESSED / "validation_esg_stock.csv", index=False)
@@ -187,8 +211,9 @@ class ValidationResearchAgent(BaseAgent):
         out, rows = {}, []
         for col in ("Shrunk_Sentiment", "Negative_Share", "Negative_Events"):
             if col in nw:
-                m, _ = self._pair("Master_ESG_Score", nw[nw["Articles"] > 0], col)
-                r = corr_report(m["Master_ESG_Score"], m[col])
+                sc_col = score_col(self.memory["data"]["scores"])
+                m, _ = self._pair(sc_col, nw[nw["Articles"] > 0], col)
+                r = corr_report(m[sc_col], m[col])
                 out[col] = r
                 rows.append({"Analysis": f"ESG vs {col}", **r})
         pd.DataFrame(rows).to_csv(PROCESSED / "validation_esg_news.csv", index=False)

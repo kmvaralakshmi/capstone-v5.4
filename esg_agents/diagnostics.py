@@ -60,22 +60,46 @@ def main() -> int:
         bad += not (r.ok and "static" not in r.source)
     except Exception as exc:
         line(False, "Yahoo Finance", str(exc)); bad += 1
-    # --- GDELT
-    for ts in ("3m", "12w", "90d"):
+    # --- live news providers (the pipeline tries them in this order)
+    from esg_agents.data_providers import (NEWS_PROVIDERS, _gdelt_articles, _rss_articles, fetch_open_meteo_air,
+                                           fetch_cpcb_realtime)
+    news_ok = 0
+    for provider in NEWS_PROVIDERS:
         try:
             t = time.perf_counter()
-            r = requests.get("https://api.gdeltproject.org/api/v2/doc/doc", timeout=15, params={
-                "query": '"Infosys" sustainability', "mode": "ArtList", "format": "json", "maxrecords": 5, "timespan": ts})
-            try:
-                n = len(r.json().get("articles", []))
-                line(True, f"GDELT timespan={ts}", f"{time.perf_counter() - t:.1f}s, {n} articles")
-                break
-            except ValueError:
-                line(False, f"GDELT timespan={ts}", f"HTTP {r.status_code}, not JSON: {r.text[:100]!r}")
+            if provider == "gdelt":
+                n = len(_gdelt_articles("Infosys", "3m", 5))
+            else:
+                n = len(_rss_articles(provider, "Infosys", 90))
+            line(True, f"news: {provider}", f"{time.perf_counter() - t:.1f}s, {n} articles")
+            news_ok += 1
         except Exception as exc:
-            line(False, f"GDELT timespan={ts}", f"{type(exc).__name__}: {exc}")
-            print("       -> GDELT unreachable from this network (timeout). The pipeline will fall back to the bundled news file.")
-            break
+            line(False, f"news: {provider}", f"{type(exc).__name__}: {str(exc)[:140]}")
+            if provider == "gdelt" and "429" in str(exc):
+                print("       -> GDELT allows one request per 5 s per IP; wait a minute and retry. The pipeline throttles itself and falls back to Google/Bing News.")
+    bad += news_ok == 0
+    if news_ok == 0:
+        print("       -> no live news provider is reachable from this network; the bundled corpus (Feb-Aug 2025) will be used.")
+    # --- live air quality
+    try:
+        t = time.perf_counter()
+        r = fetch_open_meteo_air(["mumbai", "bangalore"], force=True)
+        line(r.ok, "air quality: Open-Meteo (no key)", f"{time.perf_counter() - t:.1f}s, {len(r.payload) if r.ok else 0} pollutant rows; {r.error or ''}")
+        air_ok = r.ok
+    except Exception as exc:
+        line(False, "air quality: Open-Meteo", str(exc)); air_ok = False
+    key = os.getenv("DATA_GOV_IN_API_KEY", "").strip()
+    if key:
+        t = time.perf_counter()
+        r = fetch_cpcb_realtime(force=True)
+        ok = r.provenance.get("kind") == "live"
+        line(ok, "air quality: data.gov.in CPCB", f"{time.perf_counter() - t:.1f}s; {r.provenance.get('note') or 'ok'}")
+        air_ok = air_ok or ok
+        if not ok:
+            print("       -> a personal key from data.gov.in (My Account) is needed; the shared public sample key is capped and often times out.")
+    else:
+        line(True, "air quality: data.gov.in CPCB", "DATA_GOV_IN_API_KEY not set (optional; Open-Meteo is used instead)")
+    bad += not air_ok
     print("\\nDone." if not bad else f"\\n{bad} problem(s) found - fix the FAIL lines above first.")
     return 1 if bad else 0
 

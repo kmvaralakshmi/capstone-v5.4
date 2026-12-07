@@ -21,7 +21,7 @@ s = m[m["Master_ESG_Score"].notna()]
 
 
 def tcs_planner_ablation():
-    root = ROOT / "data" / "runs" / "dynamic"
+    root = ROOT / "data" / "runs" / "dynamic_llm"
     found = {}
     if not root.is_dir():
         return found

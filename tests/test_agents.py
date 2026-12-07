@@ -230,5 +230,8 @@ class HygieneWeightTests(unittest.TestCase):
         v = {n: {"value": None} for n in sm}
         v["Female Directors Percentage"] = {"value": 0.0}          # score 0, weight 1
         v["Anti-Corruption Policy"] = {"value": 1.0}                # score 10, weight 0.25
+        # a pillar needs min_metrics_per_pillar (4 since v5.6) usable metrics to be scored: add two more hygiene flags
+        v["Cybersecurity and Data Privacy Policy"] = {"value": 1.0}  # score 10, weight 0.25
+        v["Conflict-of-Interest Process"] = {"value": 1.0}           # score 10, weight 0.25
         r = compute_score(v, None, a)
-        self.assertAlmostEqual(r["pillar_scores"]["Governance"], 10 * 0.25 / 1.25, places=6)
+        self.assertAlmostEqual(r["pillar_scores"]["Governance"], 10 * 0.75 / 1.75, places=6)

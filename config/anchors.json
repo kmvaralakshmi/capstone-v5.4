@@ -1,159 +1,578 @@
 {
-  "version": "5.5",
-  "note": "Anchors are EXPERT-SET, not statistically calibrated. Each metric is scored 0-10 by interpolation between anchor_0 (scores 0) and anchor_10 (scores 10); the order of the anchors gives the direction. Intensity metrics use a LOG scale because they are roughly log-normally distributed (a linear scale left 76-92% of the cohort at full marks). 'hygiene' metrics (policy exists / zero incidents) are necessary but nearly every company meets them, so they count at hygiene_weight in the pillar mean. Agent 8 reports saturation and how much the ranking moves when every anchor and weight is perturbed.",
-  "scored_metrics": {
-    "Renewable Energy Percentage": {
-      "pillar": "Environmental",
-      "anchor_0": 0,
-      "anchor_10": 60,
-      "rationale": "0% renewable share is the worst case; >=60% matches leading Indian corporates (renewable-led RE100-type targets are typically 50-100%).",
-      "source": "expert; cohort max 79%"
-    },
-    "Energy Intensity": {
-      "pillar": "Environmental",
-      "anchor_0": 20000,
-      "anchor_10": 300,
-      "rationale": "kWh per permanent employee on a log scale: 300 is best-in-class for office-based firms, 20,000 indicates heavy plant/tower operations.",
-      "source": "expert; cohort median ~1,140",
-      "scale": "log"
-    },
-    "GHG Intensity": {
-      "pillar": "Environmental",
-      "anchor_0": 200,
-      "anchor_10": 0.1,
-      "rationale": "Scope 1+2 tCO2e per INR crore revenue on a log scale: IT services emit about 0.1-1, asset-heavy firms 20-250.",
-      "source": "expert; BRSR Principle 6 intensity KPI",
-      "scale": "log"
-    },
-    "Water Intensity": {
-      "pillar": "Environmental",
-      "anchor_0": 100,
-      "anchor_10": 2,
-      "rationale": "KL consumed per permanent employee on a log scale; office campuses are typically 3-10.",
-      "source": "expert; cohort median ~5.8",
-      "scale": "log"
-    },
-    "Waste Recovered Percentage": {
-      "pillar": "Environmental",
-      "anchor_0": 0,
-      "anchor_10": 80,
-      "rationale": "Share of generated waste that is recycled/recovered (BRSR Principle 6 KPI).",
-      "source": "expert"
-    },
-    "Female Employees Percentage": {
-      "pillar": "Social",
-      "anchor_0": 0,
-      "anchor_10": 40,
-      "rationale": "Women as a share of permanent employees; 40% is near-parity for the sector (cohort max 43%).",
-      "source": "expert; NSE/CFA diversity data"
-    },
-    "Employee Turnover Rate": {
-      "pillar": "Social",
-      "anchor_0": 40,
-      "anchor_10": 10,
-      "rationale": "Permanent-employee turnover; lower is better. Indian IT attrition has recently run 12-20%.",
-      "source": "expert"
-    },
-    "Lost Time Injury Frequency Rate": {
-      "pillar": "Social",
-      "anchor_0": 1,
-      "anchor_10": 0,
-      "rationale": "LTIFR per million person-hours for employees; 0 is best.",
-      "source": "expert; BRSR Principle 3 KPI"
-    },
-    "Human Rights Training Coverage": {
-      "pillar": "Social",
-      "anchor_0": 0,
-      "anchor_10": 100,
-      "rationale": "Share of employees trained on human-rights issues (BRSR Principle 5).",
-      "source": "expert"
-    },
-    "Differently Abled Employees Percentage": {
-      "pillar": "Social",
-      "anchor_0": 0,
-      "anchor_10": 2,
-      "rationale": "India's population share is 2.2% (cited in the CFA/NSE BRSR study); disclosed workforce share is mostly below 0.5%.",
-      "source": "CFA Society India / NSE 2024"
-    },
-    "Female Directors Percentage": {
-      "pillar": "Governance",
-      "anchor_0": 0,
-      "anchor_10": 33,
-      "rationale": "One woman director is the legal minimum for listed companies; 33% is a common best-practice target.",
-      "source": "expert; Companies Act 2013"
-    },
-    "Board and KMP Disciplinary Actions": {
-      "pillar": "Governance",
-      "anchor_0": 3,
-      "anchor_10": 0,
-      "rationale": "Directors/KMPs disciplined for bribery/corruption (BRSR Principle 1); any case is a red flag.",
-      "source": "expert",
-      "hygiene": true
-    },
-    "Board and KMP Conflict of Interest Complaints": {
-      "pillar": "Governance",
-      "anchor_0": 3,
-      "anchor_10": 0,
-      "rationale": "Complaints about conflicts of interest of directors/KMPs (BRSR Principle 1).",
-      "source": "expert",
-      "hygiene": true
-    },
-    "Anti-Corruption Policy": {
-      "pillar": "Governance",
-      "anchor_0": 0,
-      "anchor_10": 1,
-      "rationale": "Disclosed anti-corruption / anti-bribery policy (yes = 10).",
-      "source": "BRSR Principle 1",
-      "hygiene": true
-    },
-    "Cybersecurity and Data Privacy Policy": {
-      "pillar": "Governance",
-      "anchor_0": 0,
-      "anchor_10": 1,
-      "rationale": "Disclosed cybersecurity and data-privacy framework (yes = 10).",
-      "source": "BRSR Principle 9",
-      "hygiene": true
-    },
-    "Board Sustainability Committee": {
-      "pillar": "Governance",
-      "anchor_0": 0,
-      "anchor_10": 1,
-      "rationale": "Board-level committee responsible for sustainability decisions (yes = 10).",
-      "source": "BRSR Section B",
-      "hygiene": true
-    }
+ "version": "5.6",
+ "note": "Anchors are EXPERT-SET, not statistically calibrated. Each metric is scored 0-10 by interpolation between anchor_0 (scores 0) and anchor_10 (scores 10); the order of the anchors gives the direction. Intensity metrics use a LOG scale because they are roughly log-normally distributed (a linear scale left 76-92% of the cohort at full marks). 'hygiene' metrics (policy exists / zero incidents) are necessary but nearly every company meets them, so they count at hygiene_weight in the pillar mean. Agent 8 reports saturation and how much the ranking moves when every anchor and weight is perturbed. v5.6: 36 BRSR Core KPIs were added (tools/calibrate_anchors.py). Percent-coverage KPIs use the natural 0-100 scale, flags and counts use fixed anchors, the rest use the cohort 5th/95th percentile of audited values. A KPI is 'hygiene' when >= 60% of the cohort is already at full marks. The 16 original metrics keep their expert anchors.",
+ "scored_metrics": {
+  "Renewable Energy Percentage": {
+   "pillar": "Environmental",
+   "anchor_0": 0,
+   "anchor_10": 60,
+   "rationale": "0% renewable share is the worst case; >=60% matches leading Indian corporates (renewable-led RE100-type targets are typically 50-100%).",
+   "source": "expert; cohort max 79%",
+   "attribute": "Energy footprint"
   },
-  "context_metrics": [
-    "Total Employees",
-    "Board Size",
-    "Total Energy Consumption",
-    "Scope 1 and 2 Emissions",
-    "Total Water Consumption",
-    "Total Waste Generated",
-    "Employee Wellbeing Spend"
-  ],
-  "pillar_weights": {
-    "Environmental": 0.33,
-    "Social": 0.33,
-    "Governance": 0.34
+  "Energy Intensity": {
+   "pillar": "Environmental",
+   "anchor_0": 20000,
+   "anchor_10": 300,
+   "rationale": "kWh per permanent employee on a log scale: 300 is best-in-class for office-based firms, 20,000 indicates heavy plant/tower operations.",
+   "source": "expert; cohort median ~1,140",
+   "scale": "log",
+   "attribute": "Energy footprint"
   },
-  "trust_weight": 0.15,
-  "min_metrics_per_pillar": 2,
-  "quality_gate": {
-    "pass_min_metrics": 12,
-    "pass_min_per_pillar": 3,
-    "partial_min_metrics": 6,
-    "partial_min_pillars": 2
+  "GHG Intensity": {
+   "pillar": "Environmental",
+   "anchor_0": 200,
+   "anchor_10": 0.1,
+   "rationale": "Scope 1+2 tCO2e per INR crore revenue on a log scale: IT services emit about 0.1-1, asset-heavy firms 20-250.",
+   "source": "expert; BRSR Principle 6 intensity KPI",
+   "scale": "log",
+   "attribute": "GHG footprint"
   },
-  "risk_bands": {
-    "low_min": 70,
-    "medium_min": 50
+  "Water Intensity": {
+   "pillar": "Environmental",
+   "anchor_0": 100,
+   "anchor_10": 2,
+   "rationale": "KL consumed per permanent employee on a log scale; office campuses are typically 3-10.",
+   "source": "expert; cohort median ~5.8",
+   "scale": "log",
+   "attribute": "Water footprint"
   },
-  "excluded_from_score": [
-    "Air quality (AQI)",
-    "Stock-market performance",
-    "News sentiment"
-  ],
-  "excluded_reason": "Air quality, market performance and news are independent evidence about the company, not company-reported ESG performance (specification A6/C9). They are reported as context and used to test consistency and validation, never added to the score.",
-  "hygiene_weight": 0.25
+  "Waste Recovered Percentage": {
+   "pillar": "Environmental",
+   "anchor_0": 0,
+   "anchor_10": 80,
+   "rationale": "Share of generated waste that is recycled/recovered (BRSR Principle 6 KPI).",
+   "source": "expert",
+   "attribute": "Embracing circularity"
+  },
+  "Energy Intensity per INR crore": {
+   "pillar": "Environmental",
+   "attribute": "Energy footprint",
+   "rationale": "kWh per INR crore of revenue (log scale: intensities are roughly log-normal).",
+   "anchor_0": 20000.0,
+   "anchor_10": 86.2,
+   "source": "cohort P5/P95, n=36 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "scale": "log",
+   "share_at_full_marks": 0.06
+  },
+  "Water Intensity per INR crore": {
+   "pillar": "Environmental",
+   "attribute": "Water footprint",
+   "rationale": "KL of water consumed per INR crore of revenue (log scale).",
+   "anchor_0": 50.6,
+   "anchor_10": 0.224,
+   "source": "cohort P5/P95, n=35 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "scale": "log",
+   "share_at_full_marks": 0.06
+  },
+  "Waste Intensity per INR crore": {
+   "pillar": "Environmental",
+   "attribute": "Embracing circularity",
+   "rationale": "Tonnes of waste generated per INR crore of revenue (log scale).",
+   "anchor_0": 1.03,
+   "anchor_10": 0.00102,
+   "source": "cohort P5/P95, n=33 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "scale": "log",
+   "share_at_full_marks": 0.06
+  },
+  "Renewable Electricity Percentage": {
+   "pillar": "Environmental",
+   "attribute": "Energy footprint",
+   "rationale": "Share of purchased electricity from renewable sources (BRSR Core: energy footprint).",
+   "anchor_0": 0.0,
+   "anchor_10": 77.6,
+   "source": "cohort P5/P95, n=45 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.07
+  },
+  "Untreated Water Discharge Percentage": {
+   "pillar": "Environmental",
+   "attribute": "Water footprint",
+   "rationale": "Share of discharged water released without treatment; nearly every office-based firm is at 0.",
+   "anchor_0": 20,
+   "anchor_10": 0,
+   "source": "fixed; cohort n=46",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.96,
+   "hygiene": true
+  },
+  "Hazardous Waste Percentage": {
+   "pillar": "Environmental",
+   "attribute": "Embracing circularity",
+   "rationale": "Hazardous, bio-medical, battery and radioactive waste as a share of all waste.",
+   "anchor_0": 47.4,
+   "anchor_10": 0.0,
+   "source": "cohort P5/P95, n=41 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.12
+  },
+  "Plastic and E-waste Percentage": {
+   "pillar": "Environmental",
+   "attribute": "Embracing circularity",
+   "rationale": "Plastic plus e-waste as a share of all waste.",
+   "anchor_0": 69.2,
+   "anchor_10": 0.229,
+   "source": "cohort P5/P95, n=41 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.07
+  },
+  "Landfill Disposal Percentage": {
+   "pillar": "Environmental",
+   "attribute": "Embracing circularity",
+   "rationale": "Share of waste sent to landfill (BRSR Core: circularity).",
+   "anchor_0": 63.9,
+   "anchor_10": 0.0,
+   "source": "cohort P5/P95, n=41 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.61,
+   "hygiene": true
+  },
+  "Waste Recycled or Reused Percentage": {
+   "pillar": "Environmental",
+   "attribute": "Embracing circularity",
+   "rationale": "Share of waste recovered through recycling or re-use.",
+   "anchor_0": 0.0,
+   "anchor_10": 99.6,
+   "source": "cohort P5/P95, n=40 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.07
+  },
+  "Scope 3 Emissions Disclosed": {
+   "pillar": "Environmental",
+   "attribute": "GHG footprint",
+   "rationale": "Scope 3 (value chain) emissions disclosed (yes = 10); voluntary in BRSR.",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "source": "fixed; cohort n=46",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.63,
+   "hygiene": true
+  },
+  "Environmental Law Compliance": {
+   "pillar": "Environmental",
+   "attribute": "Governance and ethics",
+   "rationale": "Entity states it complies with applicable environmental law (yes = 10).",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "source": "fixed; cohort n=40",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.97,
+   "hygiene": true
+  },
+  "Environmental Data Assurance Coverage": {
+   "pillar": "Environmental",
+   "attribute": "Governance and ethics",
+   "rationale": "Share of environmental KPI blocks (energy, water, discharge, waste, GHG) with external assurance.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.46
+  },
+  "Female Employees Percentage": {
+   "pillar": "Social",
+   "anchor_0": 0,
+   "anchor_10": 40,
+   "rationale": "Women as a share of permanent employees; 40% is near-parity for the sector (cohort max 43%).",
+   "source": "expert; NSE/CFA diversity data",
+   "attribute": "Gender diversity"
+  },
+  "Employee Turnover Rate": {
+   "pillar": "Social",
+   "anchor_0": 40,
+   "anchor_10": 10,
+   "rationale": "Permanent-employee turnover; lower is better. Indian IT attrition has recently run 12-20%.",
+   "source": "expert",
+   "attribute": "Employee well-being and safety"
+  },
+  "Lost Time Injury Frequency Rate": {
+   "pillar": "Social",
+   "anchor_0": 1,
+   "anchor_10": 0,
+   "rationale": "LTIFR per million person-hours for employees; 0 is best.",
+   "source": "expert; BRSR Principle 3 KPI",
+   "attribute": "Employee well-being and safety"
+  },
+  "Human Rights Training Coverage": {
+   "pillar": "Social",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "rationale": "Share of employees trained on human-rights issues (BRSR Principle 5).",
+   "source": "expert",
+   "attribute": "Governance and ethics"
+  },
+  "Differently Abled Employees Percentage": {
+   "pillar": "Social",
+   "anchor_0": 0,
+   "anchor_10": 2,
+   "rationale": "India's population share is 2.2% (cited in the CFA/NSE BRSR study); disclosed workforce share is mostly below 0.5%.",
+   "source": "CFA Society India / NSE 2024",
+   "attribute": "Inclusive development"
+  },
+  "Health Insurance Coverage": {
+   "pillar": "Social",
+   "attribute": "Employee well-being and safety",
+   "rationale": "Permanent employees covered by health insurance, weighted by gender headcount.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.8,
+   "hygiene": true
+  },
+  "Accident Insurance Coverage": {
+   "pillar": "Social",
+   "attribute": "Employee well-being and safety",
+   "rationale": "Permanent employees covered by accident insurance.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.8,
+   "hygiene": true
+  },
+  "Maternity Benefits Coverage": {
+   "pillar": "Social",
+   "attribute": "Gender diversity",
+   "rationale": "Female permanent employees with maternity benefits.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.83,
+   "hygiene": true
+  },
+  "Paternity Benefits Coverage": {
+   "pillar": "Social",
+   "attribute": "Gender diversity",
+   "rationale": "Male permanent employees with paternity benefits.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.67,
+   "hygiene": true
+  },
+  "Work-related Fatalities": {
+   "pillar": "Social",
+   "attribute": "Employee well-being and safety",
+   "rationale": "Employee and worker fatalities (zero = 10).",
+   "anchor_0": 3,
+   "anchor_10": 0,
+   "source": "fixed; cohort n=46",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.83,
+   "hygiene": true
+  },
+  "Recordable Injuries per 1000 Employees": {
+   "pillar": "Social",
+   "attribute": "Employee well-being and safety",
+   "rationale": "Recordable work-related injuries per 1,000 permanent employees.",
+   "anchor_0": 1.33,
+   "anchor_10": 0.0,
+   "source": "cohort P5/P95, n=46 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.74,
+   "hygiene": true
+  },
+  "Women's Share of Wages": {
+   "pillar": "Social",
+   "attribute": "Gender diversity",
+   "rationale": "Gross wages paid to women as a share of all wages (BRSR Core: gender diversity).",
+   "anchor_0": 6.78,
+   "anchor_10": 29.1,
+   "source": "cohort P5/P95, n=42 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.05
+  },
+  "Gender Pay Ratio": {
+   "pillar": "Social",
+   "attribute": "Gender diversity",
+   "rationale": "Median remuneration of women / men employees; 1.0 is parity, 0.5 or less scores 0.",
+   "anchor_0": 0.5,
+   "anchor_10": 1.0,
+   "source": "natural scale; cohort n=45",
+   "calibration": "natural",
+   "share_at_full_marks": 0.18
+  },
+  "Non-metro Wages Percentage": {
+   "pillar": "Social",
+   "attribute": "Inclusive development",
+   "rationale": "Wages paid in rural, semi-urban and urban (non-metro) locations (BRSR Core: job creation in smaller towns).",
+   "anchor_0": 0.0,
+   "anchor_10": 88.1,
+   "source": "cohort P5/P95, n=37 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.05
+  },
+  "MSME and Small Producer Sourcing": {
+   "pillar": "Social",
+   "attribute": "Inclusive development",
+   "rationale": "Input material sourced directly from MSMEs and small producers (BRSR Core: inclusive development).",
+   "anchor_0": 0.0,
+   "anchor_10": 34.8,
+   "source": "cohort P5/P95, n=46 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.07
+  },
+  "Local District Sourcing": {
+   "pillar": "Social",
+   "attribute": "Inclusive development",
+   "rationale": "Input material sourced from the district and neighbouring districts.",
+   "anchor_0": 0.0,
+   "anchor_10": 99.7,
+   "source": "cohort P5/P95, n=46 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.07
+  },
+  "Health and Safety Assessment Coverage": {
+   "pillar": "Social",
+   "attribute": "Employee well-being and safety",
+   "rationale": "Plants and offices assessed for health and safety practices.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.76,
+   "hygiene": true
+  },
+  "Customer Data Breaches": {
+   "pillar": "Social",
+   "attribute": "Fairness to customers and suppliers",
+   "rationale": "Reported data-breach instances (zero = 10).",
+   "anchor_0": 2,
+   "anchor_10": 0,
+   "source": "fixed; cohort n=46",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.89,
+   "hygiene": true
+  },
+  "Accessible Premises": {
+   "pillar": "Social",
+   "attribute": "Inclusive development",
+   "rationale": "Premises accessible to differently-abled employees (yes = 10).",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "source": "fixed; cohort n=46",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.93,
+   "hygiene": true
+  },
+  "Equal Opportunity Policy": {
+   "pillar": "Social",
+   "attribute": "Inclusive development",
+   "rationale": "Equal-opportunity policy under the RPwD Act 2016 (yes = 10).",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "source": "fixed; cohort n=46",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.98,
+   "hygiene": true
+  },
+  "Occupational Health and Safety System": {
+   "pillar": "Social",
+   "attribute": "Employee well-being and safety",
+   "rationale": "Occupational health and safety management system implemented (yes = 10).",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "source": "fixed; cohort n=45",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.96,
+   "hygiene": true
+  },
+  "Female Directors Percentage": {
+   "pillar": "Governance",
+   "anchor_0": 0,
+   "anchor_10": 33,
+   "rationale": "One woman director is the legal minimum for listed companies; 33% is a common best-practice target.",
+   "source": "expert; Companies Act 2013",
+   "attribute": "Gender diversity"
+  },
+  "Board and KMP Disciplinary Actions": {
+   "pillar": "Governance",
+   "anchor_0": 3,
+   "anchor_10": 0,
+   "rationale": "Directors/KMPs disciplined for bribery/corruption (BRSR Principle 1); any case is a red flag.",
+   "source": "expert",
+   "hygiene": true,
+   "attribute": "Open-ness of business"
+  },
+  "Board and KMP Conflict of Interest Complaints": {
+   "pillar": "Governance",
+   "anchor_0": 3,
+   "anchor_10": 0,
+   "rationale": "Complaints about conflicts of interest of directors/KMPs (BRSR Principle 1).",
+   "source": "expert",
+   "hygiene": true,
+   "attribute": "Open-ness of business"
+  },
+  "Anti-Corruption Policy": {
+   "pillar": "Governance",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "rationale": "Disclosed anti-corruption / anti-bribery policy (yes = 10).",
+   "source": "BRSR Principle 1",
+   "hygiene": true,
+   "attribute": "Governance and ethics"
+  },
+  "Cybersecurity and Data Privacy Policy": {
+   "pillar": "Governance",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "rationale": "Disclosed cybersecurity and data-privacy framework (yes = 10).",
+   "source": "BRSR Principle 9",
+   "hygiene": true,
+   "attribute": "Fairness to customers and suppliers"
+  },
+  "Board Sustainability Committee": {
+   "pillar": "Governance",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "rationale": "Board-level committee responsible for sustainability decisions (yes = 10).",
+   "source": "BRSR Section B",
+   "hygiene": true,
+   "attribute": "Governance and ethics"
+  },
+  "Related-Party Purchases Percentage": {
+   "pillar": "Governance",
+   "attribute": "Open-ness of business",
+   "rationale": "Purchases from related parties as a share of total purchases (BRSR Core: open-ness of business).",
+   "anchor_0": 80.0,
+   "anchor_10": 0.216,
+   "source": "cohort P5/P95, n=34 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.06
+  },
+  "Related-Party Sales Percentage": {
+   "pillar": "Governance",
+   "attribute": "Open-ness of business",
+   "rationale": "Sales to related parties as a share of total sales (BRSR Core: open-ness of business).",
+   "anchor_0": 90.7,
+   "anchor_10": 0.579,
+   "source": "cohort P5/P95, n=37 audited FY2024-25 values",
+   "calibration": "cohort P5/P95",
+   "share_at_full_marks": 0.05
+  },
+  "Board Ethics Awareness Coverage": {
+   "pillar": "Governance",
+   "attribute": "Governance and ethics",
+   "rationale": "Directors covered by ethics / anti-corruption awareness programmes.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.85,
+   "hygiene": true
+  },
+  "KMP Ethics Awareness Coverage": {
+   "pillar": "Governance",
+   "attribute": "Governance and ethics",
+   "rationale": "Key managerial personnel covered by awareness programmes.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.87,
+   "hygiene": true
+  },
+  "Employee Ethics Awareness Coverage": {
+   "pillar": "Governance",
+   "attribute": "Governance and ethics",
+   "rationale": "Employees covered by awareness programmes.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.54
+  },
+  "Board-Approved Policy Coverage": {
+   "pillar": "Governance",
+   "attribute": "Governance and ethics",
+   "rationale": "Share of the nine NGRBC principles whose policy is approved by the board.",
+   "anchor_0": 0,
+   "anchor_10": 100,
+   "source": "natural scale; cohort n=46",
+   "calibration": "natural",
+   "share_at_full_marks": 0.85,
+   "hygiene": true
+  },
+  "BRSR Core Assurance": {
+   "pillar": "Governance",
+   "attribute": "Governance and ethics",
+   "rationale": "Independent assurance of BRSR Core (full assurance = 10, assessment only = 5, none = 0).",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "source": "fixed; cohort n=44",
+   "calibration": "fixed",
+   "share_at_full_marks": 0.55
+  },
+  "Conflict-of-Interest Process": {
+   "pillar": "Governance",
+   "attribute": "Governance and ethics",
+   "rationale": "Processes to avoid or manage conflicts of interest of board members (yes = 10).",
+   "anchor_0": 0,
+   "anchor_10": 1,
+   "source": "fixed; cohort n=40",
+   "calibration": "fixed",
+   "share_at_full_marks": 1.0,
+   "hygiene": true
+  }
+ },
+ "context_metrics": [
+  "Total Employees",
+  "Board Size",
+  "Total Energy Consumption",
+  "Scope 1 and 2 Emissions",
+  "Total Water Consumption",
+  "Total Waste Generated",
+  "Employee Wellbeing Spend",
+  "Scope 3 Emissions",
+  "Sustainably Sourced Inputs Percentage",
+  "Total Water Withdrawal",
+  "Value Chain Safety Assessment",
+  "POSH Complaints per 1000 Employees",
+  "Customer Complaints Received",
+  "Customer Complaints Pending Percentage",
+  "Related-Party Loans Percentage",
+  "Related-Party Investments Percentage",
+  "Top-10 Dealer Sales Concentration",
+  "Top-10 Trading-House Purchase Concentration"
+ ],
+ "pillar_weights": {
+  "Environmental": 0.33,
+  "Social": 0.33,
+  "Governance": 0.34
+ },
+ "trust_weight": 0.15,
+ "min_metrics_per_pillar": 4,
+ "quality_gate": {
+  "pass_min_metrics": 31,
+  "pass_min_per_pillar": 8,
+  "partial_min_metrics": 16,
+  "partial_min_pillars": 2
+ },
+ "risk_bands": {
+  "low_min": 70,
+  "medium_min": 50
+ },
+ "excluded_from_score": [
+  "Air quality (AQI)",
+  "Stock-market performance",
+  "News sentiment"
+ ],
+ "excluded_reason": "Excluded from the OFFLINE score (company-reported BRSR performance only; specification A6/C9). In DYNAMIC mode these live signals are blended into the master score through the live_signals block, and Base_ESG_Score keeps the BRSR-only value for validation.",
+ "hygiene_weight": 0.25,
+ "live_signals": {
+  "applies_in": "dynamic",
+  "weights": {
+   "news": 0.06,
+   "air_quality": 0.05,
+   "market": 0.04
+  },
+  "rule": "Dynamic mode only. Live external signals (ESG news sentiment, local air quality, stock performance), each on a 0-10 scale, are blended into the master score: master = (1 - W) * BRSR_score + W * live_score, where W is the sum of the weights of the signals that are actually available for the company and live_score is their weight-averaged value (x10). A missing signal is never defaulted - its weight is simply not used. Offline mode never uses them. Set a weight to 0 to switch a signal off.",
+  "validation_note": "Agent 8 correlates Base_ESG_Score (BRSR only) with news, air quality and stock returns so those checks are not circular."
+ }
 }

@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .common import (BASE_PROCESSED, BRSR_PDF_DIR, COMPANIES, OUTPUT_FILES, PROCESSED, ROOT, TARGET_FY,
                      TARGET_PERIOD, XBRL_RAW_DIR, clean, is_num, pd)
+from . import filings, multi_year
 from .engine import audit as au
 from .engine.anchors import load_anchors, polarity
 from .engine.metrics import METRIC_UNITS, Extracted, extract_all
@@ -41,6 +42,10 @@ PDF_ANCHORS = {
 }
 # which base quantity each audited intensity depends on
 QUANTITY_OF = {"Energy Intensity": "energy", "GHG Intensity": "ghg", "Water Intensity": "water"}
+# v5.6 metrics computed from a base quantity (energy / water / waste) or revenue whose unit the audit may still be
+# repairing: their range check waits until the open scale issues of the company are resolved.
+SCALE_DEPENDENT = {"Energy Intensity per INR crore", "Water Intensity per INR crore", "Waste Intensity per INR crore",
+                   "Total Water Withdrawal"}
 
 
 class BRSRExtractionAgent(BaseAgent):
@@ -92,15 +97,10 @@ class BRSRExtractionAgent(BaseAgent):
 
     # ----------------------------------------------------------- helpers
     def _xbrl_path(self, code: str) -> Optional[Path]:
-        for pat in (f"{code}_BRSR_*.xml", f"{code}_*.xml"):
-            hit = sorted(XBRL_RAW_DIR.glob(pat))
-            if hit:
-                return hit[0]
-        return None
+        return filings.xbrl_path(code, TARGET_FY)          # data/companies/<CODE>/<FY>/ first, legacy flat folder as fallback
 
     def _pdf_path(self, code: str) -> Optional[Path]:
-        hit = sorted(BRSR_PDF_DIR.glob(f"{code}_BR_*.pdf"))
-        return hit[0] if hit else None
+        return filings.pdf_path(code, TARGET_FY)
 
     def _extract(self, code: str) -> Dict[str, Extracted]:
         ex = extract_all(self._filings[code], self.memory["scales"].get(code, {}))
@@ -198,6 +198,13 @@ class BRSRExtractionAgent(BaseAgent):
             elif prev.get("Validation_Status") == "REPAIRED" and val is not None:
                 row.update({"Validation_Status": "REPAIRED", "Confidence_Score": prev.get("Confidence_Score", 0.7),
                             "Final_Source": prev.get("Final_Source", row["Final_Source"])})
+            if prev.get("Final_Source") in ("MANUAL_PDF", "PDF_DIRECT") and is_num(prev.get("Metric_Value")):
+                for field in (
+                    "Metric_Value", "Validation_Status", "Final_Source", "Confidence_Score",
+                    "Audit_Status", "Audit_Note", "PDF_Status", "PDF_Page", "PDF_Evidence",
+                    "Discrepancy", "Discrepancy_Reason", "Needs_Manual_Review", "Scale_Ambiguous",
+                ):
+                    row[field] = prev.get(field, row.get(field))
             rows[name] = row
         return rows
 
@@ -356,6 +363,56 @@ class BRSRExtractionAgent(BaseAgent):
         self.memory["repairs"].append({"company": code, "metric": metric, "scale": scale,
                                        "source": "pdf_ratio", "pdf_page": pdf_value.page})
 
+    def _apply_direct_pdf_fallback(self, code: str, metric: str,
+                                   pdf_value: au.PdfMetricValue) -> None:
+        row = self.memory["rows"][code][metric]
+        if pdf_value.status == "not_reported":
+            row.update({
+                "Metric_Value": None,
+                "Validation_Status": "NOT_REPORTED",
+                "Final_Source": "NONE",
+                "Confidence_Score": 0.0,
+                "Audit_Status": "not_reported",
+                "Audit_Note": "BRSR PDF explicitly marks this metric as not reported",
+                "PDF_Status": "NOT_REPORTED",
+                "PDF_Page": pdf_value.page,
+                "PDF_Evidence": pdf_value.evidence,
+                "Needs_Manual_Review": False,
+            })
+            return
+
+        value = pdf_value.value
+        valid, reason = au.plausible(metric, value)
+        if value is None or not valid:
+            self._quarantine_row(code, metric, f"direct PDF value is not plausible: {reason}")
+            row["PDF_Status"], row["PDF_Page"], row["PDF_Evidence"] = (
+                "DIRECT_PDF_IMPLAUSIBLE", pdf_value.page, pdf_value.evidence
+            )
+            return
+
+        old_value = row.get("Metric_Value")
+        row.update({
+            "Metric_Value": value,
+            "Validation_Status": "REPAIRED",
+            "Final_Source": "PDF_DIRECT",
+            "Confidence_Score": 0.85,
+            "Audit_Status": "repaired",
+            "Audit_Note": f"recovered from directly labeled BRSR PDF row; source unit={pdf_value.unit}",
+            "PDF_Status": "DIRECT_PDF",
+            "PDF_Page": pdf_value.page,
+            "PDF_Evidence": pdf_value.evidence,
+            "Discrepancy": is_num(old_value) and not math.isclose(
+                float(old_value), value, rel_tol=0.005, abs_tol=1e-12
+            ),
+            "Discrepancy_Reason": (
+                f"XBRL value {old_value} replaced with directly reported PDF value {value}"
+                if is_num(old_value) and not math.isclose(float(old_value), value, rel_tol=0.005, abs_tol=1e-12)
+                else ""
+            ),
+            "Needs_Manual_Review": False,
+            "Scale_Ambiguous": False,
+        })
+
     def _proposed_scale_checks(self, code: str, quantity: str, scale: float) -> Tuple[bool, str]:
         current = self.memory["scales"].get(code, {})
         proposed_scales = {**current, quantity: current.get(quantity, 1.0) * scale}
@@ -448,6 +505,23 @@ class BRSRExtractionAgent(BaseAgent):
                           if pdf_value is not None else f"PDF value unavailable; {why or 'ambiguous XBRL unit'}")
                 self._quarantine_row(code, metric, reason)
 
+        direct_pdf_metrics = (
+            "GHG Intensity", "Energy Intensity per INR crore", "Water Intensity per INR crore",
+            "Waste Intensity per INR crore", "Women's Share of Wages",
+            "Occupational Health and Safety System",
+        )
+        for metric in direct_pdf_metrics:
+            row = self.memory["rows"][code][metric]
+            if row.get("Final_Source") == "MANUAL_PDF":
+                continue
+            value = row.get("Metric_Value")
+            plausible, _ = au.plausible(metric, value) if is_num(value) else (False, "")
+            if is_num(value) and plausible and row.get("Validation_Status") != "QUARANTINED":
+                continue
+            pdf_value = au.pdf_metric_value(self._pages.get(code, []), metric)
+            if pdf_value is not None:
+                self._apply_direct_pdf_fallback(code, metric, pdf_value)
+
         rows = self.memory["rows"][code]
         emp = self._emp(code)
         rev = None
@@ -499,6 +573,8 @@ class BRSRExtractionAgent(BaseAgent):
                 continue
             if any(issue["metric"] == name for issue in issues):
                 continue
+            if name in SCALE_DEPENDENT and issues:
+                continue                       # re-audited after the open scale issue is resolved
             ok, why = au.plausible(name, r["Metric_Value"])
             if not ok:
                 self._quarantine_row(code, name, why)
@@ -731,6 +807,12 @@ class BRSRExtractionAgent(BaseAgent):
                "companies_below_6_scored_metrics": sorted(per[per < 6].index.tolist()), "repairs": len(self.memory["repairs"]),
                "pdf_corroborated_values": int(df["PDF_Status"].isin(["MATCH", "MATCH_AFTER_SCALE"]).sum()),
                "pdf_mismatches": int((df["PDF_Status"] == "MISMATCH").sum())}
+        try:                                                  # multi-year history (latest 3 years); never fatal
+            hist = multi_year.write_history(PROCESSED, self.target_codes, self.memory["rows"], TARGET_FY)
+            cov["history_rows"] = hist["rows"]
+            cov["history_values_per_year"] = hist["values_per_year"]
+        except Exception as exc:
+            self.add_finding("multi_year_history", "low", f"multi-year history not written: {type(exc).__name__}: {exc}")
         self.board.post(self.agent_id, "brsr_coverage", cov)
         self.memory["finalized"] = True
         self.artifacts += [str(path.relative_to(path.parents[1]))]

@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .common import BATCH_DIR, BRSR_PDF_DIR, COMPANIES, OUTPUT_FILES, PROCESSED, ROOT, clean, is_num, np, pd, read_csv_safe
 from .engine.pdf import load_pages
+from .engine.anchors import load_anchors
 from .framework import BaseAgent, Decision, Tool
 
 PDF_CACHE = ROOT / "data" / "cache" / "pdf_text"
@@ -98,7 +99,10 @@ class GreenwashingAgent(BaseAgent):
 
     # ---------------------------------------------------------------- claims
     def _pdf_statements(self, code: str) -> List[Dict[str, Any]]:
-        hit = sorted(BRSR_PDF_DIR.glob(f"{code}_BR_*.pdf"))
+        from . import filings
+        from .common import TARGET_FY
+        pdf = filings.pdf_path(code, TARGET_FY)
+        hit = [pdf] if pdf else []
         if not hit:
             return []
         try:
@@ -176,7 +180,10 @@ class GreenwashingAgent(BaseAgent):
                 if ar is not None and is_num(ar["Metric_Value"]) and is_num(ar["Prior_Year_Value"]) and ar["Prior_Year_Value"] > 0:
                     ch = (float(ar["Metric_Value"]) / float(ar["Prior_Year_Value"]) - 1) * 100
                     if ch > 5:
-                        add("absolute_offset", f"intensity improved but absolute {absn} rose {ch:+.1f}%")
+                        if claim["type"] == "omitted_deterioration":
+                            add("absolute_offset", f"intensity worsened and absolute {absn} also rose {ch:+.1f}%")
+                        else:
+                            add("absolute_offset", f"intensity improved but absolute {absn} rose {ch:+.1f}%")
             if m == "Renewable Energy Percentage":
                 ar = self._row(code, "Total Energy Consumption")
                 if ar is not None and is_num(ar["Metric_Value"]) and is_num(ar["Prior_Year_Value"]) and ar["Prior_Year_Value"] > 0:
@@ -229,11 +236,16 @@ class GreenwashingAgent(BaseAgent):
         support = [item["id"] for item in evidence["evidence"] if item["kind"] in self.SUPPORT]
         contra = [item["id"] for item in evidence["evidence"] if item["kind"] in self.CONTRA]
         if contra:
-            strong = any(kinds[ident] in ("pdf_mismatch", "news_negative_verified",
-                                          "claim_value_contradiction", "trend_worsened")
+            strong = any(kinds[ident] in ("pdf_mismatch", "news_negative_verified", "claim_value_contradiction")
                          for ident in contra)
             verdict, cited = "potential_inconsistency", contra
-            rationale = "contradicting evidence found" + ("" if strong else " (news allegation only; unverified)")
+            contra_kinds = {kinds[ident] for ident in contra}
+            if strong:
+                rationale = "contradicting evidence found"
+            elif "news_negative_allegation" in contra_kinds:
+                rationale = "contradicting evidence found (news allegation only; unverified)"
+            else:
+                rationale = "the metric worsened year over year and the report does not acknowledge it"
         elif support and "trend_improved" in {kinds[ident] for ident in support}:
             verdict, cited = "consistent", support
             rationale = "the reported improvement is supported by comparable years" + (
@@ -246,136 +258,62 @@ class GreenwashingAgent(BaseAgent):
         return {"verdict": verdict, "cited_evidence": cited,
                 "confidence": self._verdict_confidence(cited), "rationale": rationale}
 
-    def _claim_package(self, code: str, claim: Dict[str, Any]) -> Dict[str, Any]:
-        ev = self._evidence(code, claim)
-        evidence = {"key": f"{code}/{claim['id']}", "company": COMPANIES[code]["full_name"],
-                    "claim": claim["text"], "claim_type": claim["type"], "evidence": ev}
-        return {"claim": claim, "evidence": ev, "package": evidence, "rule": self._rule_verdict(evidence)}
-
-    def _verify_claim_answer(self, answer: Dict[str, Any], package: Dict[str, Any]):
-        v = answer.get("verdict")
-        cited = answer.get("cited_evidence", [])
-        ev = package["evidence"]
-        ids = {e["id"] for e in ev}
-        kinds = {e["id"]: e["kind"] for e in ev}
-        if v not in ("consistent", "potential_inconsistency", "insufficient_evidence"):
-            return False, None, "verdict must be consistent, potential_inconsistency or insufficient_evidence"
-        if not isinstance(cited, list) or not all(c in ids for c in cited):
-            return False, None, f"cited_evidence must be a list of existing ids {sorted(ids)}"
-        if v == "potential_inconsistency" and not any(kinds[c] in self.CONTRA for c in cited):
-            return False, None, "potential_inconsistency must cite contradicting evidence"
-        if v == "consistent" and not any(kinds[c] in self.SUPPORT for c in cited):
-            return False, None, "consistent must cite supporting evidence"
-        if v == "consistent" and any(kinds[i] in self.CONTRA and kinds[i] != "news_negative_allegation" for i in ids):
-            return False, None, "consistent is not allowed while verified contradicting evidence exists"
-        return True, {"verdict": v, "cited_evidence": cited,
-                      "confidence": self._verdict_confidence(cited),
-                      "rationale": str(answer.get("rationale", ""))[:400]}, ""
-
-    @staticmethod
-    def _rule_is_decisive(package: Dict[str, Any]) -> bool:
-        rule = package["rule"]
-        if rule["verdict"] == "consistent" and rule["confidence"] >= 0.8:
-            return True
-        if rule["verdict"] != "potential_inconsistency":
-            return False
-        kinds = {e["kind"] for e in package["evidence"]}
-        return bool(kinds & {"pdf_mismatch", "news_negative_verified",
-                             "claim_value_contradiction", "trend_worsened"})
-
-    def _investigate_packages(self, code: str, packages: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-        pending = [p for p in packages if not self._rule_is_decisive(p)]
-        llm_results: Dict[str, Dict[str, Any]] = {}
-        if len(pending) == 1:
-            item = pending[0]
-            llm_results[item["claim"]["id"]] = self.judge(
-                "investigate one company claim against the evidence list",
-                'Answer JSON {"verdict":"consistent|potential_inconsistency|insufficient_evidence",'
-                '"cited_evidence":["E1",...],"confidence":0-1,"rationale":"short"}. Cite only the ids given. '
-                "A news allegation is not a verified finding. Use cautious wording; return insufficient_evidence if thin.",
-                item["package"], lambda ans, ev: self._verify_claim_answer(ans, item),
-                lambda _ev: item["rule"])
-        elif len(pending) > 1:
-            for start in range(0, len(pending), 5):
-                claim_batch = pending[start:start + 5]
-                by_id = {p["claim"]["id"]: p for p in claim_batch}
-                batch = {"key": f"{code}/uncertain-claims",
-                         "claims": [{"claim_id": p["claim"]["id"], "claim": p["claim"]["text"],
-                                     "evidence": p["evidence"]} for p in claim_batch]}
-
-                def verify(answer, _evidence):
-                    outputs = answer.get("claims")
-                    if not isinstance(outputs, list) or len(outputs) != len(claim_batch):
-                        return False, None, "claims must contain exactly one result per input claim"
-                    clean, seen = [], set()
-                    for output in outputs:
-                        claim_id = output.get("claim_id") if isinstance(output, dict) else None
-                        if claim_id not in by_id or claim_id in seen:
-                            return False, None, "each input claim id must appear exactly once"
-                        ok, result, why = self._verify_claim_answer(output, by_id[claim_id])
-                        if not ok:
-                            return False, None, f"{claim_id}: {why}"
-                        result["claim_id"] = claim_id
-                        clean.append(result)
-                        seen.add(claim_id)
-                    if seen != set(by_id):
-                        return False, None, "one or more input claim ids are missing"
-                    return True, {"claims": clean}, ""
-
-                def fallback(_evidence):
-                    return {"claims": [{"claim_id": p["claim"]["id"], **p["rule"]} for p in claim_batch]}
-
-                response = self.judge(
-                    "compare several company claims against their separate evidence lists",
-                    'Return JSON {"claims":[{"claim_id":"C1","verdict":"consistent|potential_inconsistency|'
-                    'insufficient_evidence","cited_evidence":["E1",...],"rationale":"short"}]}. Return exactly '
-                    "one item per claim id. Evidence ids are local to each claim; never copy an id from another claim. "
-                    "A news allegation is not a verified finding. Use cautious wording and do not infer facts.",
-                    batch, verify, fallback)
-                for result in response["claims"]:
-                    llm_results[result["claim_id"]] = {**result, "_source": response["_source"],
-                                                       "_reason": response["_reason"]}
-        results = {}
-        for item in packages:
-            claim = item["claim"]
-            rule = item["rule"]
-            answer = llm_results.get(claim["id"])
-            if answer is None:
-                answer = {**rule, "_source": "rule", "_reason": "rule verdict is already decisive"}
-            llm_verdict = answer["verdict"] if answer["_source"] == "llm" else None
-            rationale = rule["rationale"]
-            if answer["_source"] == "rule_fallback" and "Verifier rejection:" in answer.get("rationale", ""):
-                rationale += " " + answer["rationale"].split("Verifier rejection:", 1)[1].strip()
-            caveat = "; ".join(e["text"] for e in item["evidence"] if e["kind"] == "absolute_offset")
-            results[claim["id"]] = {
-                "claim": claim, "evidence": item["evidence"], "verdict": rule["verdict"],
-                "confidence": rule["confidence"], "cited": rule["cited_evidence"],
-                "rationale": rationale, "source": answer["_source"], "llm_verdict": llm_verdict,
-                "llm_confidence": answer["confidence"] if llm_verdict is not None else None,
-                "llm_cited": answer["cited_evidence"] if llm_verdict is not None else [],
-                "llm_rationale": answer["rationale"] if llm_verdict is not None else "",
-                "agreement": llm_verdict == rule["verdict"] if llm_verdict is not None else None,
-                "caveat": caveat,
-            }
-        self.memory["verdicts"].setdefault(code, []).extend(results.values())
-        return results
-
     def t_investigate(self, company_code: str, claim_id: str) -> Dict[str, Any]:
         code = company_code.upper()
-        claims = self.memory["claims"].get(code, [])
-        claim = next((c for c in claims if c["id"] == claim_id), None)
+        claim = next((c for c in self.memory["claims"].get(code, []) if c["id"] == claim_id), None)
         if claim is None:
             return {"ok": False, "error": f"unknown claim {claim_id}"}
-        completed = {v["claim"]["id"] for v in self.memory["verdicts"].get(code, [])}
-        pending = [c for c in claims if c["id"] not in completed]
-        packages = [self._claim_package(code, c) for c in pending]
-        results = self._investigate_packages(code, packages) if packages else {}
-        stored = next((v for v in self.memory["verdicts"].get(code, []) if v["claim"]["id"] == claim_id), None)
-        if stored is None:
-            stored = results.get(claim_id)
-        if stored is None:
-            return {"ok": False, "error": f"no verdict was produced for {claim_id}"}
-        return {"ok": True, "claim": claim_id, "verdict": stored["verdict"], "source": stored["source"]}
+        ev = self._evidence(code, claim)
+        evidence = {"key": f"{code}/{claim_id}", "company": COMPANIES[code]["full_name"], "claim": claim["text"],
+                    "claim_type": claim["type"], "evidence": ev}
+        ids = {e["id"] for e in ev}
+        kinds = {e["id"]: e["kind"] for e in ev}
+
+        def verify(ans, e):
+            v = ans.get("verdict")
+            cited = ans.get("cited_evidence", [])
+            if v not in ("consistent", "potential_inconsistency", "insufficient_evidence"):
+                return False, None, "verdict must be consistent, potential_inconsistency or insufficient_evidence"
+            if not isinstance(cited, list) or not all(c in ids for c in cited):
+                return False, None, f"cited_evidence must be a list of existing ids {sorted(ids)}"
+            if v == "potential_inconsistency" and not any(kinds[c] in self.CONTRA for c in cited):
+                return False, None, "potential_inconsistency must cite contradicting evidence"
+            if v == "consistent" and not any(kinds[c] in self.SUPPORT for c in cited):
+                return False, None, "consistent must cite supporting evidence"
+            if v == "consistent" and any(kinds[i] in self.CONTRA and kinds[i] != "news_negative_allegation" for i in ids):
+                return False, None, "consistent is not allowed while verified contradicting evidence exists"
+            return True, {"verdict": v, "cited_evidence": cited,
+                          "confidence": self._verdict_confidence(cited),
+                          "rationale": str(ans.get("rationale", ""))[:400]}, ""
+
+        def fallback(e):
+            return self._rule_verdict(e)
+
+        rule = fallback(evidence)
+        if rule["verdict"] == "consistent" and rule["confidence"] >= 0.8:
+            ans = {**rule, "_source": "rule", "_reason": "high-confidence rule verdict; LLM not called"}
+        else:
+            ans = self.judge(
+                "investigate one company claim against the evidence list",
+                'Answer JSON {"verdict": "consistent|potential_inconsistency|insufficient_evidence", "cited_evidence": ["E1", ...], '
+                '"confidence": 0-1, "rationale": "<two sentences>"}. Cite only the ids given. A news allegation is not a verified finding. '
+                "Use cautious wording; this is a consistency signal, not an accusation. If the evidence is thin, answer insufficient_evidence.",
+                evidence, verify, fallback)
+        llm_verdict = ans["verdict"] if ans["_source"] == "llm" else None
+        rationale = rule["rationale"]
+        if ans["_source"] == "rule_fallback" and "Verifier rejection:" in ans.get("rationale", ""):
+            rationale += " " + ans["rationale"].split("Verifier rejection:", 1)[1].strip()
+        caveat = "; ".join(e["text"] for e in ev if e["kind"] == "absolute_offset")
+        self.memory["verdicts"].setdefault(code, []).append({
+            "claim": claim, "evidence": ev, "verdict": rule["verdict"], "confidence": rule["confidence"],
+            "cited": rule["cited_evidence"], "rationale": rationale, "source": ans["_source"],
+            "llm_verdict": llm_verdict,
+            "llm_confidence": ans["confidence"] if llm_verdict is not None else None,
+            "llm_cited": ans["cited_evidence"] if llm_verdict is not None else [],
+            "llm_rationale": ans["rationale"] if llm_verdict is not None else "",
+            "agreement": llm_verdict == rule["verdict"] if llm_verdict is not None else None,
+            "caveat": caveat})
+        return {"ok": True, "claim": claim_id, "verdict": rule["verdict"], "source": ans["_source"]}
 
     # --------------------------------------------------------------- scoring
     def t_score(self, company_code: str) -> Dict[str, Any]:
@@ -410,7 +348,8 @@ class GreenwashingAgent(BaseAgent):
             sig["claim_contradicted"] = (min(1.0, len(bad) / 2), f"{len(bad)} claim(s) with a potential inconsistency")
         miss = 16 - usable
         if miss >= 3:
-            sig["disclosure_gap"] = (min(1.0, miss / 16), f"{miss} of 16 scored metrics are not available")
+            n_scored = len(load_anchors()["scored_metrics"])
+            sig["disclosure_gap"] = (min(1.0, miss / n_scored), f"{miss} of {n_scored} scored metrics are not available")
         points = sum(WEIGHTS[k] * s for k, (s, _) in sig.items())
         trust = round(max(0.0, 10.0 - points), 2)
         claim_count = len(vs)

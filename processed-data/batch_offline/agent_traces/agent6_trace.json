@@ -1,11 +1,11 @@
 {
-  "written": "2026-11-25T15:19:01+00:00",
+  "written": "2026-12-06T03:53:15+00:00",
   "report": {
     "agent_id": "agent6",
     "name": "Agent 6 - Master ESG Scoring Agent",
     "status": "completed",
     "steps": 48,
-    "seconds": 0.74,
+    "seconds": 1.07,
     "decisions_by_source": {
       "llm": 0,
       "policy": 48,
@@ -16,7 +16,7 @@
     "artifacts": [
       "esg_master_scores.csv"
     ],
-    "llm_mode": false,
+    "llm_mode": true,
     "llm_errors": [],
     "judgements_by_source": {},
     "judge_calls": 0,
@@ -41,7 +41,7 @@
       "args": {},
       "thought": "read audited inputs",
       "source": "policy",
-      "observation": "{\"ok\": true, \"brsr_rows\": 1058, \"trust_rows\": 46, \"_seconds\": 0.13}"
+      "observation": "{\"ok\": true, \"brsr_rows\": 3220, \"trust_rows\": 46, \"_seconds\": 0.56}"
     },
     {
       "step": 2,
@@ -51,7 +51,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TCS\", \"gate\": \"Pass\", \"master\": 80.2, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"gate\": \"Pass\", \"master\": 75.55, \"base\": 75.55, \"_seconds\": 0.02}"
     },
     {
       "step": 3,
@@ -61,7 +61,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INFY\", \"gate\": \"Pass\", \"master\": 83.39, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"INFY\", \"gate\": \"Pass\", \"master\": 80.78, \"base\": 80.78, \"_seconds\": 0.01}"
     },
     {
       "step": 4,
@@ -71,7 +71,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"WIPRO\", \"gate\": \"Pass\", \"master\": 77.52, \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"WIPRO\", \"gate\": \"Pass\", \"master\": 74.76, \"base\": 74.76, \"_seconds\": 0.01}"
     },
     {
       "step": 5,
@@ -81,7 +81,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"gate\": \"Pass\", \"master\": 81.56, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"HCLTECH\", \"gate\": \"Pass\", \"master\": 76.45, \"base\": 76.45, \"_seconds\": 0.01}"
     },
     {
       "step": 6,
@@ -91,7 +91,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"gate\": \"Pass\", \"master\": 80.59, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"gate\": \"Pass\", \"master\": 73.34, \"base\": 73.34, \"_seconds\": 0.01}"
     },
     {
       "step": 7,
@@ -101,7 +101,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"gate\": \"Pass\", \"master\": 74.71, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"LTIM\", \"gate\": \"Pass\", \"master\": 75.74, \"base\": 75.74, \"_seconds\": 0.01}"
     },
     {
       "step": 8,
@@ -111,7 +111,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"gate\": \"Pass\", \"master\": 74.7, \"_seconds\": 0.0}"
+      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"gate\": \"Pass\", \"master\": 71.17, \"base\": 71.17, \"_seconds\": 0.01}"
     },
     {
       "step": 9,
@@ -121,7 +121,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"gate\": \"Pass\", \"master\": 82.23, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"gate\": \"Pass\", \"master\": 83.11, \"base\": 83.11, \"_seconds\": 0.01}"
     },
     {
       "step": 10,
@@ -131,7 +131,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"gate\": \"Pass\", \"master\": 69.16, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"COFORGE\", \"gate\": \"Pass\", \"master\": 68.22, \"base\": 68.22, \"_seconds\": 0.01}"
     },
     {
       "step": 11,
@@ -141,7 +141,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"gate\": \"Pass\", \"master\": 61.17, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"LTTS\", \"gate\": \"Pass\", \"master\": 66.17, \"base\": 66.17, \"_seconds\": 0.01}"
     },
     {
       "step": 12,
@@ -151,7 +151,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"gate\": \"Pass\", \"master\": 72.03, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"gate\": \"Pass\", \"master\": 69.16, \"base\": 69.16, \"_seconds\": 0.01}"
     },
     {
       "step": 13,
@@ -161,7 +161,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"gate\": \"Pass\", \"master\": 77.4, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"gate\": \"Pass\", \"master\": 70.2, \"base\": 70.2, \"_seconds\": 0.01}"
     },
     {
       "step": 14,
@@ -171,7 +171,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"gate\": \"Partial\", \"master\": 69.07, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"KPITTECH\", \"gate\": \"Pass\", \"master\": 68.78, \"base\": 68.78, \"_seconds\": 0.01}"
     },
     {
       "step": 15,
@@ -181,7 +181,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"CYIENT\", \"gate\": \"Pass\", \"master\": 70.92, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"CYIENT\", \"gate\": \"Pass\", \"master\": 62.39, \"base\": 62.39, \"_seconds\": 0.01}"
     },
     {
       "step": 16,
@@ -191,7 +191,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"gate\": \"Pass\", \"master\": 77.18, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"BSOFT\", \"gate\": \"Pass\", \"master\": 70.16, \"base\": 70.16, \"_seconds\": 0.01}"
     },
     {
       "step": 17,
@@ -201,7 +201,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"gate\": \"Pass\", \"master\": 78.08, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"ZENSARTECH\", \"gate\": \"Pass\", \"master\": 78.08, \"base\": 78.08, \"_seconds\": 0.01}"
     },
     {
       "step": 18,
@@ -211,7 +211,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"gate\": \"Pass\", \"master\": 64.51, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"gate\": \"Pass\", \"master\": 66.16, \"base\": 66.16, \"_seconds\": 0.01}"
     },
     {
       "step": 19,
@@ -221,7 +221,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"gate\": \"Pass\", \"master\": 65.08, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"gate\": \"Pass\", \"master\": 60.5, \"base\": 60.5, \"_seconds\": 0.01}"
     },
     {
       "step": 20,
@@ -231,7 +231,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"gate\": \"Pass\", \"master\": 77.07, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"gate\": \"Pass\", \"master\": 70.28, \"base\": 70.28, \"_seconds\": 0.01}"
     },
     {
       "step": 21,
@@ -241,7 +241,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"gate\": \"Pass\", \"master\": 71.79, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"gate\": \"Pass\", \"master\": 62.99, \"base\": 62.99, \"_seconds\": 0.01}"
     },
     {
       "step": 22,
@@ -251,7 +251,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TANLA\", \"gate\": \"Pass\", \"master\": 58.09, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TANLA\", \"gate\": \"Pass\", \"master\": 68.28, \"base\": 68.28, \"_seconds\": 0.01}"
     },
     {
       "step": 23,
@@ -261,7 +261,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"gate\": \"Pass\", \"master\": 73.54, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"gate\": \"Pass\", \"master\": 66.7, \"base\": 66.7, \"_seconds\": 0.01}"
     },
     {
       "step": 24,
@@ -271,7 +271,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ROUTE\", \"gate\": \"Pass\", \"master\": 66.59, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"ROUTE\", \"gate\": \"Pass\", \"master\": 62.59, \"base\": 62.59, \"_seconds\": 0.01}"
     },
     {
       "step": 25,
@@ -281,7 +281,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"gate\": \"Pass\", \"master\": 71.22, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"gate\": \"Pass\", \"master\": 61.81, \"base\": 61.81, \"_seconds\": 0.01}"
     },
     {
       "step": 26,
@@ -291,7 +291,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"gate\": \"Pass\", \"master\": 65.56, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"gate\": \"Pass\", \"master\": 69.95, \"base\": 69.95, \"_seconds\": 0.02}"
     },
     {
       "step": 27,
@@ -301,7 +301,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"gate\": \"Pass\", \"master\": 71.38, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"gate\": \"Pass\", \"master\": 64.13, \"base\": 64.13, \"_seconds\": 0.02}"
     },
     {
       "step": 28,
@@ -311,7 +311,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MASTEK\", \"gate\": \"Pass\", \"master\": 65.41, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"MASTEK\", \"gate\": \"Pass\", \"master\": 64.13, \"base\": 64.13, \"_seconds\": 0.01}"
     },
     {
       "step": 29,
@@ -321,7 +321,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"gate\": \"Pass\", \"master\": 57.42, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"gate\": \"Pass\", \"master\": 66.4, \"base\": 66.4, \"_seconds\": 0.01}"
     },
     {
       "step": 30,
@@ -331,7 +331,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HGS\", \"gate\": \"Pass\", \"master\": 56.51, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"HGS\", \"gate\": \"Pass\", \"master\": 61.98, \"base\": 61.98, \"_seconds\": 0.01}"
     },
     {
       "step": 31,
@@ -341,7 +341,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NIITLTD\", \"gate\": \"Pass\", \"master\": 58.29, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"NIITLTD\", \"gate\": \"Pass\", \"master\": 54.81, \"base\": 54.81, \"_seconds\": 0.01}"
     },
     {
       "step": 32,
@@ -351,7 +351,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"gate\": \"Partial\", \"master\": 77.01, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"gate\": \"Partial\", \"master\": 55.86, \"base\": 55.86, \"_seconds\": 0.01}"
     },
     {
       "step": 33,
@@ -361,7 +361,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPSLTD\", \"gate\": \"Pass\", \"master\": 63.24, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"MPSLTD\", \"gate\": \"Pass\", \"master\": 57.51, \"base\": 57.51, \"_seconds\": 0.01}"
     },
     {
       "step": 34,
@@ -371,7 +371,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"gate\": \"Pass\", \"master\": 73.82, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"gate\": \"Pass\", \"master\": 54.85, \"base\": 54.85, \"_seconds\": 0.01}"
     },
     {
       "step": 35,
@@ -381,7 +381,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SIS\", \"gate\": \"Pass\", \"master\": 56.49, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"SIS\", \"gate\": \"Pass\", \"master\": 57.98, \"base\": 57.98, \"_seconds\": 0.01}"
     },
     {
       "step": 36,
@@ -391,7 +391,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"gate\": \"Pass\", \"master\": 70.34, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"gate\": \"Pass\", \"master\": 76.23, \"base\": 76.23, \"_seconds\": 0.01}"
     },
     {
       "step": 37,
@@ -401,7 +401,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"gate\": \"Pass\", \"master\": 63.84, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"PAYTM\", \"gate\": \"Pass\", \"master\": 69.97, \"base\": 69.97, \"_seconds\": 0.01}"
     },
     {
       "step": 38,
@@ -411,7 +411,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"gate\": \"Pass\", \"master\": 68.05, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"POLICYBZR\", \"gate\": \"Pass\", \"master\": 68.79, \"base\": 68.79, \"_seconds\": 0.01}"
     },
     {
       "step": 39,
@@ -421,7 +421,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"gate\": \"Pass\", \"master\": 50.38, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"gate\": \"Pass\", \"master\": 58.86, \"base\": 58.86, \"_seconds\": 0.01}"
     },
     {
       "step": 40,
@@ -431,7 +431,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"gate\": \"Partial\", \"master\": 51.27, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"gate\": \"Pass\", \"master\": 50.01, \"base\": 50.01, \"_seconds\": 0.01}"
     },
     {
       "step": 41,
@@ -441,7 +441,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"gate\": \"Pass\", \"master\": 66.43, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"gate\": \"Pass\", \"master\": 65.91, \"base\": 65.91, \"_seconds\": 0.01}"
     },
     {
       "step": 42,
@@ -451,7 +451,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"gate\": \"Pass\", \"master\": 51.66, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"gate\": \"Pass\", \"master\": 62.24, \"base\": 62.24, \"_seconds\": 0.01}"
     },
     {
       "step": 43,
@@ -461,7 +461,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"gate\": \"Pass\", \"master\": 67.4, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"gate\": \"Pass\", \"master\": 68.44, \"base\": 68.44, \"_seconds\": 0.01}"
     },
     {
       "step": 44,
@@ -471,7 +471,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"gate\": \"Pass\", \"master\": 56.05, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TEJASNET\", \"gate\": \"Pass\", \"master\": 51.51, \"base\": 51.51, \"_seconds\": 0.01}"
     },
     {
       "step": 45,
@@ -481,7 +481,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"REDINGTON\", \"gate\": \"Pass\", \"master\": 70.83, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"REDINGTON\", \"gate\": \"Pass\", \"master\": 66.8, \"base\": 66.8, \"_seconds\": 0.01}"
     },
     {
       "step": 46,
@@ -491,7 +491,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MAZDOCK\", \"gate\": \"Pass\", \"master\": 49.88, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"MAZDOCK\", \"gate\": \"Pass\", \"master\": 58.01, \"base\": 58.01, \"_seconds\": 0.01}"
     },
     {
       "step": 47,
@@ -501,7 +501,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"gate\": \"Pass\", \"master\": 61.9, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TITAN\", \"gate\": \"Pass\", \"master\": 66.96, \"base\": 66.96, \"_seconds\": 0.01}"
     },
     {
       "step": 48,
@@ -509,7 +509,7 @@
       "args": {},
       "thought": "all companies processed",
       "source": "policy",
-      "observation": "{\"ok\": true, \"companies\": 46, \"gates\": {\"Pass\": 43, \"Partial\": 3}, \"_seconds\": 0.15}"
+      "observation": "{\"ok\": true, \"companies\": 46, \"gates\": {\"Pass\": 45, \"Partial\": 1}, \"_seconds\": 0.08}"
     }
   ],
   "judgements": []

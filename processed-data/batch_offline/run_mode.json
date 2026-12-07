@@ -1,13 +1,17 @@
 {
   "mode": "offline",
   "live_data": false,
-  "llm_requested": false,
-  "llm_used": false,
-  "llm": "none (deterministic policies)",
-  "started": "2026-11-25T20:48:42",
-  "finished": "2026-11-25T20:49:05",
+  "llm_requested": true,
+  "llm_available": true,
+  "llm_used": true,
+  "llm": "ollama:qwen2.5:1.5b-instruct",
+  "started": "2026-12-06T08:45:29",
+  "finished": "2026-12-06T09:25:43",
   "kind": "batch",
   "query": null,
   "companies": null,
-  "status": "completed"
+  "status": "completed",
+  "statistics_status": "written",
+  "statistics_path": "processed-data/statistics/offline/20261206_084532",
+  "statistics_error": null
 }
