@@ -1,0 +1,20 @@
+{
+  "mode": "offline",
+  "profile": "offline",
+  "fingerprint": "edec88ccf7198917705ee4df8e1a090662ae37b4edf443b31ccd459fbdd2c631",
+  "removed_duplicate_runs": [],
+  "live_data": false,
+  "llm_requested": false,
+  "llm_available": false,
+  "llm_used": false,
+  "llm": "none (deterministic policies)",
+  "started": "2026-12-07T09:00:52",
+  "finished": "2026-12-07T09:02:49",
+  "kind": "batch",
+  "query": null,
+  "companies": null,
+  "status": "completed",
+  "statistics_status": "written",
+  "statistics_path": "processed-data/statistics/offline/20261207_090111",
+  "statistics_error": null
+}

@@ -119,11 +119,57 @@ def pdf_path(code: str, fy: Optional[str] = None) -> Optional[Path]:
     return None
 
 
+def copy_legacy_to_company_folder(code: str) -> List[str]:
+    """COPY (never move or overwrite) the old flat target-year files into data/companies/<CODE>/<FY>/. Originals stay."""
+    import shutil
+    fy = _target()
+    copied: List[str] = []
+    d = year_dir(code, fy)
+    for legacy, suffixes in ((LEGACY_XBRL, (".xml", ".xbrl")), (LEGACY_PDF, (".pdf",))):
+        if not legacy.is_dir():
+            continue
+        pats = (f"{code}_BRSR_*", f"{code}_*") if legacy is LEGACY_XBRL else (f"{code}_BR_*",)
+        src = next((p for pat in pats for p in sorted(legacy.glob(pat)) if p.suffix.lower() in suffixes), None)
+        if src is None:
+            continue
+        dst = d / src.name
+        if not dst.exists():
+            d.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            copied.append(str(dst))
+    return copied
+
+
+def _marker(code: str, fy: str) -> Path:
+    return year_dir(code, fy) / ".not_available.json"
+
+
+def recently_missing(code: str, fy: str) -> bool:
+    """True if a download for this year already failed within ESG_HISTORY_RETRY_HOURS (default 24): do not hammer NSE every run."""
+    import json
+    import time
+    try:
+        hours = float(os.getenv("ESG_HISTORY_RETRY_HOURS", "24"))
+        data = json.loads(_marker(code, fy).read_text(encoding="utf-8"))
+        return hours > 0 and (time.time() - float(data.get("checked", 0))) < hours * 3600
+    except (OSError, ValueError):
+        return False
+
+
+def mark_missing(code: str, fy: str) -> None:
+    import json
+    import time
+    d = year_dir(code, fy)
+    d.mkdir(parents=True, exist_ok=True)
+    _marker(code, fy).write_text(json.dumps({"checked": time.time(), "note": "no filing could be downloaded"}), encoding="utf-8")
+
+
 def inventory(codes: List[str], target: Optional[str] = None, n: Optional[int] = None) -> List[Dict[str, object]]:
     rows = []
     for code in codes:
         for fy in fy_list(target, n):
             x, p = xbrl_path(code, fy), pdf_path(code, fy)
-            rows.append({"Company_Code": code, "Financial_Year": fy, "XBRL": bool(x), "PDF": bool(p),
+            rows.append({"Company_Code": code, "Financial_Year": fy, "Status": "available" if (x or p) else "not available",
+                         "XBRL": bool(x), "PDF": bool(p),
                          "XBRL_File": str(x.relative_to(ROOT)) if x else "", "PDF_File": str(p.relative_to(ROOT)) if p else ""})
     return rows

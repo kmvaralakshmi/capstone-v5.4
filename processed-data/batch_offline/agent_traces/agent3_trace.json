@@ -1,11 +1,11 @@
 {
-  "written": "2026-12-06T03:19:09+00:00",
+  "written": "2026-12-08T11:07:00+00:00",
   "report": {
     "agent_id": "agent3",
     "name": "Agent 3 - ESG News Sentiment Agent",
     "status": "completed",
     "steps": 6,
-    "seconds": 211.44,
+    "seconds": 3.82,
     "decisions_by_source": {
       "llm": 0,
       "policy": 6,
@@ -20,15 +20,15 @@
       }
     ],
     "artifacts": [
-      "processed-data\\.batch_offline_8093015b9ec34b13b93d3fbd277992bf.staging\\esg_news_sentiment.csv"
+      "processed-data\\.batch_offline_c1443f0b64dc43de956055c730fa53a9.staging\\esg_news_sentiment.csv"
     ],
-    "llm_mode": true,
+    "llm_mode": false,
     "llm_errors": [],
     "judgements_by_source": {
-      "llm": 14
+      "rule": 14
     },
     "judge_calls": 14,
-    "judge_seconds": 207.899,
+    "judge_seconds": 0.001,
     "judge_budget": 300,
     "judge_time_budget_seconds": 1800.0,
     "judge_budget_reached": false,
@@ -36,10 +36,10 @@
     "planner_mode": "recover",
     "llm_planning_calls": 0,
     "llm_planning_decisions": 0,
-    "llm_judgements": 14,
+    "llm_judgements": 0,
     "budget_reason": "none",
     "llm_planning_seconds": 0.0,
-    "llm_judging_seconds": 207.897,
+    "llm_judging_seconds": 0.0,
     "guardrail_rejections": []
   },
   "history": [
@@ -49,7 +49,7 @@
       "args": {},
       "thought": "inspect the corpus first",
       "source": "policy",
-      "observation": "{\"ok\": true, \"articles\": 3348, \"date_min\": \"2025-02-07\", \"date_max\": \"2025-08-21\", \"roundup_like_titles\": 1019, \"_seconds\": 1.03}"
+      "observation": "{\"ok\": true, \"articles\": 3348, \"date_min\": \"2025-02-07\", \"date_max\": \"2025-08-21\", \"roundup_like_titles\": 1019, \"_seconds\": 1.34}"
     },
     {
       "step": 2,
@@ -59,7 +59,7 @@
       },
       "thought": "title-level attribution avoids false credit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"attributed_rows\": 221, \"same_story_copies_merged\": 76, \"rejected_roundups\": 1131, \"rejected_ambiguous\": 0, \"companies_with_articles\": 22, \"companies_with_5plus\": 13, \"_seconds\": 0.47}"
+      "observation": "{\"ok\": true, \"attributed_rows\": 221, \"same_story_copies_merged\": 76, \"rejected_roundups\": 1131, \"rejected_ambiguous\": 0, \"companies_with_articles\": 22, \"companies_with_5plus\": 13, \"_seconds\": 0.86}"
     },
     {
       "step": 3,
@@ -69,7 +69,7 @@
       },
       "thought": "title-level attribution avoids false credit",
       "source": "policy",
-      "observation": "{\"ok\": true, \"attributed_rows\": 255, \"same_story_copies_merged\": 80, \"rejected_roundups\": 1131, \"rejected_ambiguous\": 4, \"companies_with_articles\": 23, \"companies_with_5plus\": 14, \"_seconds\": 1.2}"
+      "observation": "{\"ok\": true, \"attributed_rows\": 255, \"same_story_copies_merged\": 80, \"rejected_roundups\": 1131, \"rejected_ambiguous\": 4, \"companies_with_articles\": 23, \"companies_with_5plus\": 14, \"_seconds\": 1.31}"
     },
     {
       "step": 4,
@@ -77,7 +77,7 @@
       "args": {},
       "thought": "score relevant attributed articles",
       "source": "policy",
-      "observation": "{\"ok\": true, \"esg_relevant\": 8, \"rejected_not_esg\": 247, \"judgements\": {\"llm\": 14}, \"_seconds\": 208.49}"
+      "observation": "{\"ok\": true, \"esg_relevant\": 7, \"rejected_not_esg\": 248, \"judgements\": {\"rule\": 14}, \"_seconds\": 0.2}"
     },
     {
       "step": 5,
@@ -85,7 +85,7 @@
       "args": {},
       "thought": "verify the score distribution",
       "source": "policy",
-      "observation": "{\"ok\": true, \"share_abs_gt_0.9\": 0.0, \"class_mix\": {\"Positive\": 0.375, \"Negative\": 0.375, \"Neutral\": 0.25}, \"mean\": 0.0, \"std\": 0.463, \"companies_below_5_articles\": 46, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"share_abs_gt_0.9\": 0.0, \"class_mix\": {\"Positive\": 0.429, \"Negative\": 0.286, \"Neutral\": 0.286}, \"mean\": 0.081, \"std\": 0.307, \"companies_below_5_articles\": 46, \"_seconds\": 0.01}"
     },
     {
       "step": 6,
@@ -93,204 +93,204 @@
       "args": {},
       "thought": "write outputs",
       "source": "policy",
-      "observation": "{\"ok\": true, \"articles_scored\": 8, \"companies_with_5plus_articles\": 0, \"_seconds\": 0.16}"
+      "observation": "{\"ok\": true, \"articles_scored\": 7, \"companies_with_5plus_articles\": 0, \"_seconds\": 0.08}"
     }
   ],
   "judgements": [
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "TCS|IT shares snap three-day gaining streak ahead of US Fed meet",
       "answer": {
         "relevant": false,
-        "pillar": "Environmental|Social|Governance",
-        "polarity": "neutral|positive",
-        "nature": "company_announcement|other",
-        "evidence_quote": "IT stocks: The Nifty IT index closed in the green in nine out of the last 10 sessions, dodging the overall volatility in the market.",
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "COFORGE|IT shares snap three-day gaining streak ahead of US Fed meet",
       "answer": {
         "relevant": false,
-        "pillar": "Environmental|Social|Governance",
-        "polarity": "neutral",
-        "nature": "company_announcement",
-        "evidence_quote": "IT stocks: The Nifty IT index closed in the green in nine out of the last 10 sessions, dodging the overall volatility in the market.",
-        "company_is_subject": false
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "TATATECH|NTPC, NHPC, SJVN ordered to mandate India-made solar cells i",
       "answer": {
         "relevant": true,
         "pillar": "Environmental",
         "polarity": "positive",
-        "nature": "verified_finding",
-        "evidence_quote": "Centre is hopeful that the mandate will boost demand for Indian solar cells and hence, reduce the wide gap between solar module and cells manufacturing capacities.",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "TCS|Infosys targetting everything to be AI-first, hiring to supp",
       "answer": {
         "relevant": true,
-        "pillar": "Governance",
-        "polarity": "neutral",
+        "pillar": "Social",
+        "polarity": "negative",
         "nature": "company_announcement",
-        "evidence_quote": "When asked about the layoffs at TCS, Salil Parekh said that Infosys will continue with its hiring plans.",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "INFY|Infosys targetting everything to be AI-first, hiring to supp",
       "answer": {
-        "relevant": false,
-        "pillar": "Governance",
-        "polarity": "neutral",
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "negative",
         "nature": "company_announcement",
-        "evidence_quote": "When asked about the layoffs at TCS, Salil Parekh said that Infosys will continue with its hiring plans.",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "TCS|'Sholay days of IT are over': CP Gurnani says TCS layoffs sh",
       "answer": {
-        "relevant": true,
-        "pillar": "Governance",
-        "polarity": "neutral",
-        "nature": "company_announcement",
-        "evidence_quote": "'Sholay days of IT are over': CP Gurnani says TCS layoffs show focus towards outcome, not headcount",
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "LTTS|L&T to build India\u2019s maiden green hydrogen plant at IOC's re",
       "answer": {
         "relevant": true,
         "pillar": "Environmental",
         "polarity": "positive",
-        "nature": "company_announcement",
-        "evidence_quote": "The plant will run round-the-clock using renewable energy to supply 10,000 tonnes of green hydrogen annually to IOC for 25 years, a crucial step in India's National Green Hydrogen Mission.",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "BHARTIARTL|Indian billionaires shine in first half of 2025 despite mark",
       "answer": {
         "relevant": false,
-        "pillar": "Environmental|Social|Governance",
-        "polarity": "neutral",
-        "nature": "company_announcement|other",
-        "evidence_quote": "Satyanarayan Nuwal, Co-founder and Chairman of Solar Industries India, recorded the highest surge in wealth during the first half of 2025, followed by Sunil Mittal, Chairman of Bharti Airtel, and Laks",
-        "company_is_subject": false
-      }
-    },
-    {
-      "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
-      "key": "TCS|TCS to roll out wage hikes after announcing plans to cut 12,",
-      "answer": {
-        "relevant": true,
         "pillar": "Environmental",
-        "polarity": "negative",
-        "nature": "company_announcement",
-        "evidence_quote": "The wage hikes are expected to cover around 80 percent of the staff, starting September 1",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|TCS to roll out wage hikes after announcing plans to cut 12,",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "HGS|Sebi may delay Hinduja\u2019s Invesco acquisition amid IndusInd B",
       "answer": {
         "relevant": true,
         "pillar": "Governance",
-        "polarity": "negative",
-        "nature": "company_announcement",
-        "evidence_quote": "Sebi may delay Hinduja\u2019s Invesco acquisition amid IndusInd Bank fiasco",
+        "polarity": "neutral",
+        "nature": "allegation",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "MAZDOCK|MSCI August rejig: Swiggy, Mazagon Dock among likely additio",
       "answer": {
         "relevant": true,
-        "pillar": "Environmental",
+        "pillar": "Social",
         "polarity": "positive",
-        "nature": "company_announcement",
-        "evidence_quote": "The inclusion of the four stocks in the MSCI India Standard Index could lead to inflows worth $850 million, with Swiggy seeing flows worth $385 million.",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "ROUTE|Alkem Laboratories shares sink as 1.4% stake offloaded in bl",
       "answer": {
-        "relevant": true,
-        "pillar": "Governance",
+        "relevant": false,
+        "pillar": "Social",
         "polarity": "negative",
-        "nature": "company_announcement",
-        "evidence_quote": "Jayanti Sinha, part of the promoter group at Alkem Laboratories, is expected to sell a 1.42 percent stake via the block deal route.",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "TATATECH|Stocks of IREDA, Tata Tech, 4 other F&O entrants extend loss",
       "answer": {
-        "relevant": false,
+        "relevant": true,
         "pillar": "Environmental",
-        "polarity": "negative",
-        "nature": "verified_finding",
-        "evidence_quote": "IREDA shares were the top loser among the pack of six. The renewable energy stock fell over 7 percent to trade at Rs 144.5",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
         "company_is_subject": true
       }
     },
     {
       "task": "classify one news article about a company for ESG analysis",
-      "source": "llm",
-      "reason": "accepted after code verification",
+      "source": "rule",
+      "reason": "no LLM configured",
       "key": "PAYTM|Madhur Deora to step down from Paytm board, to continue as P",
       "answer": {
         "relevant": false,
         "pillar": "Governance",
         "polarity": "neutral",
-        "nature": "company_announcement",
-        "evidence_quote": "The company also noted the resignation of non-executive Independent Director Bimal Julka, a former IAS officer, who stepped down from the board effective July 22, along with revival of its long-delaye",
-        "company_is_subject": false
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
       }
     }
   ]

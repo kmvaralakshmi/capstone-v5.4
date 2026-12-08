@@ -1,0 +1,1189 @@
+{
+  "schema_version": "1.0",
+  "kind": "pipeline",
+  "trigger": "dashboard",
+  "scope": "single",
+  "profile": "offline",
+  "fingerprint": "561278b0def5ea591e65ccd192f0133d2d66b1d7ad3e0fe4a5e74421e2d64deb",
+  "repeat_runs": [
+    {
+      "run_id": "TCS_20261208_154327",
+      "timestamp": "2026-12-08T10:13:27+00:00",
+      "run_seconds": 3.2412,
+      "peak_rss_mb": 148.5,
+      "llm_calls": 0,
+      "agent_seconds": {
+        "agent0": 0.3047,
+        "agent1": 2.3753,
+        "agent2": 2.2232,
+        "agent3": 1.8312,
+        "agent4": 0.8744,
+        "agent5": 0.1248,
+        "agent6": 0.0825,
+        "agent7": 0.0279
+      }
+    }
+  ],
+  "run_id": "TCS_20261208_180539",
+  "run_mode": "offline",
+  "llm_enabled": false,
+  "llm_variant": "no_llm",
+  "llm_available": false,
+  "llm_effective": false,
+  "llm_description": "none (deterministic policies)",
+  "llm_problem": null,
+  "company": "TCS",
+  "company_key": "TCS",
+  "companies": [
+    "TCS"
+  ],
+  "timestamp": "2026-12-08T12:35:39+00:00",
+  "finished_at": "2026-12-08T12:35:47+00:00",
+  "status": "completed",
+  "error": null,
+  "argv": [
+    "--company",
+    "TCS",
+    "--mode",
+    "offline"
+  ],
+  "source_run_dir": "D:\\capstone-v5.4\\data\\runs\\offline\\TCS_20261208_180538",
+  "system": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 8,
+    "memory_method": "psutil"
+  },
+  "timing": {
+    "total_seconds": 8.7687,
+    "startup_seconds": 4.7378,
+    "run_seconds": 4.1878,
+    "pipeline_seconds": 3.703,
+    "stage_wall_total_seconds": 3.696,
+    "overhead_seconds": 0.007,
+    "stages": {
+      "discovery": {
+        "wall_seconds": 0.264,
+        "sum_seconds": 0.222,
+        "spans": 1
+      },
+      "acquisition": {
+        "wall_seconds": 3.081,
+        "sum_seconds": 8.552,
+        "spans": 4
+      },
+      "consistency": {
+        "wall_seconds": 0.15,
+        "sum_seconds": 0.149,
+        "spans": 1
+      },
+      "scoring": {
+        "wall_seconds": 0.121,
+        "sum_seconds": 0.117,
+        "spans": 1
+      },
+      "explanation": {
+        "wall_seconds": 0.08,
+        "sum_seconds": 0.078,
+        "spans": 1
+      }
+    },
+    "bottleneck": {
+      "name": "Agent 1 - BRSR Extraction & Audit Agent",
+      "seconds": 2.766
+    },
+    "custom_timers": [],
+    "telemetry_chart_seconds": 21.321
+  },
+  "agents": {
+    "agent0": {
+      "label": "Discovery (A0)",
+      "status": "completed",
+      "seconds": 0.2637,
+      "start": 0.0002,
+      "end": 0.2639,
+      "rss_mb_at_end": 105.45,
+      "steps": 4,
+      "summary": "1 company/companies have validated filing status",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      }
+    },
+    "agent1": {
+      "label": "BRSR extraction (A1)",
+      "status": "completed",
+      "seconds": 3.0789,
+      "start": 0.2666,
+      "end": 3.3455,
+      "rss_mb_at_end": 117.97,
+      "steps": 4,
+      "summary": "all companies extracted, corroborated and audited; files written",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      }
+    },
+    "agent2": {
+      "label": "CPCB / air quality (A2)",
+      "status": "completed",
+      "seconds": 2.6025,
+      "start": 0.2673,
+      "end": 2.8698,
+      "rss_mb_at_end": 118.35,
+      "steps": 4,
+      "summary": "1/1 companies have an environmental score",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      }
+    },
+    "agent3": {
+      "label": "News sentiment (A3)",
+      "status": "completed",
+      "seconds": 1.7686,
+      "start": 0.2684,
+      "end": 2.037,
+      "rss_mb_at_end": 135.38,
+      "steps": 5,
+      "summary": "news sentiment written with reliability and shrinkage",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 4,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 5,
+        "guardrail": 0
+      }
+    },
+    "agent4": {
+      "label": "Financial / market (A4)",
+      "status": "completed",
+      "seconds": 1.6227,
+      "start": 0.2696,
+      "end": 1.8922,
+      "rss_mb_at_end": 135.08,
+      "steps": 2,
+      "summary": "1/1 companies have market data",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 2,
+        "guardrail": 0
+      }
+    },
+    "agent5": {
+      "label": "Greenwashing consistency (A5)",
+      "status": "completed",
+      "seconds": 0.1502,
+      "start": 3.3478,
+      "end": 3.498,
+      "rss_mb_at_end": 118.15,
+      "steps": 13,
+      "summary": "9 claims investigated for 1 companies",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 9,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 13,
+        "guardrail": 0
+      }
+    },
+    "agent6": {
+      "label": "Aggregation / scoring (A6)",
+      "status": "completed",
+      "seconds": 0.1206,
+      "start": 3.4992,
+      "end": 3.6198,
+      "rss_mb_at_end": 118.17,
+      "steps": 3,
+      "summary": "1 companies scored or withheld",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 3,
+        "guardrail": 0
+      }
+    },
+    "agent7": {
+      "label": "Explainability (A7)",
+      "status": "completed",
+      "seconds": 0.0796,
+      "start": 3.6215,
+      "end": 3.7011,
+      "rss_mb_at_end": 118.22,
+      "steps": 4,
+      "summary": "1 explanations (0 LLM-written, verified)",
+      "error": null,
+      "llm_mode": false,
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "judge_calls": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "budget_reason": "none",
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      }
+    }
+  },
+  "fetches": [
+    {
+      "name": "market:TCS.NS",
+      "stage": "acquisition",
+      "source": "static price fixture/snapshot",
+      "status": "success",
+      "seconds": 1.09,
+      "fallback_used": false,
+      "error": null
+    }
+  ],
+  "resources": {
+    "peak_rss_mb": 156.96,
+    "start_rss_mb": 23.32,
+    "end_rss_mb": 118.4,
+    "samples": 142,
+    "method": "psutil"
+  },
+  "calls": {
+    "llm": {
+      "calls": 0,
+      "seconds": 0,
+      "failed": 0,
+      "judge_requests": 0,
+      "by_kind": {},
+      "timeline": []
+    },
+    "http": {
+      "requests": 0,
+      "seconds": 0,
+      "failed": 0,
+      "by_host": {}
+    },
+    "data_fetches": {
+      "total": 1,
+      "fallbacks": 0,
+      "failed": 0
+    },
+    "llm_usage": {
+      "verdicts": {
+        "llm": 0,
+        "rule": 9,
+        "rule_fallback": 0,
+        "total": 9
+      },
+      "narrations": {
+        "llm": 0,
+        "template": 1,
+        "total": 1
+      },
+      "judge_calls": 9,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false
+    },
+    "planner_usage": {
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0
+    }
+  },
+  "results": {
+    "available": true,
+    "scores": {
+      "companies": 1,
+      "scored": 1,
+      "master": 75.55,
+      "base": 75.55,
+      "environmental": 74.1,
+      "social": 63.44,
+      "governance": 88.72,
+      "live_adjustment": 0.0,
+      "trust_10": 6.62,
+      "evidence_confidence": 0.922,
+      "quality_gate": {
+        "Pass": 1
+      },
+      "risk_level": {
+        "Low": 1
+      },
+      "score_basis": "BRSR only (offline)"
+    },
+    "by_company": {
+      "TCS": {
+        "master": 75.55,
+        "base": 75.55,
+        "environmental": 74.1,
+        "social": 63.44,
+        "governance": 88.72,
+        "trust_10": 6.62,
+        "evidence_confidence": 0.922,
+        "inconsistency_risk": 3.375
+      }
+    },
+    "contributions": {
+      "method": "master = (1-W)*BRSR + (1-W)*wt*Trust*10 + sum(live weight * live score * 10); exact additive split",
+      "companies": 1,
+      "master_mean": 75.55,
+      "residual_mean": -0.0,
+      "items": [
+        {
+          "agent": "agent1",
+          "label": "BRSR extraction (A1)",
+          "points": 65.62,
+          "share": 0.8686,
+          "nominal_weight": 0.85
+        },
+        {
+          "agent": "agent5",
+          "label": "Greenwashing consistency (A5)",
+          "points": 9.93,
+          "share": 0.1314,
+          "nominal_weight": 0.15
+        },
+        {
+          "agent": "agent3",
+          "label": "News sentiment (A3)",
+          "points": 0.0,
+          "share": 0.0,
+          "nominal_weight": 0.0
+        },
+        {
+          "agent": "agent2",
+          "label": "CPCB / air quality (A2)",
+          "points": 0.0,
+          "share": 0.0,
+          "nominal_weight": 0.0
+        },
+        {
+          "agent": "agent4",
+          "label": "Financial / market (A4)",
+          "points": 0.0,
+          "share": 0.0,
+          "nominal_weight": 0.0
+        }
+      ]
+    },
+    "attributions": {
+      "method": "exact additive attribution of the weighted linear scorer vs a mid-scale (5/10) metric baseline (equals the Shapley value for this linear model; SHAP/LIME are not used by this project)",
+      "metrics": 52,
+      "top": [
+        {
+          "metric": "BRSR Core Assurance",
+          "pillar": "Governance",
+          "phi": 1.9931,
+          "mean_score_0_10": 10.0,
+          "n": 1
+        },
+        {
+          "metric": "Employee Ethics Awareness Coverage",
+          "pillar": "Governance",
+          "phi": 1.9134,
+          "mean_score_0_10": 9.8,
+          "n": 1
+        },
+        {
+          "metric": "Related-Party Sales Percentage",
+          "pillar": "Governance",
+          "phi": 1.8919,
+          "mean_score_0_10": 9.746,
+          "n": 1
+        },
+        {
+          "metric": "Lost Time Injury Frequency Rate",
+          "pillar": "Social",
+          "phi": 1.045,
+          "mean_score_0_10": 9.75,
+          "n": 1
+        },
+        {
+          "metric": "Related-Party Purchases Percentage",
+          "pillar": "Governance",
+          "phi": 1.03,
+          "mean_score_0_10": 7.584,
+          "n": 1
+        },
+        {
+          "metric": "Female Directors Percentage",
+          "pillar": "Governance",
+          "phi": 1.0268,
+          "mean_score_0_10": 7.576,
+          "n": 1
+        },
+        {
+          "metric": "Human Rights Training Coverage",
+          "pillar": "Social",
+          "phi": 1.0186,
+          "mean_score_0_10": 9.63,
+          "n": 1
+        },
+        {
+          "metric": "Renewable Energy Percentage",
+          "pillar": "Environmental",
+          "phi": 1.0018,
+          "mean_score_0_10": 10.0,
+          "n": 1
+        },
+        {
+          "metric": "Renewable Electricity Percentage",
+          "pillar": "Environmental",
+          "phi": 1.0018,
+          "mean_score_0_10": 10.0,
+          "n": 1
+        },
+        {
+          "metric": "Environmental Data Assurance Coverage",
+          "pillar": "Environmental",
+          "phi": 1.0018,
+          "mean_score_0_10": 10.0,
+          "n": 1
+        },
+        {
+          "metric": "Non-metro Wages Percentage",
+          "pillar": "Social",
+          "phi": -0.977,
+          "mean_score_0_10": 0.559,
+          "n": 1
+        },
+        {
+          "metric": "Differently Abled Employees Percentage",
+          "pillar": "Social",
+          "phi": -0.9163,
+          "mean_score_0_10": 0.835,
+          "n": 1
+        },
+        {
+          "metric": "Employee Turnover Rate",
+          "pillar": "Social",
+          "phi": 0.858,
+          "mean_score_0_10": 8.9,
+          "n": 1
+        },
+        {
+          "metric": "Female Employees Percentage",
+          "pillar": "Social",
+          "phi": 0.8362,
+          "mean_score_0_10": 8.801,
+          "n": 1
+        },
+        {
+          "metric": "Hazardous Waste Percentage",
+          "pillar": "Environmental",
+          "phi": 0.8361,
+          "mean_score_0_10": 9.173,
+          "n": 1
+        }
+      ],
+      "sum_phi_mean": 23.125
+    },
+    "metric_coverage": {
+      "expected": 52,
+      "companies": 1,
+      "found_usable": 52.0,
+      "quarantined": 0.0,
+      "not_found": 0.0,
+      "coverage": 1.0,
+      "by_pillar": {
+        "Environmental": {
+          "expected": 17,
+          "found": 17.0,
+          "quarantined": 0.0,
+          "not_found": 0.0,
+          "coverage": 1.0
+        },
+        "Governance": {
+          "expected": 14,
+          "found": 14.0,
+          "quarantined": 0.0,
+          "not_found": 0.0,
+          "coverage": 1.0
+        },
+        "Social": {
+          "expected": 21,
+          "found": 21.0,
+          "quarantined": 0.0,
+          "not_found": 0.0,
+          "coverage": 1.0
+        }
+      },
+      "by_company": {
+        "TCS": {
+          "found": 52,
+          "quarantined": 0,
+          "not_found": 0,
+          "coverage": 1.0
+        }
+      },
+      "most_missing": [],
+      "metrics": {
+        "found": [
+          "Accessible Premises",
+          "Accident Insurance Coverage",
+          "Anti-Corruption Policy",
+          "BRSR Core Assurance",
+          "Board Ethics Awareness Coverage",
+          "Board Sustainability Committee",
+          "Board and KMP Conflict of Interest Complaints",
+          "Board and KMP Disciplinary Actions",
+          "Board-Approved Policy Coverage",
+          "Conflict-of-Interest Process",
+          "Customer Data Breaches",
+          "Cybersecurity and Data Privacy Policy",
+          "Differently Abled Employees Percentage",
+          "Employee Ethics Awareness Coverage",
+          "Employee Turnover Rate",
+          "Energy Intensity",
+          "Energy Intensity per INR crore",
+          "Environmental Data Assurance Coverage",
+          "Environmental Law Compliance",
+          "Equal Opportunity Policy",
+          "Female Directors Percentage",
+          "Female Employees Percentage",
+          "GHG Intensity",
+          "Gender Pay Ratio",
+          "Hazardous Waste Percentage",
+          "Health Insurance Coverage",
+          "Health and Safety Assessment Coverage",
+          "Human Rights Training Coverage",
+          "KMP Ethics Awareness Coverage",
+          "Landfill Disposal Percentage",
+          "Local District Sourcing",
+          "Lost Time Injury Frequency Rate",
+          "MSME and Small Producer Sourcing",
+          "Maternity Benefits Coverage",
+          "Non-metro Wages Percentage",
+          "Occupational Health and Safety System",
+          "Paternity Benefits Coverage",
+          "Plastic and E-waste Percentage",
+          "Recordable Injuries per 1000 Employees",
+          "Related-Party Purchases Percentage",
+          "Related-Party Sales Percentage",
+          "Renewable Electricity Percentage",
+          "Renewable Energy Percentage",
+          "Scope 3 Emissions Disclosed",
+          "Untreated Water Discharge Percentage",
+          "Waste Intensity per INR crore",
+          "Waste Recovered Percentage",
+          "Waste Recycled or Reused Percentage",
+          "Water Intensity",
+          "Water Intensity per INR crore",
+          "Women's Share of Wages",
+          "Work-related Fatalities"
+        ],
+        "quarantined": [],
+        "not_found": []
+      },
+      "audit_status": {
+        "VALID": 50,
+        "REPAIRED": 2
+      },
+      "by_year": {
+        "2024-25": {
+          "companies_with_data": 1,
+          "values": 52,
+          "coverage": 1.0,
+          "sources": {
+            "XBRL_DERIVED": 27,
+            "XBRL_EXACT": 23,
+            "MANUAL_PDF": 2
+          }
+        },
+        "2023-24": {
+          "companies_with_data": 1,
+          "values": 51,
+          "coverage": 0.9808,
+          "sources": {
+            "XBRL_DERIVED": 29,
+            "XBRL_EXACT": 22
+          }
+        },
+        "2022-23": {
+          "companies_with_data": 1,
+          "values": 47,
+          "coverage": 0.9038,
+          "sources": {
+            "XBRL_EXACT": 22,
+            "XBRL_DERIVED": 20,
+            "XBRL_RESCALED": 4,
+            "PDF_DIRECT": 1
+          }
+        }
+      }
+    },
+    "greenwashing": {
+      "companies": 1,
+      "inconsistency_risk": 3.375,
+      "trust": 6.62,
+      "risk_level": {
+        "Moderate": 1
+      },
+      "claims_investigated": 9,
+      "inconsistency_distribution": [
+        3.375
+      ]
+    },
+    "claims": {
+      "claims": 9,
+      "verdicts": {
+        "potential_inconsistency": 7,
+        "consistent": 2
+      },
+      "mean_confidence": 0.6,
+      "judgement_source": {
+        "rule": 9
+      },
+      "confidence_values": [
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "llm_judged": 0,
+      "disagreements": 0,
+      "table_note": "all claims",
+      "table": [
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C1",
+          "Claim": "Improved Renewable Energy Percentage",
+          "Verdict": "consistent",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C2",
+          "Claim": "Improved GHG Intensity",
+          "Verdict": "consistent",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C3",
+          "Claim": "Unacknowledged deterioration in Energy Intensity",
+          "Verdict": "potential_inconsistency",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C4",
+          "Claim": "Unacknowledged deterioration in Water Intensity",
+          "Verdict": "potential_inconsistency",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C5",
+          "Claim": "Unacknowledged deterioration in Waste Recovered Percentage",
+          "Verdict": "potential_inconsistency",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C6",
+          "Claim": "Unacknowledged deterioration in Total Energy Consumption",
+          "Verdict": "potential_inconsistency",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C7",
+          "Claim": "Unacknowledged deterioration in Total Water Consumption",
+          "Verdict": "potential_inconsistency",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C8",
+          "Claim": "Unacknowledged deterioration in Total Waste Generated",
+          "Verdict": "potential_inconsistency",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        },
+        {
+          "Company_Code": "TCS",
+          "Claim_ID": "C9",
+          "Claim": "Unacknowledged deterioration in Employee Turnover Rate",
+          "Verdict": "potential_inconsistency",
+          "Judgement_Source": "rule",
+          "LLM_Verdict": null,
+          "Verdict_Agreement": null,
+          "Confidence": 0.6
+        }
+      ]
+    },
+    "confidence": {
+      "agent1": {
+        "value": 0.9221,
+        "basis": "mean extraction confidence of scored metrics"
+      },
+      "agent2": {
+        "value": 0.775,
+        "basis": "mean location-evidence confidence"
+      },
+      "agent3": {
+        "value": 0.167,
+        "basis": "mean sentiment reliability (shrinkage)"
+      },
+      "agent4": {
+        "value": 1.0,
+        "basis": "share of companies with price data (coverage, not a confidence)"
+      },
+      "agent5": {
+        "value": 0.6,
+        "basis": "mean claim-verdict confidence"
+      },
+      "agent6": {
+        "value": 0.922,
+        "basis": "mean evidence confidence of the final score"
+      }
+    }
+  },
+  "tests": null,
+  "latest_tests": {
+    "run_id": "TESTS_20261208_154933",
+    "run_mode": "offline",
+    "llm_variant": "no_llm",
+    "timestamp": "2026-12-08T10:17:06+00:00",
+    "dir": "D:\\capstone-v5.4\\outputs\\runs\\offline\\no_llm\\TESTS_20261208_154933",
+    "total": 223,
+    "passed": 219,
+    "failed": 4,
+    "errors": 0,
+    "skipped": 0,
+    "edge_case_tests": 42,
+    "edge_case_passed": 41,
+    "pass_rate": 0.9821,
+    "sum_test_seconds": 101.5681,
+    "modules": {
+      "test_agents": {
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 2.227,
+        "edge_case_tests": 10,
+        "edge_case_passed": 10,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3704
+      },
+      "test_core_metrics": {
+        "total": 12,
+        "passed": 11,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.3097,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 0.9167,
+        "edge_case_share": 0.0833
+      },
+      "test_engine": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 5.1139,
+        "edge_case_tests": 2,
+        "edge_case_passed": 2,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1538
+      },
+      "test_filings": {
+        "total": 9,
+        "passed": 8,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 2.8495,
+        "edge_case_tests": 1,
+        "edge_case_passed": 0,
+        "pass_rate": 0.8889,
+        "edge_case_share": 0.1111
+      },
+      "test_framework": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.0913,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1579
+      },
+      "test_legacy_taxonomy": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.4516,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0909
+      },
+      "test_live_feeds": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.6461,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0385
+      },
+      "test_metric_statistics": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.5075,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3333
+      },
+      "test_mode_agreement": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 11.6543,
+        "edge_case_tests": 0,
+        "edge_case_passed": 0,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0
+      },
+      "test_pdf_audit": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 2.6296,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.4286
+      },
+      "test_pipeline": {
+        "total": 9,
+        "passed": 7,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.1008,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 0.7778,
+        "edge_case_share": 0.1111
+      },
+      "test_profiles": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.5328,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1
+      },
+      "test_telemetry": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 68.8946,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2
+      },
+      "test_v54": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.1244,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2
+      },
+      "test_v55": {
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.1327,
+        "edge_case_tests": 6,
+        "edge_case_passed": 6,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2609
+      },
+      "test_years": {
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.3023,
+        "edge_case_tests": 5,
+        "edge_case_passed": 5,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2381
+      }
+    },
+    "slowest": [
+      {
+        "id": "test_telemetry.TelemetryCollector.test_three_run_types_give_every_pair_and_an_all_three_overview",
+        "seconds": 19.8396
+      },
+      {
+        "id": "test_mode_agreement.ModeAgreementTests.test_score_and_market_window_agreement_report",
+        "seconds": 11.6238
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_ablation_chart_needs_both_variants_and_is_mirrored",
+        "seconds": 10.4006
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_extras_regression_repeat_stats_and_data_sources",
+        "seconds": 8.6821
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_llm_calls_are_counted_only_when_a_model_is_really_reachable",
+        "seconds": 8.5669
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_batch_and_single_comparisons_never_mix",
+        "seconds": 6.1519
+      },
+      {
+        "id": "test_engine.CohortCoverage.test_every_filing_is_the_target_year_and_governance_is_covered",
+        "seconds": 4.9423
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_layout_schema_and_charts",
+        "seconds": 4.6605
+      }
+    ],
+    "failures": [
+      {
+        "id": "test_core_metrics.CalibrationReproducible.test_rebuilding_the_anchors_gives_the_stored_anchors",
+        "outcome": "failed",
+        "message": "Tuples differ: (19100.0, 96.0) != (20000.0, 86.2)"
+      },
+      {
+        "id": "test_filings.Tools.test_downloader_dry_run_lists_missing_files_without_network",
+        "outcome": "failed",
+        "message": "'missing: TCS 2023-24 xbrl' not found in 'Financial years: 2024-25, 2023-24, 2022-23 | companies: 1 | target folder: D:\\\\capstone-v5.4\\\\data\\\\companies\\nMissing files: 0\\n'"
+      },
+      {
+        "id": "test_pipeline.GoldenPipeline.test_every_metric_row_is_traceable",
+        "outcome": "failed",
+        "message": "np.False_ is not true"
+      },
+      {
+        "id": "test_pipeline.GoldenPipeline.test_scores_match_golden",
+        "outcome": "failed",
+        "message": "np.float64(76.45) != 77.74 within 1 places (np.float64(1.289999999999992) difference) : HCLTECH"
+      }
+    ],
+    "edge_case_method": "heuristic: test name or first docstring line contains an edge-case keyword (empty, missing, invalid, nan, zero, fallback, reject, ...)",
+    "tests_run": 223,
+    "wall_seconds": 147.428
+  },
+  "artifacts": {
+    "charts_dir": "charts",
+    "charts": [
+      "01_test_coverage.png",
+      "01_test_coverage.svg",
+      "02_execution_latency.png",
+      "02_execution_latency.svg",
+      "03_agent_contributions.png",
+      "03_agent_contributions.svg",
+      "04_model_explainability.png",
+      "04_model_explainability.svg",
+      "05_system_overview_dashboard.png",
+      "05_system_overview_dashboard.svg",
+      "07_metric_coverage.png",
+      "07_metric_coverage.svg"
+    ]
+  },
+  "ablation": null,
+  "data_sources": [
+    {
+      "category": "air_quality",
+      "source": "CPCB realtime_aqi.csv",
+      "kind": "static",
+      "status": "success",
+      "as_of": "2025-05-19",
+      "rows": 3077,
+      "note": "Offline mode: bundled CPCB snapshot; no network requested"
+    },
+    {
+      "category": "news",
+      "source": "bundled news corpus",
+      "kind": "static",
+      "status": "success",
+      "as_of": null,
+      "rows": 3348,
+      "note": "Offline mode: bundled news corpus; no network requested"
+    },
+    {
+      "category": "prices",
+      "source": "static price fixture/snapshot",
+      "kind": "static",
+      "status": "success",
+      "as_of": "2025-11-11",
+      "rows": 5775,
+      "note": ""
+    }
+  ],
+  "regression": {
+    "previous_run": "TCS_20261208_153057",
+    "previous_timestamp": "2026-12-08T10:00:57+00:00",
+    "master_delta": 0.0,
+    "coverage_delta_pp": 0.0,
+    "time_ratio": 1.92,
+    "flags": [
+      "run was 1.92x slower"
+    ],
+    "status": "attention"
+  },
+  "repeat_stats": {
+    "runs": 2,
+    "mean_seconds": 3.715,
+    "std_seconds": 0.669,
+    "min_seconds": 3.241,
+    "max_seconds": 4.188,
+    "cv_percent": 18.0
+  },
+  "comparisons": {
+    "dynamic_llm_vs_dynamic_no_llm": {
+      "status": "ok",
+      "dir": "compare/single/TCS/dynamic_llm_vs_dynamic_no_llm"
+    },
+    "offline_vs_dynamic_no_llm": {
+      "status": "ok",
+      "dir": "compare/single/TCS/offline_vs_dynamic_no_llm"
+    },
+    "offline_vs_dynamic_llm": {
+      "status": "ok",
+      "dir": "compare/single/TCS/offline_vs_dynamic_llm"
+    },
+    "all_three": {
+      "status": "ok",
+      "dir": "compare/single/TCS/all_three"
+    }
+  }
+}

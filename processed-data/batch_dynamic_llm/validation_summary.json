@@ -1,0 +1,251 @@
+{
+  "generated": "2026-12-08T12:30:19+00:00",
+  "scored_companies": 46,
+  "analyses": {
+    "nse_top200": {
+      "status": "ok",
+      "cohort_scored": 46,
+      "cohort_in_top200_list": 18,
+      "cohort_in_top200_IT_sector": 11,
+      "caveat": "different methodology (NSE uses SES ESG's model), different year and scale basis; sector averages are compared, not company scores",
+      "sector_comparison": [
+        {
+          "Pillar": "Overall",
+          "Our_IT_Mean": 74.0,
+          "Our_IT_Median": 74.8,
+          "Our_IT_Min": 66.2,
+          "Our_IT_Max": 80.9,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 77,
+          "NSE_IT_Median": 78,
+          "NSE_IT_Min": 71,
+          "NSE_IT_Max": 82,
+          "Mean_Difference": -3.0,
+          "Our_Mean_Within_NSE_Range": true
+        },
+        {
+          "Pillar": "Environmental",
+          "Our_IT_Mean": 70.6,
+          "Our_IT_Median": 69.9,
+          "Our_IT_Min": 56.4,
+          "Our_IT_Max": 85.2,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 64,
+          "NSE_IT_Median": 64,
+          "NSE_IT_Min": 53,
+          "NSE_IT_Max": 74,
+          "Mean_Difference": 6.6,
+          "Our_Mean_Within_NSE_Range": true
+        },
+        {
+          "Pillar": "Social",
+          "Our_IT_Mean": 65.9,
+          "Our_IT_Median": 66.0,
+          "Our_IT_Min": 61.3,
+          "Our_IT_Max": 71.3,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 76,
+          "NSE_IT_Median": 77,
+          "NSE_IT_Min": 64,
+          "NSE_IT_Max": 83,
+          "Mean_Difference": -10.1,
+          "Our_Mean_Within_NSE_Range": true
+        },
+        {
+          "Pillar": "Governance",
+          "Our_IT_Mean": 85.0,
+          "Our_IT_Median": 83.9,
+          "Our_IT_Min": 76.8,
+          "Our_IT_Max": 94.2,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 85,
+          "NSE_IT_Median": 82,
+          "NSE_IT_Min": 80,
+          "NSE_IT_Max": 94,
+          "Mean_Difference": 0.0,
+          "Our_Mean_Within_NSE_Range": true
+        }
+      ]
+    },
+    "nse_cfa": {
+      "status": "ok",
+      "metrics_compared": 2,
+      "comparison": [
+        {
+          "Metric": "Scope 1 and 2 Emissions",
+          "Our_Pct_Companies_With_Verified_Value": 73.9,
+          "Reference_Pct_Companies_Reporting": 94,
+          "Difference_pp": -20.099999999999994
+        },
+        {
+          "Metric": "Total Energy Consumption",
+          "Our_Pct_Companies_With_Verified_Value": 91.3,
+          "Reference_Pct_Companies_Reporting": 96,
+          "Difference_pp": -4.700000000000003
+        }
+      ],
+      "caveat": "reference = FY2022-23, 300 listed companies; ours = FY2024-25, a technology-heavy cohort; our rate counts values that passed the audit"
+    },
+    "esg_stock": {
+      "status": "ok",
+      "FY_Return_Pct": {
+        "n": 46,
+        "status": "ok",
+        "pearson_r": -0.037,
+        "pearson_p": 0.8096,
+        "spearman_rho": 0.098,
+        "spearman_p": 0.517,
+        "reading": "no statistically significant association (n=46, p=0.517)"
+      },
+      "Return_1Y_Pct": {
+        "n": 46,
+        "status": "ok",
+        "pearson_r": -0.229,
+        "pearson_p": 0.1266,
+        "spearman_rho": -0.152,
+        "spearman_p": 0.3132,
+        "reading": "no statistically significant association (n=46, p=0.127)"
+      },
+      "Volatility_Pct": {
+        "n": 46,
+        "status": "ok",
+        "pearson_r": -0.467,
+        "pearson_p": 0.0011,
+        "spearman_rho": -0.385,
+        "spearman_p": 0.0083,
+        "reading": "moderate negative association (not causation)"
+      },
+      "Max_Drawdown_Pct": {
+        "n": 46,
+        "status": "ok",
+        "pearson_r": 0.366,
+        "pearson_p": 0.0123,
+        "spearman_rho": 0.34,
+        "spearman_p": 0.0207,
+        "reading": "moderate positive association (not causation)"
+      }
+    },
+    "esg_news": {
+      "Shrunk_Sentiment": {
+        "n": 22,
+        "status": "ok",
+        "pearson_r": -0.197,
+        "pearson_p": 0.3788,
+        "spearman_rho": -0.188,
+        "spearman_p": 0.4029,
+        "reading": "no statistically significant association (n=22, p=0.379)"
+      },
+      "Negative_Share": {
+        "n": 22,
+        "status": "ok",
+        "pearson_r": 0.468,
+        "pearson_p": 0.0281,
+        "spearman_rho": 0.456,
+        "spearman_p": 0.0331,
+        "reading": "moderate positive association (not causation)"
+      },
+      "Negative_Events": {
+        "n": 22,
+        "status": "ok",
+        "pearson_r": -0.029,
+        "pearson_p": 0.8985,
+        "spearman_rho": 0.22,
+        "spearman_p": 0.3245,
+        "reading": "no statistically significant association (n=22, p=0.324)"
+      },
+      "status": "ok"
+    },
+    "esg_air": {
+      "status": "ok",
+      "environmental_vs_hq_aqi": {
+        "n": 46,
+        "status": "ok",
+        "pearson_r": -0.06,
+        "pearson_p": 0.6943,
+        "spearman_rho": -0.09,
+        "spearman_p": 0.5508,
+        "reading": "no statistically significant association (n=46, p=0.551)"
+      },
+      "note": "air quality is local context, not evidence about the company"
+    },
+    "sensitivity": {
+      "status": "ok",
+      "trials": 300,
+      "companies": 46,
+      "spearman_vs_baseline_median": 0.965,
+      "spearman_vs_baseline_p5": 0.932,
+      "mean_abs_rank_shift_median": 2.48,
+      "top_11_retained_median": 0.91,
+      "risk_band_unchanged_median": 0.8,
+      "perturbation": "each anchor +/-20% of its span (log anchors +/-40% multiplicative), hygiene weight 0.25-1.0, trust weight +/-0.10, pillar weights x0.7-1.3 (300 random trials, seed 42)",
+      "reading": "rankings are robust to these choices"
+    },
+    "calibration": {
+      "status": "ok",
+      "metrics": 52,
+      "saturated_metrics": [
+        "Environmental Law Compliance",
+        "Untreated Water Discharge Percentage",
+        "Anti-Corruption Policy",
+        "Board Sustainability Committee",
+        "Board and KMP Conflict of Interest Complaints",
+        "Board and KMP Disciplinary Actions",
+        "Conflict-of-Interest Process",
+        "Cybersecurity and Data Privacy Policy",
+        "Accessible Premises",
+        "Equal Opportunity Policy",
+        "Occupational Health and Safety System"
+      ],
+      "mostly_saturated_metrics": [
+        "Landfill Disposal Percentage",
+        "Scope 3 Emissions Disclosed",
+        "Board Ethics Awareness Coverage",
+        "Board-Approved Policy Coverage",
+        "Employee Ethics Awareness Coverage",
+        "KMP Ethics Awareness Coverage",
+        "Accident Insurance Coverage",
+        "Customer Data Breaches",
+        "Health Insurance Coverage",
+        "Health and Safety Assessment Coverage",
+        "Human Rights Training Coverage",
+        "Lost Time Injury Frequency Rate",
+        "Maternity Benefits Coverage",
+        "Paternity Benefits Coverage",
+        "Recordable Injuries per 1000 Employees",
+        "Work-related Fatalities"
+      ],
+      "reading": "some scored metrics are saturated across the cohort: they carry little ranking information (hygiene metrics are down-weighted for this reason)"
+    }
+  },
+  "interpretations": {
+    "nse_top200": {
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule_fallback"
+    },
+    "nse_cfa": {
+      "text": "The 'nse_cfa' validation result indicates that 73.9% of companies have verified values for Scope 1 and 2 emissions, compared to 94% of companies reporting. This represents a difference of -20.1%. The validation also shows that 91.3% of companies have verified values for total energy consumption, compared to 96% of companies reporting. This difference is -4.7%. The validation results are based on 300 listed companies for FY2022-23 and a technology-heavy cohort for FY2024-25. The validation rate counts values that passed the audit. The limitations of this validation include the use of FY2022-23 data for the reference and FY2024-25 data for the sample, which may not reflect current industry trends. The validation results are not causation but should be interpreted with caution.",
+      "source": "llm"
+    },
+    "esg_stock": {
+      "text": "The 'esg_stock' validation result indicates moderate negative associations between the stock's volatility and its maximum drawdown, with a moderate positive association between the stock's volatility and its maximum drawdown. These associations are not statistically significant, with p-values of 0.0011 and 0.0083, respectively. The sample size is 46, and the associations are not causation. The sample size is small, and the associations may not be generalizable. The sample size is small, and the associations may not be generalizable.",
+      "source": "llm"
+    },
+    "esg_news": {
+      "text": "The 'esg_news' validation result indicates a moderate positive association between negative events and negative sentiment, with a p-value of 0.0331. However, this association is not statistically significant (n=22, p=0.324). The sentiment analysis shows no statistically significant association between sentiment and news, with a p-value of 0.379. The negative share analysis indicates a moderate positive association between negative share and negative sentiment, with a p-value of 0.0281. This association is not statistically significant (n=22, p=0.378). The overall validation result suggests that while there are associations between some variables, they are not strong enough to be considered causation. The sample size of 22 is small, which limits the generalizability of these findings.",
+      "source": "llm"
+    },
+    "esg_air": {
+      "text": "The 'esg_air' validation result indicates a non-statistically significant association between environmental quality and the company's air quality index (AQI). The sample size is 46, and the p-value is 0.551, indicating a lack of statistical significance. This suggests that while there may be a correlation, it is not strong enough to be considered causation. The local context of air quality does not provide evidence about the company's operations or practices. Limitations include the small sample size and the fact that the association is not statistically significant.",
+      "source": "llm"
+    },
+    "sensitivity": {
+      "text": "The sensitivity validation indicates that the ranking is robust to the choices made (e.g., anchors, hygiene weight, trust weight, pillar weights). The Spearman correlation between the baseline and the median is 0.965, and the median rank shift is 2.48. The top 11 retained with the same risk band is 0.91, and the risk band is unchanged at 0.8. The perturbation method used ensures that the results are sensitive to the choices made, but the sample size (300) and the number of companies (46) suggest that the findings are not definitive. Associations are not causation, and limitations include the choice of anchor, hygiene weight, trust weight, and pillar weights. The findings are robust to these choices, but the sample size and number of companies limit the generalizability of the results.",
+      "source": "llm"
+    },
+    "calibration": {
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule_fallback"
+    }
+  },
+  "caveat": "All relationships are statistical associations, not causal claims."
+}

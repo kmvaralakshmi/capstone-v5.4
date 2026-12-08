@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "kind": "tests",
+  "trigger": "test_suite",
+  "run_id": "TESTS_20261207_091313",
+  "run_mode": "offline",
+  "llm_enabled": false,
+  "llm_variant": "no_llm",
+  "llm_available": null,
+  "llm_effective": null,
+  "company": "TESTS",
+  "company_key": "TESTS",
+  "companies": [],
+  "timestamp": "2026-12-07T03:38:18+00:00",
+  "finished_at": "2026-12-07T03:43:13+00:00",
+  "status": "failed",
+  "error": null,
+  "system": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 8,
+    "memory_method": "psutil"
+  },
+  "timing": {
+    "total_seconds": 294.6923,
+    "stages": {},
+    "agents": {}
+  },
+  "resources": {
+    "peak_rss_mb": 293.4,
+    "start_rss_mb": 102.33,
+    "end_rss_mb": 258.04,
+    "samples": 4651,
+    "method": "psutil"
+  },
+  "calls": {},
+  "results": {
+    "available": false
+  },
+  "tests": {
+    "total": 190,
+    "passed": 187,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0,
+    "edge_case_tests": 36,
+    "edge_case_passed": 36,
+    "pass_rate": 0.9842,
+    "sum_test_seconds": 190.9017,
+    "modules": {
+      "test_agents": {
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.468,
+        "edge_case_tests": 10,
+        "edge_case_passed": 10,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3704
+      },
+      "test_core_metrics": {
+        "total": 12,
+        "passed": 11,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.2524,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 0.9167,
+        "edge_case_share": 0.0833
+      },
+      "test_engine": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.879,
+        "edge_case_tests": 2,
+        "edge_case_passed": 2,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1538
+      },
+      "test_filings": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 4.7837,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1111
+      },
+      "test_framework": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.2956,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1579
+      },
+      "test_live_feeds": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 4.7625,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0385
+      },
+      "test_metric_statistics": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.0282,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.3333
+      },
+      "test_mode_agreement": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 2.3722,
+        "edge_case_tests": 0,
+        "edge_case_passed": 0,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0
+      },
+      "test_pdf_audit": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 3.3732,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.4286
+      },
+      "test_pipeline": {
+        "total": 9,
+        "passed": 7,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 0.2622,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 0.7778,
+        "edge_case_share": 0.1111
+      },
+      "test_profiles": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.5618,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.1111
+      },
+      "test_telemetry": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 161.2885,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2
+      },
+      "test_v54": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.0762,
+        "edge_case_tests": 3,
+        "edge_case_passed": 3,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2
+      },
+      "test_v55": {
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 2.4982,
+        "edge_case_tests": 6,
+        "edge_case_passed": 6,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.2609
+      }
+    },
+    "slowest": [
+      {
+        "id": "test_telemetry.TelemetryCollector.test_three_run_types_give_every_pair_and_an_all_three_overview",
+        "seconds": 41.5298
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_ablation_chart_needs_both_variants_and_is_mirrored",
+        "seconds": 22.2385
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_llm_calls_are_counted_only_when_a_model_is_really_reachable",
+        "seconds": 21.555
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_extras_regression_repeat_stats_and_data_sources",
+        "seconds": 18.4215
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_different_companies_are_never_paired",
+        "seconds": 17.3301
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_batch_and_single_comparisons_never_mix",
+        "seconds": 17.0919
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_metric_coverage_counts_found_quarantined_and_missing",
+        "seconds": 9.4552
+      },
+      {
+        "id": "test_telemetry.TelemetryCollector.test_layout_schema_and_charts",
+        "seconds": 9.3323
+      }
+    ],
+    "failures": [
+      {
+        "id": "test_core_metrics.CalibrationReproducible.test_rebuilding_the_anchors_gives_the_stored_anchors",
+        "outcome": "failed",
+        "message": "Tuples differ: (19100.0, 96.0) != (20000.0, 86.2)"
+      },
+      {
+        "id": "test_pipeline.GoldenPipeline.test_every_metric_row_is_traceable",
+        "outcome": "failed",
+        "message": "np.False_ is not true"
+      },
+      {
+        "id": "test_pipeline.GoldenPipeline.test_scores_match_golden",
+        "outcome": "failed",
+        "message": "np.float64(76.45) != 77.74 within 1 places (np.float64(1.289999999999992) difference) : HCLTECH"
+      }
+    ],
+    "edge_case_method": "heuristic: test name or first docstring line contains an edge-case keyword (empty, missing, invalid, nan, zero, fallback, reject, ...)",
+    "tests_run": 190,
+    "wall_seconds": 294.6923
+  },
+  "artifacts": {
+    "charts_dir": "charts",
+    "charts": [
+      "01_test_coverage.png",
+      "01_test_coverage.svg"
+    ]
+  },
+  "ablation": null
+}

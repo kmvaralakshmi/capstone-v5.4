@@ -1,0 +1,74 @@
+{
+  "written": "2026-12-08T10:13:37+00:00",
+  "report": {
+    "agent_id": "agent2",
+    "name": "Agent 2 - Environmental Context Agent",
+    "status": "completed",
+    "steps": 4,
+    "seconds": 2.22,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 4,
+      "guardrail": 0
+    },
+    "summary": "1/1 companies have an environmental score",
+    "findings": [],
+    "artifacts": [
+      "outputs\\verify_tcs_2223\\company_location_environmental_risk.csv"
+    ],
+    "llm_mode": false,
+    "llm_errors": [],
+    "judgements_by_source": {},
+    "judge_calls": 0,
+    "judge_seconds": 0.0,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "off",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 0,
+    "budget_reason": "none",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 0.0,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_aqi_sources",
+      "args": {},
+      "thought": "sources must be inspected first",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"historical\": {\"cities\": [\"Bangalore\", \"Chennai\", \"Delhi\", \"Kolkata\", \"Mumbai\"], \"window_end\": \"2024-12-31\"}, \"realtime\": {\"cities_with_computed_aqi\": 202, \"note\": \"single-hour snapshot; lower confidence\"}, \"_seconds\": 1.82}"
+    },
+    {
+      "step": 2,
+      "tool": "inspect_coverage",
+      "args": {},
+      "thought": "check which cities resolve",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"cities\": {\"Bangalore\": {\"method\": \"exact\", \"matched_city\": \"Bangalore\", \"confidence\": 0.95}, \"Chennai\": {\"method\": \"exact\", \"matched_city\": \"Chennai\", \"confidence\": 0.95}, \"Hyderabad\": {\"method\": \"exact\", \"matched_city\": \"Hyderabad\", \"confidence\": 0.6}, \"Mumbai\": {\"method\": \"exact\", \"matched_city\": \"Mumbai\", \"confidence\": 0.95}, \"Noida\": {\"method\": \"exact\", \"matched_city\": \"Noida\", \"confidence\": 0.6}, \"Pune\": {\"method\": \"exact\", \"matched_city\": \"Pune\", \"confidence\": 0.6}}, \"unresolved\": [], \"_seconds\": 0.2}"
+    },
+    {
+      "step": 3,
+      "tool": "score_company",
+      "args": {
+        "company_code": "TCS"
+      },
+      "thought": "score next company",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"score\": 3.901107321099015, \"locations\": 6, \"resolved\": 6, \"_seconds\": 0.18}"
+    },
+    {
+      "step": 4,
+      "tool": "finalize",
+      "args": {},
+      "thought": "all companies scored",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"rows\": 6, \"companies_without_aqi\": [], \"_seconds\": 0.01}"
+    }
+  ],
+  "judgements": []
+}

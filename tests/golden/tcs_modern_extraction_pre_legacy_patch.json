@@ -1,0 +1,1406 @@
+{
+"2023-24": {
+"Accessible Premises": {
+"amb": false,
+"concept": "AreThePremisesOrOfficesOfTheEntityAccessibleToDifferentlyAbledEmployeesAndWorkers",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Accident Insurance Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Male_AccidentInsurance_PermanentEmployees_Table1A;D_Female_AccidentInsurance_PermanentEmployees_Table1A;D_OtherGender_AccidentInsurance_PermanentEmployees_Table1A",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 95.43897823275361
+},
+"Anti-Corruption Policy": {
+"amb": false,
+"concept": "DoesTheEntityHaveAnAntiCorruptionOrAntiBriberyPolicy",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"BRSR Core Assurance": {
+"amb": false,
+"concept": "",
+"context": "",
+"derived": true,
+"note": "BRSR Core assurance question not answered in XBRL",
+"prior": null,
+"unit": "flag",
+"value": null
+},
+"Board Ethics Awareness Coverage": {
+"amb": false,
+"concept": "PercentageOfPersonsInRespectiveCategoryCoveredByTheAwarenessProgrammes",
+"context": "D_BoardOfDirectorsSegment",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Board Size": {
+"amb": false,
+"concept": "TotalNumberOfBoardOfDirectors",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 9.0
+},
+"Board Sustainability Committee": {
+"amb": false,
+"concept": "DoesTheEntityHaveASpecifiedCommitteeOfTheBoardOrDirectorResponsibleForDecisionMakingOnSustainabilityRelatedIssues",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Board and KMP Conflict of Interest Complaints": {
+"amb": false,
+"concept": "NumberOfComplaintsReceivedInRelationToIssuesOfConflictOfInterestOfTheDirectors + NumberOfComplaintsReceivedInRelationToIssuesOfConflictOfInterestOfTheKMPs",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 0.0
+},
+"Board and KMP Disciplinary Actions": {
+"amb": false,
+"concept": "NumberOfDirectorsAgainstWhomDisciplinaryActionWasTaken + NumberOfKMPsAgainstWhomDisciplinaryActionWasTaken",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 0.0
+},
+"Board-Approved Policy Coverage": {
+"amb": false,
+"concept": "HasThePolicyBeenApprovedByTheBoard",
+"context": "D_Principle1..9",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Conflict-of-Interest Process": {
+"amb": false,
+"concept": "DoesTheEntityHaveProcessesInPlaceToAvoidOrManageConflictOfInterestsInvolvingMembersOfTheBoard",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Customer Complaints Pending Percentage": {
+"amb": false,
+"concept": "ConsumerComplaintsPending / ConsumerComplaintsReceived",
+"context": "D_*/I_*",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 0.0
+},
+"Customer Complaints Received": {
+"amb": false,
+"concept": "ConsumerComplaintsReceivedDuringTheYear",
+"context": "D_*",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 24.0
+},
+"Customer Data Breaches": {
+"amb": false,
+"concept": "NumberOfInstancesOfDataBreachesAlongWithImpact",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 0.0
+},
+"Cybersecurity and Data Privacy Policy": {
+"amb": false,
+"concept": "DoesTheEntityHaveAFrameworkOrPolicyOnCyberSecurityAndRisksRelatedToDataPrivacy",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Differently Abled Employees Percentage": {
+"amb": false,
+"concept": "DifferentlyAbled / Total permanent employees",
+"context": "D_Gender_PermanentEmployees_TableB",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 0.16391098935077283
+},
+"Employee Ethics Awareness Coverage": {
+"amb": false,
+"concept": "PercentageOfPersonsInRespectiveCategoryCoveredByTheAwarenessProgrammes",
+"context": "D_EmployeesOtherThanBoDAndKMPsSegment",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 98.0
+},
+"Employee Turnover Rate": {
+"amb": false,
+"concept": "TurnoverRate",
+"context": "D_Gender_PermanentEmployees_TableB_TurnOverRate_CY",
+"derived": false,
+"note": "",
+"prior": 20.200000000000003,
+"unit": "%",
+"value": 12.5
+},
+"Employee Wellbeing Spend": {
+"amb": false,
+"concept": "PercentageOfCostIncurredOnWellBeingMeasuresWithRespectToTotalRevenueOfTheCompany",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "% of revenue",
+"value": 1.7500000000000002
+},
+"Energy Intensity": {
+"amb": false,
+"concept": "TotalEnergy / permanent employees",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "kWh/employee",
+"value": 789.2547678998965
+},
+"Energy Intensity per INR crore": {
+"amb": false,
+"concept": "TotalEnergy / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 1854.270072228284,
+"unit": "kWh/INR crore",
+"value": 1970.8876912617266
+},
+"Environmental Data Assurance Coverage": {
+"amb": false,
+"concept": "IndependentAssessmentOrAssuranceCarriedOutByExternalAgencyFor*",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Environmental Law Compliance": {
+"amb": false,
+"concept": "IsTheEntityCompliantWithTheApplicableEnvironmentalLaw",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Equal Opportunity Policy": {
+"amb": false,
+"concept": "DoesTheEntityHaveAnEqualOpportunityPolicyAsPerTheRightsOfPersonsWithDisabilitiesAct2016",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Female Directors Percentage": {
+"amb": false,
+"concept": "PercentageOfFemaleBoardOfDirectors",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 22.23
+},
+"Female Employees Percentage": {
+"amb": false,
+"concept": "Female / Total permanent employees",
+"context": "D_Female_PermanentEmployees_TableA",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 35.59129310144195
+},
+"GHG Intensity": {
+"amb": false,
+"concept": "Scope1+Scope2 / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 0.613138589005491,
+"unit": "tCO2e/INR crore revenue",
+"value": 0.39715143237869094
+},
+"Gender Pay Ratio": {
+"amb": false,
+"concept": "MedianOfRemunerationOrSalaryOrWagesOfEmployeesOtherThanBodAndKMP (female / male)",
+"context": "D_Female_p5/D_Male_p5",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "female/male median",
+"value": 0.7027027027027027
+},
+"Hazardous Waste Percentage": {
+"amb": false,
+"concept": "OtherHazardousWaste + BioMedicalWaste + BatteryWaste + RadioactiveWaste / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 8.226011606645995,
+"unit": "%",
+"value": 4.392364730055686
+},
+"Health Insurance Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Male_HealthInsurance_PermanentEmployees_Table1A;D_Female_HealthInsurance_PermanentEmployees_Table1A;D_OtherGender_HealthInsurance_PermanentEmployees_Table1A",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 96.91221572415077
+},
+"Health and Safety Assessment Coverage": {
+"amb": false,
+"concept": "PercentageOfHealthAndSafetyPracticesOfYourPlantsAndOfficesThatWereAsse",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Human Rights Training Coverage": {
+"amb": false,
+"concept": "PercentageOfEmployeesOrWorkersCoveredForProvidedTrainingOnHumanRightsIssues",
+"context": "D_Employees_p5",
+"derived": false,
+"note": "",
+"prior": 99.22999999999999,
+"unit": "%",
+"value": 97.06
+},
+"KMP Ethics Awareness Coverage": {
+"amb": false,
+"concept": "PercentageOfPersonsInRespectiveCategoryCoveredByTheAwarenessProgrammes",
+"context": "D_KeyManagerialPersonnelSegment",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Landfill Disposal Percentage": {
+"amb": false,
+"concept": "WasteDisposedByLandfilling / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 43.7832896096669,
+"unit": "%",
+"value": 33.5606444120187
+},
+"Local District Sourcing": {
+"amb": false,
+"concept": "PercentageOfSourcedDirectlyFromWithinTheDistrictAndNeighbouringDistric",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 26.400000000000002,
+"unit": "%",
+"value": 33.5
+},
+"Lost Time Injury Frequency Rate": {
+"amb": false,
+"concept": "LostTimeInjuryFrequencyRatePerOneMillionPersonHoursWorked",
+"context": "D_Employees",
+"derived": false,
+"note": "",
+"prior": 0.016,
+"unit": "per million hours",
+"value": 0.009
+},
+"MSME and Small Producer Sourcing": {
+"amb": false,
+"concept": "PercentageOfDirectlySourcedFromMSMEsOrSmallProducers",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 4.1000000000000005,
+"unit": "%",
+"value": 6.0
+},
+"Maternity Benefits Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Female_MaternityBenefits_PermanentEmployees_Table1A",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 98.27
+},
+"Non-metro Wages Percentage": {
+"amb": false,
+"concept": "DiscloseWagesPaidToPersonsEmployed (non-metropolitan / all)",
+"context": "D_Rural+D_SemiUrban+D_Urban / D_*",
+"derived": true,
+"note": "",
+"prior": 99.99978461680567,
+"unit": "%",
+"value": 99.99979649909784
+},
+"Occupational Health and Safety System": {
+"amb": false,
+"concept": "WhetherAnOccupationalHealthAndSafetyManagementSystemHasBeenImplementedByTheEntity",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"POSH Complaints per 1000 Employees": {
+"amb": false,
+"concept": "TotalComplaintsReportedUnderSexualHarassment / permanent employees",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "per 1,000 employees",
+"value": 0.182862158504919
+},
+"Paternity Benefits Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Male_PaternityBenefits_PermanentEmployees_Table1A",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 23.02
+},
+"Plastic and E-waste Percentage": {
+"amb": false,
+"concept": "PlasticWaste + EWaste / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 9.17600763176723,
+"unit": "%",
+"value": 6.473898930943093
+},
+"Recordable Injuries per 1000 Employees": {
+"amb": false,
+"concept": "TotalRecordableWorkRelatedInjuries / permanent employees",
+"context": "D_Employees",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "per 1,000 employees",
+"value": 0.03823481496011943
+},
+"Related-Party Investments Percentage": {
+"amb": false,
+"concept": "",
+"context": "",
+"derived": true,
+"note": "needs related-party investments and total investments",
+"prior": null,
+"unit": "%",
+"value": null
+},
+"Related-Party Loans Percentage": {
+"amb": false,
+"concept": "AmountOfLoansAndAdvancesGivenToRelatedParties / AmountOfTotalLoansAndAdvances",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 5.583070688878884,
+"unit": "%",
+"value": 45.27529761904761
+},
+"Related-Party Purchases Percentage": {
+"amb": false,
+"concept": "AmountOfPurchasesFromRelatedParties / AmountOfTotalPurchasesForShareOfRelatedPartyTransactions",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 2.8103781644858135,
+"unit": "%",
+"value": 5.068654919304421
+},
+"Related-Party Sales Percentage": {
+"amb": false,
+"concept": "AmountOfSalesToRelatedParties / AmountOfTotalSalesForShareOfRelatedPartyTransactions",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 1.8903742603943972,
+"unit": "%",
+"value": 2.31222991120539
+},
+"Renewable Electricity Percentage": {
+"amb": false,
+"concept": "ElectricityFromRenewable / (Renewable + NonRenewable)",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 57.955697768387715,
+"unit": "%",
+"value": 77.11196176640821
+},
+"Renewable Energy Percentage": {
+"amb": false,
+"concept": "TotalEnergyConsumedFromRenewableSources / Total",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 55.18503413942596,
+"unit": "%",
+"value": 74.08734556345556
+},
+"Scope 1 and 2 Emissions": {
+"amb": false,
+"concept": "TotalScope1Emissions + TotalScope2Emissions",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 138237.0,
+"unit": "tCO2e",
+"value": 95671.0
+},
+"Scope 3 Emissions": {
+"amb": false,
+"concept": "TotalScope3Emissions",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 366606.0,
+"unit": "tCO2e",
+"value": 498509.0
+},
+"Scope 3 Emissions Disclosed": {
+"amb": false,
+"concept": "TotalScope3Emissions",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Sustainably Sourced Inputs Percentage": {
+"amb": false,
+"concept": "PercentageOfInputsWereSourcedSustainably",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Top-10 Dealer Sales Concentration": {
+"amb": false,
+"concept": "",
+"context": "",
+"derived": true,
+"note": "needs top-10 dealer sales and total dealer sales",
+"prior": null,
+"unit": "%",
+"value": null
+},
+"Top-10 Trading-House Purchase Concentration": {
+"amb": false,
+"concept": "",
+"context": "",
+"derived": true,
+"note": "needs top-10 trading-house purchases and total",
+"prior": null,
+"unit": "%",
+"value": null
+},
+"Total Employees": {
+"amb": false,
+"concept": "NumberOfEmployeesOrWorkersIncludingDifferentlyAbled",
+"context": "D_Gender_PermanentEmployees_TableA",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 601546.0
+},
+"Total Energy Consumption": {
+"amb": false,
+"concept": "TotalEnergyConsumedFromRenewableAndNonRenewableSources",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 418.0600219444445,
+"unit": "GWh",
+"value": 474.7730486111111
+},
+"Total Waste Generated": {
+"amb": false,
+"concept": "TotalWasteGenerated",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 5031.6,
+"unit": "tonnes",
+"value": 6716.2
+},
+"Total Water Consumption": {
+"amb": false,
+"concept": "TotalVolumeOfWaterConsumption",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 2082781.0,
+"unit": "KL",
+"value": 2467342.0
+},
+"Total Water Withdrawal": {
+"amb": false,
+"concept": "TotalVolumeOfWaterWithdrawal",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 2288688.0,
+"unit": "KL",
+"value": 2946578.0
+},
+"Untreated Water Discharge Percentage": {
+"amb": false,
+"concept": "WaterDischargeTo*",
+"context": "DCYMain",
+"derived": true,
+"note": "no water discharged (zero-liquid-discharge)",
+"prior": 0.0,
+"unit": "%",
+"value": 0.0
+},
+"Value Chain Safety Assessment": {
+"amb": false,
+"concept": "PercentageOfHealthAndSafetyPracticesOfValueChainPartnersP3",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Waste Intensity per INR crore": {
+"amb": false,
+"concept": "TotalWasteGenerated / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 0.022317238687471725,
+"unit": "tonnes/INR crore",
+"value": 0.027880428239923948
+},
+"Waste Recovered Percentage": {
+"amb": false,
+"concept": "TotalWasteRecovered / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 51.717147626997374,
+"unit": "%",
+"value": 59.54706530478545
+},
+"Waste Recycled or Reused Percentage": {
+"amb": false,
+"concept": "WasteRecoveredThroughRecycled + WasteRecoveredThroughReUsed / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 51.717147626997374,
+"unit": "%",
+"value": 59.54706530478545
+},
+"Water Intensity": {
+"amb": false,
+"concept": "TotalVolumeOfWaterConsumption / permanent employees",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "KL/employee",
+"value": 4.101668035362216
+},
+"Water Intensity per INR crore": {
+"amb": false,
+"concept": "TotalVolumeOfWaterConsumption / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 9.237999982258337,
+"unit": "KL/INR crore",
+"value": 10.242481101567916
+},
+"Women's Share of Wages": {
+"amb": false,
+"concept": "GrossWagesPaidToFemale / TotalWagesPaid",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 26.085701515885134,
+"unit": "%",
+"value": 26.09924510750957
+},
+"Work-related Fatalities": {
+"amb": false,
+"concept": "NumberOfFatalities",
+"context": "D_Employees+D_Workers",
+"derived": true,
+"note": "",
+"prior": 0.0,
+"unit": "count",
+"value": 1.0
+}
+},
+"2024-25": {
+"Accessible Premises": {
+"amb": false,
+"concept": "AreThePremisesOrOfficesOfTheEntityAccessibleToDifferentlyAbledEmployeesAndWorkers",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Accident Insurance Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Male_AccidentInsurance_PermanentEmployees_Table1A;D_Female_AccidentInsurance_PermanentEmployees_Table1A;D_OtherGender_AccidentInsurance_PermanentEmployees_Table1A",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 99.72112299931413
+},
+"Anti-Corruption Policy": {
+"amb": false,
+"concept": "DoesTheEntityHaveAnAntiCorruptionOrAntiBriberyPolicy",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"BRSR Core Assurance": {
+"amb": false,
+"concept": "WhetherTheCompanyHasUndertakenAssessmentOrAssuranceOfTheBRSRCore",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Board Ethics Awareness Coverage": {
+"amb": false,
+"concept": "PercentageOfPersonsInRespectiveCategoryCoveredByTheAwarenessProgrammes",
+"context": "D_BoardOfDirectorsSegment",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Board Size": {
+"amb": false,
+"concept": "TotalNumberOfBoardOfDirectors",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 8.0
+},
+"Board Sustainability Committee": {
+"amb": false,
+"concept": "DoesTheEntityHaveASpecifiedCommitteeOfTheBoardOrDirectorResponsibleForDecisionMakingOnSustainabilityRelatedIssues",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Board and KMP Conflict of Interest Complaints": {
+"amb": false,
+"concept": "NumberOfComplaintsReceivedInRelationToIssuesOfConflictOfInterestOfTheDirectors + NumberOfComplaintsReceivedInRelationToIssuesOfConflictOfInterestOfTheKMPs",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 0.0
+},
+"Board and KMP Disciplinary Actions": {
+"amb": false,
+"concept": "NumberOfDirectorsAgainstWhomDisciplinaryActionWasTaken + NumberOfKMPsAgainstWhomDisciplinaryActionWasTaken",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 0.0
+},
+"Board-Approved Policy Coverage": {
+"amb": false,
+"concept": "HasThePolicyBeenApprovedByTheBoard",
+"context": "D_Principle1..9",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Conflict-of-Interest Process": {
+"amb": false,
+"concept": "DoesTheEntityHaveProcessesInPlaceToAvoidOrManageConflictOfInterestsInvolvingMembersOfTheBoard",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Customer Complaints Pending Percentage": {
+"amb": false,
+"concept": "ConsumerComplaintsPending / ConsumerComplaintsReceived",
+"context": "D_*/I_*",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 0.0
+},
+"Customer Complaints Received": {
+"amb": false,
+"concept": "ConsumerComplaintsReceivedDuringTheYear",
+"context": "D_*",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 35.0
+},
+"Customer Data Breaches": {
+"amb": false,
+"concept": "NumberOfInstancesOfDataBreachesAlongWithImpact",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 1.0
+},
+"Cybersecurity and Data Privacy Policy": {
+"amb": false,
+"concept": "DoesTheEntityHaveAFrameworkOrPolicyOnCyberSecurityAndRisksRelatedToDataPrivacy",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Differently Abled Employees Percentage": {
+"amb": false,
+"concept": "DifferentlyAbled / Total permanent employees",
+"context": "D_Gender_PermanentEmployees_TableB",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 0.16694655571985217
+},
+"Employee Ethics Awareness Coverage": {
+"amb": false,
+"concept": "PercentageOfPersonsInRespectiveCategoryCoveredByTheAwarenessProgrammes",
+"context": "D_EmployeesOtherThanBoDAndKMPsSegment",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 98.0
+},
+"Employee Turnover Rate": {
+"amb": false,
+"concept": "TurnoverRate",
+"context": "D_Gender_PermanentEmployees_TableB_TurnOverRate_CY",
+"derived": false,
+"note": "",
+"prior": 12.5,
+"unit": "%",
+"value": 13.3
+},
+"Employee Wellbeing Spend": {
+"amb": false,
+"concept": "PercentageOfCostIncurredOnWellBeingMeasuresWithRespectToTotalRevenueOfTheCompany",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "% of revenue",
+"value": 1.7500000000000002
+},
+"Energy Intensity": {
+"amb": false,
+"concept": "TotalEnergy / permanent employees",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "kWh/employee",
+"value": 886.7844357197279
+},
+"Energy Intensity per INR crore": {
+"amb": false,
+"concept": "TotalEnergy / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 1970.8876912617266,
+"unit": "kWh/INR crore",
+"value": 2111.6162775314674
+},
+"Environmental Data Assurance Coverage": {
+"amb": false,
+"concept": "IndependentAssessmentOrAssuranceCarriedOutByExternalAgencyFor*",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Environmental Law Compliance": {
+"amb": false,
+"concept": "IsTheEntityCompliantWithTheApplicableEnvironmentalLaw",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Equal Opportunity Policy": {
+"amb": false,
+"concept": "DoesTheEntityHaveAnEqualOpportunityPolicyAsPerTheRightsOfPersonsWithDisabilitiesAct2016",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Female Directors Percentage": {
+"amb": false,
+"concept": "PercentageOfFemaleBoardOfDirectors",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 25.0
+},
+"Female Employees Percentage": {
+"amb": false,
+"concept": "Female / Total permanent employees",
+"context": "D_Female_PermanentEmployees_TableA",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 35.204998856868414
+},
+"GHG Intensity": {
+"amb": false,
+"concept": "Scope1+Scope2 / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 0.39715143237869094,
+"unit": "tCO2e/INR crore revenue",
+"value": 0.29802838746063826
+},
+"Gender Pay Ratio": {
+"amb": false,
+"concept": "MedianOfRemunerationOrSalaryOrWagesOfEmployeesOtherThanBodAndKMP (female / male)",
+"context": "D_Female_p5/D_Male_p5",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "female/male median",
+"value": 0.6347305389221557
+},
+"Hazardous Waste Percentage": {
+"amb": false,
+"concept": "OtherHazardousWaste + BioMedicalWaste + BatteryWaste + RadioactiveWaste / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 4.392364730055686,
+"unit": "%",
+"value": 3.9206651307222278
+},
+"Health Insurance Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Male_HealthInsurance_PermanentEmployees_Table1A;D_Female_HealthInsurance_PermanentEmployees_Table1A;D_OtherGender_HealthInsurance_PermanentEmployees_Table1A",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 98.0887700068588
+},
+"Health and Safety Assessment Coverage": {
+"amb": false,
+"concept": "PercentageOfHealthAndSafetyPracticesOfYourPlantsAndOfficesThatWereAsse",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Human Rights Training Coverage": {
+"amb": false,
+"concept": "PercentageOfEmployeesOrWorkersCoveredForProvidedTrainingOnHumanRightsIssues",
+"context": "D_Employees_p5",
+"derived": false,
+"note": "",
+"prior": 97.06,
+"unit": "%",
+"value": 96.3
+},
+"KMP Ethics Awareness Coverage": {
+"amb": false,
+"concept": "PercentageOfPersonsInRespectiveCategoryCoveredByTheAwarenessProgrammes",
+"context": "D_KeyManagerialPersonnelSegment",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Landfill Disposal Percentage": {
+"amb": false,
+"concept": "WasteDisposedByLandfilling / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 33.5606444120187,
+"unit": "%",
+"value": 24.863267554843233
+},
+"Local District Sourcing": {
+"amb": false,
+"concept": "PercentageOfSourcedDirectlyFromWithinTheDistrictAndNeighbouringDistric",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 33.5,
+"unit": "%",
+"value": 46.6
+},
+"Lost Time Injury Frequency Rate": {
+"amb": false,
+"concept": "LostTimeInjuryFrequencyRatePerOneMillionPersonHoursWorked",
+"context": "D_Employees",
+"derived": false,
+"note": "",
+"prior": 0.009,
+"unit": "per million hours",
+"value": 0.025
+},
+"MSME and Small Producer Sourcing": {
+"amb": false,
+"concept": "PercentageOfDirectlySourcedFromMSMEsOrSmallProducers",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 6.0,
+"unit": "%",
+"value": 7.8
+},
+"Maternity Benefits Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Female_MaternityBenefits_PermanentEmployees_Table1A",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 99.83999999999999
+},
+"Non-metro Wages Percentage": {
+"amb": false,
+"concept": "DiscloseWagesPaidToPersonsEmployed (non-metropolitan / all)",
+"context": "D_Rural+D_SemiUrban+D_Urban / D_*",
+"derived": true,
+"note": "",
+"prior": 4.7495391927474495,
+"unit": "%",
+"value": 4.921018735455566
+},
+"Occupational Health and Safety System": {
+"amb": false,
+"concept": "WhetherAnOccupationalHealthAndSafetyManagementSystemHasBeenImplementedByTheEntity",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"POSH Complaints per 1000 Employees": {
+"amb": false,
+"concept": "TotalComplaintsReportedUnderSexualHarassment / permanent employees",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "per 1,000 employees",
+"value": 0.2055992065515421
+},
+"Paternity Benefits Coverage": {
+"amb": false,
+"concept": "PercentageOfWellBeingOfEmployeesOrWorkers",
+"context": "D_Male_PaternityBenefits_PermanentEmployees_Table1A",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 23.189999999999998
+},
+"Plastic and E-waste Percentage": {
+"amb": false,
+"concept": "PlasticWaste + EWaste / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 6.473898930943093,
+"unit": "%",
+"value": 10.046078333166381
+},
+"Recordable Injuries per 1000 Employees": {
+"amb": false,
+"concept": "TotalRecordableWorkRelatedInjuries / permanent employees",
+"context": "D_Employees",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "per 1,000 employees",
+"value": 0.08717406357785384
+},
+"Related-Party Investments Percentage": {
+"amb": false,
+"concept": "AmountOfInvestmentsInRelatedParties / AmountOfTotalInvestments",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 0.0,
+"unit": "%",
+"value": 1.6083193385867458
+},
+"Related-Party Loans Percentage": {
+"amb": false,
+"concept": "AmountOfLoansAndAdvancesGivenToRelatedParties / AmountOfTotalLoansAndAdvances",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 45.27529761904761,
+"unit": "%",
+"value": 56.08220086178323
+},
+"Related-Party Purchases Percentage": {
+"amb": false,
+"concept": "AmountOfPurchasesFromRelatedParties / AmountOfTotalPurchasesForShareOfRelatedPartyTransactions",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 5.163294433716732,
+"unit": "%",
+"value": 19.493982254238777
+},
+"Related-Party Sales Percentage": {
+"amb": false,
+"concept": "AmountOfSalesToRelatedParties / AmountOfTotalSalesForShareOfRelatedPartyTransactions",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 2.460013366930546,
+"unit": "%",
+"value": 2.870862120286381
+},
+"Renewable Electricity Percentage": {
+"amb": false,
+"concept": "ElectricityFromRenewable / (Renewable + NonRenewable)",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 77.11196176640821,
+"unit": "%",
+"value": 84.70942272572206
+},
+"Renewable Energy Percentage": {
+"amb": false,
+"concept": "TotalEnergyConsumedFromRenewableSources / Total",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 74.08734556345556,
+"unit": "%",
+"value": 79.2218337070129
+},
+"Scope 1 and 2 Emissions": {
+"amb": false,
+"concept": "TotalScope1Emissions + TotalScope2Emissions",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 95671.0,
+"unit": "tCO2e",
+"value": 76093.8
+},
+"Scope 3 Emissions": {
+"amb": false,
+"concept": "TotalScope3Emissions",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 494721.0,
+"unit": "tCO2e",
+"value": 523810.0
+},
+"Scope 3 Emissions Disclosed": {
+"amb": false,
+"concept": "TotalScope3Emissions",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "flag",
+"value": 1.0
+},
+"Sustainably Sourced Inputs Percentage": {
+"amb": false,
+"concept": "PercentageOfInputsWereSourcedSustainably",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 100.0
+},
+"Top-10 Dealer Sales Concentration": {
+"amb": false,
+"concept": "",
+"context": "",
+"derived": true,
+"note": "needs top-10 dealer sales and total dealer sales",
+"prior": null,
+"unit": "%",
+"value": null
+},
+"Top-10 Trading-House Purchase Concentration": {
+"amb": false,
+"concept": "AmountOfPurchasesFromTopTenTradingHouses / AmountOfTotalPurchasesFromTradingHouses",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 0.0,
+"unit": "%",
+"value": 0.0
+},
+"Total Employees": {
+"amb": false,
+"concept": "NumberOfEmployeesOrWorkersIncludingDifferentlyAbled",
+"context": "D_Gender_PermanentEmployees_TableA",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "count",
+"value": 607979.0
+},
+"Total Energy Consumption": {
+"amb": false,
+"concept": "TotalEnergyConsumedFromRenewableAndNonRenewableSources",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 474.7730486111111,
+"unit": "GWh",
+"value": 539.1463144444444
+},
+"Total Waste Generated": {
+"amb": false,
+"concept": "TotalWasteGenerated",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 6716.2,
+"unit": "tonnes",
+"value": 9983.0
+},
+"Total Water Consumption": {
+"amb": false,
+"concept": "TotalVolumeOfWaterConsumption",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 2467342.0,
+"unit": "KL",
+"value": 2871784.0
+},
+"Total Water Withdrawal": {
+"amb": false,
+"concept": "TotalVolumeOfWaterWithdrawal",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": 2946578.0,
+"unit": "KL",
+"value": 3488269.0
+},
+"Untreated Water Discharge Percentage": {
+"amb": false,
+"concept": "WaterDischargeTo*",
+"context": "DCYMain",
+"derived": true,
+"note": "no water discharged (zero-liquid-discharge)",
+"prior": 0.0,
+"unit": "%",
+"value": 0.0
+},
+"Value Chain Safety Assessment": {
+"amb": false,
+"concept": "PercentageOfHealthAndSafetyPracticesOfValueChainPartnersP3",
+"context": "DCYMain",
+"derived": false,
+"note": "",
+"prior": null,
+"unit": "%",
+"value": 23.799999999999997
+},
+"Waste Intensity per INR crore": {
+"amb": false,
+"concept": "TotalWasteGenerated / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 0.027880428239923948,
+"unit": "tonnes/INR crore",
+"value": 0.03909934044586486
+},
+"Waste Recovered Percentage": {
+"amb": false,
+"concept": "TotalWasteRecovered / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 59.54706530478545,
+"unit": "%",
+"value": 58.847039967945506
+},
+"Waste Recycled or Reused Percentage": {
+"amb": false,
+"concept": "WasteRecoveredThroughRecycled + WasteRecoveredThroughReUsed / TotalWasteGenerated",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 59.54706530478545,
+"unit": "%",
+"value": 58.847039967945506
+},
+"Water Intensity": {
+"amb": false,
+"concept": "TotalVolumeOfWaterConsumption / permanent employees",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": null,
+"unit": "KL/employee",
+"value": 4.72349209429931
+},
+"Water Intensity per INR crore": {
+"amb": false,
+"concept": "TotalVolumeOfWaterConsumption / RevenueFromOperations",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 10.242481101567916,
+"unit": "KL/INR crore",
+"value": 11.247606962134386
+},
+"Women's Share of Wages": {
+"amb": false,
+"concept": "GrossWagesPaidToFemale / TotalWagesPaid",
+"context": "DCYMain",
+"derived": true,
+"note": "",
+"prior": 24.925705974510816,
+"unit": "%",
+"value": 24.805430721409643
+},
+"Work-related Fatalities": {
+"amb": false,
+"concept": "NumberOfFatalities",
+"context": "D_Employees+D_Workers",
+"derived": true,
+"note": "",
+"prior": 1.0,
+"unit": "count",
+"value": 0.0
+}
+}
+}

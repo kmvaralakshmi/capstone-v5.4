@@ -84,6 +84,26 @@ def revenue_scale_candidates(revenue_inr: float, employees: float) -> List[float
     return [s for s in (1.0, 1e3, 1e5, 1e6, 1e7, 1e9) if revenue_plausible(revenue_inr * s, employees)]
 
 
+def printed_intensity_agrees(numerator: Optional[float], denominator: Optional[float], printed_text: Optional[str]) -> Optional[bool]:
+    """Does numerator / denominator reproduce an intensity the filer printed (to its printed precision)?
+
+    True / False when the printed figure is informative; None when it is not (missing, zero, or so coarsely rounded that
+    one unit of its last decimal is half of the value or more). Used to tell apart revenue scales that are
+    each plausible on their own: the filer's own ratio fixes the order of magnitude of the denominator."""
+    try:
+        txt = (printed_text or "").strip().replace(",", "")
+        printed = float(txt)
+    except ValueError:
+        return None
+    if not numerator or not denominator or printed <= 0:
+        return None
+    decimals = len(txt.split(".")[1]) if "." in txt else 0
+    ulp = 10.0 ** -decimals
+    if ulp / printed >= 0.5:
+        return None
+    return abs(numerator / denominator - printed) <= ulp
+
+
 def intensity_scale_candidates(metric: str, evaluate) -> List[float]:
     """`evaluate(scale)` returns the intensity for a candidate scale. Plausible scales are returned
     ordered by closeness to 1 (smallest correction first)."""

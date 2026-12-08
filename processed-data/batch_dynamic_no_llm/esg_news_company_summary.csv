@@ -1,0 +1,47 @@
+Company_Code,Articles,Raw_Sentiment,Shrunk_Sentiment,Sentiment_Reliability,Positive_Share,Negative_Share,News_Sentiment_Score_10,General_Articles,General_Sentiment_Shrunk,Environmental_Events,Social_Events,Governance_Events,Negative_Events,Corpus_Source
+TCS,1,0.0,0.0,0.167,0.0,0.0,5.0,14,-0.0866,0.0,0.0,0.0,0.0,GDELT(cache) + Google News RSS(cache)
+INFY,0,,,0.0,,,,16,0.079,,,,,
+WIPRO,4,0.1463,0.065,0.444,0.75,0.25,5.33,21,0.0648,0.0,0.0,2.0,1.0,GDELT(cache) + Google News RSS(cache)
+HCLTECH,1,-0.4588,-0.0765,0.167,0.0,1.0,4.62,11,0.0429,0.0,0.0,1.0,1.0,GDELT(cache) + Google News RSS(cache)
+TECHM,0,,,0.0,,,,20,0.0128,,,,,
+LTIM,0,,,0.0,,,,2,0.0,,,,,
+MPHASIS,2,0.2722,0.0778,0.286,1.0,0.0,5.39,12,0.0986,2.0,0.0,0.0,0.0,GDELT(cache) + Google News RSS(cache)
+PERSISTENT,1,-0.7506,-0.1251,0.167,0.0,1.0,4.37,28,0.0886,0.0,1.0,0.0,1.0,GDELT(cache) + Google News RSS(cache)
+COFORGE,5,0.0247,0.0123,0.5,0.4,0.2,5.06,28,0.0504,0.0,1.0,4.0,1.0,GDELT(cache) + Google News RSS(cache)
+LTTS,0,,,0.0,,,,20,0.1559,,,,,
+TATAELXSI,0,,,0.0,,,,18,0.0782,,,,,
+OFSS,1,-0.4588,-0.0765,0.167,0.0,1.0,4.62,17,0.0972,0.0,0.0,1.0,1.0,GDELT(cache) + Google News RSS(cache)
+KPITTECH,1,0.0,0.0,0.167,0.0,0.0,5.0,10,0.0607,1.0,0.0,0.0,0.0,GDELT(cache) + Google News RSS(cache)
+CYIENT,0,,,0.0,,,,26,0.1144,,,,,
+BSOFT,1,0.34,0.0567,0.167,1.0,0.0,5.28,10,0.1231,0.0,0.0,0.0,0.0,GDELT(cache) + Google News RSS(cache)
+ZENSARTECH,0,,,0.0,,,,3,0.0032,,,,,
+TATATECH,6,0.1373,0.0749,0.545,0.5,0.167,5.37,72,0.1179,0.0,0.0,3.0,1.0,GDELT(cache) + Google News RSS(cache)
+HAPPSTMNDS,0,,,0.0,,,,17,0.5403,,,,,
+SONATSOFTW,0,,,0.0,,,,6,0.1391,,,,,
+NEWGEN,0,,,0.0,,,,6,0.1809,,,,,
+TANLA,0,,,0.0,,,,3,0.037,,,,,
+INTELLECT,0,,,0.0,,,,14,0.4099,,,,,
+ROUTE,1,-0.6369,-0.1061,0.167,0.0,1.0,4.47,4,-0.1428,0.0,0.0,1.0,1.0,GDELT(cache) + Google News RSS(cache)
+RATEGAIN,0,,,0.0,,,,2,0.0236,,,,,
+ECLERX,2,-0.125,-0.0357,0.286,0.0,0.5,4.82,8,0.1138,0.0,0.0,2.0,1.0,GDELT(cache) + Google News RSS(cache)
+DATAMATICS,0,,,0.0,,,,3,0.098,,,,,
+MASTEK,1,-0.4588,-0.0765,0.167,0.0,1.0,4.62,7,-0.0099,0.0,0.0,1.0,1.0,GDELT(cache) + Google News RSS(cache)
+SONACOMS,0,,,0.0,,,,11,0.1674,,,,,
+HGS,0,,,0.0,,,,2,0.1718,,,,,
+NIITLTD,2,0.0,0.0,0.286,0.0,0.0,5.0,9,0.0504,0.0,0.0,0.0,0.0,GDELT(cache) + Google News RSS(cache)
+AFFLE,0,,,0.0,,,,2,0.0323,,,,,
+MPSLTD,38,-0.1204,-0.1064,0.884,0.289,0.447,4.47,61,-0.1728,20.0,2.0,15.0,17.0,GDELT(cache) + Google News RSS(cache)
+SUBEXLTD,0,,,0.0,,,,8,0.0922,,,,,
+SIS,0,,,0.0,,,,0,,,,,,
+ZOMATO,4,0.3342,0.1485,0.444,0.75,0.25,5.74,34,0.0269,2.0,1.0,0.0,1.0,GDELT(cache) + Google News RSS(cache)
+PAYTM,0,,,0.0,,,,13,0.034,,,,,
+POLICYBZR,0,,,0.0,,,,21,0.048,,,,,
+DELHIVERY,2,0.4154,0.1187,0.286,0.5,0.0,5.59,15,0.1198,0.0,0.0,1.0,0.0,GDELT(cache) + Google News RSS(cache)
+NAZARA,0,,,0.0,,,,9,0.1283,,,,,
+TATACOMM,2,0.2611,0.0746,0.286,0.5,0.0,5.37,17,0.141,0.0,0.0,1.0,0.0,GDELT(cache) + Google News RSS(cache)
+INDUSTOWER,2,0.524,0.1497,0.286,1.0,0.0,5.75,18,0.1453,1.0,1.0,0.0,0.0,GDELT(cache) + Google News RSS(cache)
+BHARTIARTL,9,-0.3951,-0.254,0.643,0.111,0.778,3.73,21,-0.1319,0.0,0.0,6.0,7.0,GDELT(cache) + Google News RSS(cache)
+TEJASNET,0,,,0.0,,,,6,0.0258,,,,,
+REDINGTON,0,,,0.0,,,,9,0.1211,,,,,
+MAZDOCK,1,0.0258,0.0043,0.167,0.0,0.0,5.02,35,0.0755,0.0,0.0,0.0,0.0,GDELT(cache) + Google News RSS(cache)
+TITAN,0,,,0.0,,,,14,0.1292,,,,,

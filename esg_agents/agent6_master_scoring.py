@@ -251,6 +251,12 @@ class MasterScoringAgent(BaseAgent):
         pd.DataFrame(mrows).to_csv(PROCESSED / "esg_metric_scores.csv", index=False)
         pd.DataFrame(dq).to_csv(PROCESSED / OUTPUT_FILES["data_quality"], index=False)
         pd.DataFrame(cv).to_csv(PROCESSED / OUTPUT_FILES["cross_validation"], index=False)
+        try:                                                  # per-year scores + 3-year weighted master (separate files; never affects the above)
+            from . import multi_year
+            headline = {c: (None if r["gate"] == "Insufficient" else r["live"]["master"]) for c, r in self.memory["results"].items()}
+            multi_year.write_year_scores(PROCESSED, self.anchors, TARGET_FY, headline)
+        except Exception as exc:
+            self.add_finding("multi_year_scores", "low", f"per-year scores not written: {type(exc).__name__}: {exc}")
         self.memory["finalized"] = True
         self.artifacts.append(OUTPUT_FILES["master_scores"])
         gates = df["Quality_Gate_Status"].value_counts().to_dict() if not df.empty else {}

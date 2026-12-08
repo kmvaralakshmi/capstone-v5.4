@@ -1,0 +1,161 @@
+{
+  "generated": "2026-12-08T13:05:57+00:00",
+  "run_mode": "dynamic",
+  "company": "TCS",
+  "company_key": "TCS",
+  "scope": "single",
+  "profiles": [
+    "dynamic_llm",
+    "dynamic_no_llm"
+  ],
+  "labels": {
+    "a": "Dynamic with LLM",
+    "b": "Dynamic without LLM"
+  },
+  "runs": {
+    "llm": "TCS_20261208_181650",
+    "no_llm": "TCS_20261208_183530"
+  },
+  "timing": {
+    "total_a": 285.4823,
+    "total_b": 3.5211,
+    "delta_seconds": 281.9612,
+    "delta_pct": 8007.76,
+    "llm_seconds": 280.9693
+  },
+  "llm_calls": 21,
+  "peak_memory_mb": {
+    "a": 107.96,
+    "b": 123.85
+  },
+  "agents": {
+    "agent0": {
+      "a": 8.7249,
+      "b": 0.3506,
+      "delta_seconds": 8.3743,
+      "delta_pct": 2388.56
+    },
+    "agent1": {
+      "a": 3.0204,
+      "b": 2.3257,
+      "delta_seconds": 0.6947,
+      "delta_pct": 29.87
+    },
+    "agent2": {
+      "a": 2.9253,
+      "b": 2.1583,
+      "delta_seconds": 0.767,
+      "delta_pct": 35.54
+    },
+    "agent3": {
+      "a": 14.2612,
+      "b": 0.9108,
+      "delta_seconds": 13.3504,
+      "delta_pct": 1465.79
+    },
+    "agent4": {
+      "a": 0.8064,
+      "b": 0.9973,
+      "delta_seconds": -0.1909,
+      "delta_pct": -19.14
+    },
+    "agent5": {
+      "a": 210.0712,
+      "b": 0.1714,
+      "delta_seconds": 209.8998,
+      "delta_pct": 122461.96
+    },
+    "agent6": {
+      "a": 0.5867,
+      "b": 0.1128,
+      "delta_seconds": 0.4739,
+      "delta_pct": 420.12
+    },
+    "agent7": {
+      "a": 42.6008,
+      "b": 0.0681,
+      "delta_seconds": 42.5327,
+      "delta_pct": 62456.24
+    }
+  },
+  "confidence": {
+    "agent1": {
+      "a": 0.9221,
+      "b": 0.9221,
+      "delta": 0.0
+    },
+    "agent2": {
+      "a": 0.775,
+      "b": 0.775,
+      "delta": 0.0
+    },
+    "agent3": {
+      "a": 0.167,
+      "b": 0.167,
+      "delta": 0.0
+    },
+    "agent4": {
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0
+    },
+    "agent5": {
+      "a": 0.6222,
+      "b": 0.6,
+      "delta": 0.0222
+    },
+    "agent6": {
+      "a": 0.922,
+      "b": 0.922,
+      "delta": 0.0
+    }
+  },
+  "scores": {
+    "master": {
+      "a": 72.52,
+      "b": 72.27,
+      "delta": 0.25
+    },
+    "base": {
+      "a": 75.55,
+      "b": 75.55,
+      "delta": 0.0
+    },
+    "environmental": {
+      "a": 74.1,
+      "b": 74.1,
+      "delta": 0.0
+    },
+    "social": {
+      "a": 63.44,
+      "b": 63.44,
+      "delta": 0.0
+    },
+    "governance": {
+      "a": 88.72,
+      "b": 88.72,
+      "delta": 0.0
+    },
+    "trust_10": {
+      "a": 6.62,
+      "b": 6.62,
+      "delta": 0.0
+    },
+    "evidence_confidence": {
+      "a": 0.922,
+      "b": 0.922,
+      "delta": 0.0
+    },
+    "metric_coverage": {
+      "a": 1.0,
+      "b": 1.0,
+      "delta": 0.0
+    },
+    "inconsistency_risk": {
+      "a": 3.375,
+      "b": 3.375,
+      "delta": 0.0
+    }
+  },
+  "per_company": null
+}

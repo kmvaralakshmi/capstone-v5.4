@@ -11,6 +11,7 @@ BRSR Core attribute (SEBI circular of 12-Jul-2023) is recorded per KPI so the da
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from .xbrl import Fact, XbrlFiling, truthy
@@ -21,6 +22,9 @@ _ATTR_CIRC, _ATTR_WELL = "Embracing circularity", "Employee well-being and safet
 _ATTR_GENDER, _ATTR_INCL = "Gender diversity", "Inclusive development"
 _ATTR_FAIR, _ATTR_OPEN = "Fairness to customers and suppliers", "Open-ness of business"
 _ATTR_GOV = "Governance and ethics"
+
+
+_LEGACY_FAMILY = ("energy", "water", "waste")      # index of _tables(): kWh / KL / tonne conversion tables
 
 
 def _c(ctx: str, py: bool) -> str:
@@ -61,7 +65,7 @@ def _converted(filing: XbrlFiling, concept: str, table_idx: int, ctx: str = "DCY
     f = filing.get(concept, _c(ctx, py))
     if f is None or f.value is None:
         return None
-    key = tabs[3](filing, f)
+    key = tabs[3](filing, f, _LEGACY_FAMILY[table_idx])     # family only matters for original-taxonomy "pure" facts
     table = tabs[table_idx]
     return f.value * table[key] if key in table else None
 
@@ -116,23 +120,41 @@ def renewable_electricity(filing, sc, py=False):
                 inputs=["TotalElectricityConsumptionFromRenewableSources", "TotalElectricityConsumptionFromNonRenewableSources"])
 
 
+def _discharge_facts(filing: XbrlFiling, ctx: str):
+    """(untreated facts, treated facts, legacy?) of the water discharged in `ctx`.
+
+    Current taxonomy: unchanged - every WaterDischargeTo* fact, split on the exact suffixes WithOutTreatment / WithTreatment.
+    Original taxonomy (FY2022-23): the third-party destination is named WaterDischargeBySentToThirdParties* and 'Without'
+    is written 'WithoutTreatment', so both spellings and both prefixes are read; the parts must add up to the filing's own
+    TotalWaterDischargedInKilolitres or the breakdown is rejected (a partial discharge table is never scored)."""
+    facts = [f for f in filing.find_prefix("WaterDischargeTo", "^" + ctx + "$") if f.value is not None]
+    if not filing.is_legacy_taxonomy:
+        return ([f for f in facts if f.concept.endswith("WithOutTreatment")],
+                [f for f in facts if f.concept.endswith("WithTreatment")], False)
+    facts += [f for f in filing.find_prefix("WaterDischargeBy", "^" + ctx + "$") if f.value is not None]
+    low = [(f, f.concept.lower()) for f in facts]
+    return ([f for f, c in low if c.endswith("withouttreatment")], [f for f, c in low if c.endswith("withtreatment")], True)
+
+
 def untreated_discharge(filing, sc, py=False):
     ctx = _c("DCYMain", py)
-    facts = [f for f in filing.find_prefix("WaterDischargeTo", "^" + ctx + "$") if f.value is not None]
-    without = [f for f in facts if f.concept.endswith("WithOutTreatment")]
-    treated = [f for f in facts if f.concept.endswith("WithTreatment")]
+    without, treated, legacy = _discharge_facts(filing, ctx)
     if not (without or treated):
         return _none("water discharge by destination not reported")
     tabs = _tables()
 
     def kl(f):
-        k = tabs[3](filing, f)
+        k = tabs[3](filing, f, "water")
         return f.value * tabs[1][k] if k in tabs[1] else None
     wo = [kl(f) for f in without]
     wt = [kl(f) for f in treated]
     if any(x is None for x in wo + wt):
         return _none("unrecognised unit on a water-discharge fact")
     total = sum(wo) + sum(wt)
+    if legacy:
+        declared = _converted(filing, "TotalWaterDischargedInKilolitres", 1, py=py)
+        if declared is not None and abs(total - declared) > 0.005 * max(declared, 1.0):
+            return _none(f"discharge breakdown ({total:g}) does not add up to the reported total ({declared:g})")
     if total <= 0:
         return _res(0.0, "WaterDischargeTo*", ctx, note="no water discharged (zero-liquid-discharge)", inputs=["WaterDischargeTo*"])
     return _res(sum(wo) / total * 100.0, "WaterDischargeTo*WithOutTreatment / total discharge", ctx, inputs=["WaterDischargeTo*"])
@@ -155,17 +177,34 @@ landfill_share = _waste_share(["WasteDisposedByLandfilling"])
 recycled_reused_share = _waste_share(["WasteRecoveredThroughRecycled", "WasteRecoveredThroughReUsed"])
 
 
+_TCO2E_TEXT = re.compile(r"(?:tonnes?|tons?)\s+of\s*co\s*2|\bt\s*co\s*2\s*e?\b", re.I)
+
+
+def _scope3(filing: XbrlFiling, py: bool = False) -> Optional[float]:
+    """Total Scope 3 emissions (tCO2e) or None.
+
+    Current taxonomy: the numeric fact, as before. Original taxonomy: TotalScope3Emissions is written WITHOUT a unitRef, so it
+    is not a numeric fact to the parser. Its number is accepted only when the filer's own sibling fact
+    UnitOfTotalScope3Emissions says tonnes of CO2 equivalent (that declaration covers both reporting columns)."""
+    v = _val(filing, "TotalScope3Emissions", py=py)
+    if v is not None or not filing.is_legacy_taxonomy:
+        return v
+    n = filing.unitless_number("TotalScope3Emissions", _c("DCYMain", py))
+    unit = filing.text_fact("UnitOfTotalScope3Emissions", "DCYMain")
+    return n if (n is not None and unit and _TCO2E_TEXT.search(unit)) else None
+
+
 def scope3_disclosed(filing, sc, py=False):
     if py:
         return _none("")
-    v = _val(filing, "TotalScope3Emissions")
+    v = _scope3(filing)
     return _res(1.0 if (v is not None and v > 0) else 0.0, "TotalScope3Emissions", "DCYMain",
                 raw="" if v is None else str(v), derived=False,
                 note="" if v else "Scope 3 emissions not disclosed (voluntary in BRSR)")
 
 
 def scope3_value(filing, sc, py=False):
-    v = _val(filing, "TotalScope3Emissions", py=py)
+    v = _scope3(filing, py)
     return _res(v, "TotalScope3Emissions", "DCYMain", derived=False, note="" if v is not None else "Scope 3 not disclosed")
 
 

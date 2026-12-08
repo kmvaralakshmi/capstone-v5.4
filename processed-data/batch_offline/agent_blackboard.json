@@ -1,75 +1,7 @@
 [
   {
     "id": 1,
-    "time": "2026-12-06T03:15:41+00:00",
-    "from": "agent4",
-    "to": "all",
-    "topic": "market_coverage",
-    "severity": "warning",
-    "payload": {
-      "companies_without_prices": [
-        "LTIM",
-        "MPHASIS",
-        "PERSISTENT",
-        "COFORGE",
-        "LTTS",
-        "TATAELXSI",
-        "OFSS",
-        "KPITTECH",
-        "CYIENT",
-        "BSOFT",
-        "ZENSARTECH",
-        "TATATECH",
-        "HAPPSTMNDS",
-        "SONATSOFTW",
-        "NEWGEN",
-        "TANLA",
-        "INTELLECT",
-        "ROUTE",
-        "RATEGAIN",
-        "ECLERX",
-        "DATAMATICS",
-        "MASTEK",
-        "SONACOMS",
-        "HGS",
-        "NIITLTD",
-        "AFFLE",
-        "MPSLTD",
-        "SUBEXLTD",
-        "SIS",
-        "ZOMATO",
-        "PAYTM",
-        "POLICYBZR",
-        "DELHIVERY",
-        "NAZARA",
-        "TATACOMM",
-        "INDUSTOWER",
-        "TEJASNET",
-        "REDINGTON",
-        "MAZDOCK"
-      ],
-      "covered": 7,
-      "dynamic": false
-    }
-  },
-  {
-    "id": 2,
-    "time": "2026-12-06T03:15:58+00:00",
-    "from": "agent2",
-    "to": "all",
-    "topic": "environmental_coverage",
-    "severity": "info",
-    "payload": {
-      "companies_without_aqi": [],
-      "companies_using_proxy_cities": [
-        "WIPRO"
-      ],
-      "unresolved_cities": []
-    }
-  },
-  {
-    "id": 3,
-    "time": "2026-12-06T03:19:09+00:00",
+    "time": "2026-12-08T11:07:00+00:00",
     "from": "agent3",
     "to": "all",
     "topic": "news_coverage",
@@ -127,19 +59,93 @@
     }
   },
   {
+    "id": 2,
+    "time": "2026-12-08T11:07:01+00:00",
+    "from": "agent4",
+    "to": "all",
+    "topic": "market_coverage",
+    "severity": "warning",
+    "payload": {
+      "companies_without_prices": [
+        "LTIM",
+        "MPHASIS",
+        "PERSISTENT",
+        "COFORGE",
+        "LTTS",
+        "TATAELXSI",
+        "OFSS",
+        "KPITTECH",
+        "CYIENT",
+        "BSOFT",
+        "ZENSARTECH",
+        "TATATECH",
+        "HAPPSTMNDS",
+        "SONATSOFTW",
+        "NEWGEN",
+        "TANLA",
+        "INTELLECT",
+        "ROUTE",
+        "RATEGAIN",
+        "ECLERX",
+        "DATAMATICS",
+        "MASTEK",
+        "SONACOMS",
+        "HGS",
+        "NIITLTD",
+        "AFFLE",
+        "MPSLTD",
+        "SUBEXLTD",
+        "SIS",
+        "ZOMATO",
+        "PAYTM",
+        "POLICYBZR",
+        "DELHIVERY",
+        "NAZARA",
+        "TATACOMM",
+        "INDUSTOWER",
+        "TEJASNET",
+        "REDINGTON",
+        "MAZDOCK"
+      ],
+      "covered": 7,
+      "dynamic": false
+    }
+  },
+  {
+    "id": 3,
+    "time": "2026-12-08T11:07:16+00:00",
+    "from": "agent2",
+    "to": "all",
+    "topic": "environmental_coverage",
+    "severity": "info",
+    "payload": {
+      "companies_without_aqi": [],
+      "companies_using_proxy_cities": [
+        "WIPRO"
+      ],
+      "unresolved_cities": []
+    }
+  },
+  {
     "id": 4,
-    "time": "2026-12-06T03:23:00+00:00",
+    "time": "2026-12-08T11:08:07+00:00",
     "from": "agent1",
     "to": "all",
     "topic": "brsr_coverage",
     "severity": "info",
     "payload": {
       "companies": 46,
-      "mean_scored_metrics_per_company": 49.11,
+      "mean_scored_metrics_per_company": 49.15,
       "companies_below_6_scored_metrics": [],
-      "repairs": 8,
+      "repairs": 7,
       "pdf_corroborated_values": 186,
-      "pdf_mismatches": 4
+      "pdf_mismatches": 4,
+      "history_rows": 8091,
+      "history_values_per_year": {
+        "2022-23": 2089,
+        "2023-24": 2782,
+        "2024-25": 3220
+      }
     }
   }
 ]

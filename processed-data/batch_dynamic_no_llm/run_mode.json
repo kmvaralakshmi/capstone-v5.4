@@ -1,0 +1,20 @@
+{
+  "mode": "dynamic",
+  "profile": "dynamic_no_llm",
+  "fingerprint": "4755a25dffa80c74dfb1a75a077f0fa70c3a873bfc4e9ee39e0783aa4ee878c2",
+  "removed_duplicate_runs": [],
+  "live_data": true,
+  "llm_requested": false,
+  "llm_available": false,
+  "llm_used": false,
+  "llm": "none (deterministic policies)",
+  "started": "2026-12-08T16:45:28",
+  "finished": "2026-12-08T16:47:33",
+  "kind": "batch",
+  "query": null,
+  "companies": null,
+  "status": "completed",
+  "statistics_status": "written",
+  "statistics_path": "processed-data/statistics/dynamic_no_llm/20261208_164540",
+  "statistics_error": null
+}

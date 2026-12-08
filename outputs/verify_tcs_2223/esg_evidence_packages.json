@@ -1,0 +1,729 @@
+{
+ "TCS": {
+  "company": "Tata Consultancy Services",
+  "code": "TCS",
+  "scale": "0-100",
+  "scores": {
+   "id": "S1",
+   "master": 75.55,
+   "environmental": 74.1,
+   "social": 63.44,
+   "governance": 88.72,
+   "risk_level": "Low",
+   "evidence_quality": "Pass",
+   "usable_scored_metrics": 52,
+   "rank": null,
+   "total_scored_metrics": 52,
+   "base_brsr_score": 75.55,
+   "live_adjustment": null,
+   "live_signals_used": "nan",
+   "live_weight_pct": null
+  },
+  "metrics": [
+   {
+    "id": "M1",
+    "metric": "Renewable Energy Percentage",
+    "value": 79.222,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M2",
+    "metric": "Scope 3 Emissions Disclosed",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M3",
+    "metric": "Renewable Electricity Percentage",
+    "value": 84.709,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M4",
+    "metric": "Untreated Water Discharge Percentage",
+    "value": 0.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M5",
+    "metric": "Environmental Data Assurance Coverage",
+    "value": 100.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M6",
+    "metric": "Environmental Law Compliance",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M7",
+    "metric": "Board and KMP Disciplinary Actions",
+    "value": 0.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M8",
+    "metric": "Board and KMP Conflict of Interest Complaints",
+    "value": 0.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M9",
+    "metric": "Equal Opportunity Policy",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M10",
+    "metric": "Anti-Corruption Policy",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M11",
+    "metric": "Board Sustainability Committee",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M12",
+    "metric": "KMP Ethics Awareness Coverage",
+    "value": 100.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M13",
+    "metric": "Conflict-of-Interest Process",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M14",
+    "metric": "Board Ethics Awareness Coverage",
+    "value": 100.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M15",
+    "metric": "BRSR Core Assurance",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M16",
+    "metric": "Board-Approved Policy Coverage",
+    "value": 100.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M17",
+    "metric": "Cybersecurity and Data Privacy Policy",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M18",
+    "metric": "Health and Safety Assessment Coverage",
+    "value": 100.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M19",
+    "metric": "Accessible Premises",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M20",
+    "metric": "Work-related Fatalities",
+    "value": 0.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M21",
+    "metric": "Occupational Health and Safety System",
+    "value": 1.0,
+    "score_0_100": 100.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M22",
+    "metric": "Maternity Benefits Coverage",
+    "value": 99.84,
+    "score_0_100": 99.84,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M23",
+    "metric": "Accident Insurance Coverage",
+    "value": 99.721,
+    "score_0_100": 99.72,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M24",
+    "metric": "Health Insurance Coverage",
+    "value": 98.089,
+    "score_0_100": 98.08999999999999,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M25",
+    "metric": "Employee Ethics Awareness Coverage",
+    "value": 98.0,
+    "score_0_100": 98.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M26",
+    "metric": "Lost Time Injury Frequency Rate",
+    "value": 0.025,
+    "score_0_100": 97.5,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M27",
+    "metric": "Related-Party Sales Percentage",
+    "value": 2.871,
+    "score_0_100": 97.46000000000001,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M28",
+    "metric": "Human Rights Training Coverage",
+    "value": 96.3,
+    "score_0_100": 96.30000000000001,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M29",
+    "metric": "Recordable Injuries per 1000 Employees",
+    "value": 0.087,
+    "score_0_100": 93.45,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M30",
+    "metric": "Hazardous Waste Percentage",
+    "value": 3.921,
+    "score_0_100": 91.73,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M31",
+    "metric": "Employee Turnover Rate",
+    "value": 13.3,
+    "score_0_100": 89.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M32",
+    "metric": "Female Employees Percentage",
+    "value": 35.205,
+    "score_0_100": 88.01,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M33",
+    "metric": "Plastic and E-waste Percentage",
+    "value": 10.046,
+    "score_0_100": 85.77,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M34",
+    "metric": "GHG Intensity",
+    "value": 0.298,
+    "score_0_100": 85.63000000000001,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M35",
+    "metric": "Women's Share of Wages",
+    "value": 24.805,
+    "score_0_100": 80.76,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M36",
+    "metric": "Water Intensity",
+    "value": 4.5,
+    "score_0_100": 79.27,
+    "source": "MANUAL_PDF",
+    "page": null
+   },
+   {
+    "id": "M37",
+    "metric": "Related-Party Purchases Percentage",
+    "value": 19.494,
+    "score_0_100": 75.84,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M38",
+    "metric": "Female Directors Percentage",
+    "value": 25.0,
+    "score_0_100": 75.75999999999999,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M39",
+    "metric": "Energy Intensity",
+    "value": 846.611,
+    "score_0_100": 75.3,
+    "source": "MANUAL_PDF",
+    "page": null
+   },
+   {
+    "id": "M40",
+    "metric": "Waste Recovered Percentage",
+    "value": 58.847,
+    "score_0_100": 73.56,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M41",
+    "metric": "Landfill Disposal Percentage",
+    "value": 24.863,
+    "score_0_100": 61.09,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M42",
+    "metric": "Waste Recycled or Reused Percentage",
+    "value": 58.847,
+    "score_0_100": 59.080000000000005,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M43",
+    "metric": "Customer Data Breaches",
+    "value": 1.0,
+    "score_0_100": 50.0,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M44",
+    "metric": "Waste Intensity per INR crore",
+    "value": 0.039,
+    "score_0_100": 47.29,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M45",
+    "metric": "Local District Sourcing",
+    "value": 46.6,
+    "score_0_100": 46.74,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M46",
+    "metric": "Energy Intensity per INR crore",
+    "value": 2111.616,
+    "score_0_100": 41.28,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M47",
+    "metric": "Water Intensity per INR crore",
+    "value": 11.248,
+    "score_0_100": 27.75,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M48",
+    "metric": "Gender Pay Ratio",
+    "value": 0.635,
+    "score_0_100": 26.95,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M49",
+    "metric": "Paternity Benefits Coverage",
+    "value": 23.19,
+    "score_0_100": 23.189999999999998,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M50",
+    "metric": "MSME and Small Producer Sourcing",
+    "value": 7.8,
+    "score_0_100": 22.41,
+    "source": "XBRL_EXACT",
+    "page": null
+   },
+   {
+    "id": "M51",
+    "metric": "Differently Abled Employees Percentage",
+    "value": 0.167,
+    "score_0_100": 8.35,
+    "source": "XBRL_DERIVED",
+    "page": null
+   },
+   {
+    "id": "M52",
+    "metric": "Non-metro Wages Percentage",
+    "value": 4.921,
+    "score_0_100": 5.590000000000001,
+    "source": "XBRL_DERIVED",
+    "page": null
+   }
+  ],
+  "trends": [
+   {
+    "id": "T1",
+    "metric": "Renewable Energy Percentage",
+    "change": 6.930317322760169,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T2",
+    "metric": "Energy Intensity",
+    "change": 12.249558043606367,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T3",
+    "metric": "GHG Intensity",
+    "change": -24.95850117532425,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T4",
+    "metric": "Water Intensity",
+    "change": 15.384615384615389,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T5",
+    "metric": "Waste Recovered Percentage",
+    "change": -1.175583268893162,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T6",
+    "metric": "Total Energy Consumption",
+    "change": 13.5587447563945,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T7",
+    "metric": "Scope 1 and 2 Emissions",
+    "change": -20.463045227916503,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T8",
+    "metric": "Total Water Consumption",
+    "change": 16.39180948567325,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T9",
+    "metric": "Total Waste Generated",
+    "change": 48.640600339477686,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T10",
+    "metric": "Employee Turnover Rate",
+    "change": 6.400000000000006,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T11",
+    "metric": "Lost Time Injury Frequency Rate",
+    "change": 177.7777777777778,
+    "unit": "%",
+    "direction": "flat"
+   },
+   {
+    "id": "T12",
+    "metric": "Human Rights Training Coverage",
+    "change": -0.7830208118689523,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T13",
+    "metric": "Energy Intensity per INR crore",
+    "change": 7.140365577079074,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T14",
+    "metric": "Water Intensity per INR crore",
+    "change": 9.813304516740624,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T15",
+    "metric": "Waste Intensity per INR crore",
+    "change": 40.23938265724256,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T16",
+    "metric": "Renewable Electricity Percentage",
+    "change": 9.852506388475105,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T17",
+    "metric": "Hazardous Waste Percentage",
+    "change": -10.739080844214818,
+    "unit": "%",
+    "direction": "flat"
+   },
+   {
+    "id": "T18",
+    "metric": "Plastic and E-waste Percentage",
+    "change": 55.17817686571307,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T19",
+    "metric": "Landfill Disposal Percentage",
+    "change": -25.915404812849108,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T20",
+    "metric": "Waste Recycled or Reused Percentage",
+    "change": -1.175583268893162,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T21",
+    "metric": "Scope 3 Emissions",
+    "change": 5.879879770618187,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T22",
+    "metric": "Total Water Withdrawal",
+    "change": 18.38373190867508,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T23",
+    "metric": "Work-related Fatalities",
+    "change": -100.0,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T24",
+    "metric": "Women's Share of Wages",
+    "change": -0.4825349910817672,
+    "unit": "%",
+    "direction": "flat"
+   },
+   {
+    "id": "T25",
+    "metric": "Non-metro Wages Percentage",
+    "change": 3.6104458927292526,
+    "unit": "%",
+    "direction": "flat"
+   },
+   {
+    "id": "T26",
+    "metric": "MSME and Small Producer Sourcing",
+    "change": 30.0,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T27",
+    "metric": "Local District Sourcing",
+    "change": 39.104477611940304,
+    "unit": "%",
+    "direction": "improving"
+   },
+   {
+    "id": "T28",
+    "metric": "Related-Party Purchases Percentage",
+    "change": 277.549305089818,
+    "unit": "%",
+    "direction": "worsening"
+   },
+   {
+    "id": "T29",
+    "metric": "Related-Party Sales Percentage",
+    "change": 16.701078086761253,
+    "unit": "%",
+    "direction": "flat"
+   },
+   {
+    "id": "T30",
+    "metric": "Related-Party Loans Percentage",
+    "change": 23.86931463966585,
+    "unit": "%",
+    "direction": "improving"
+   }
+  ],
+  "news": {
+   "id": "N1",
+   "available": true,
+   "esg_articles": 1,
+   "negative_share_pct": 100.0,
+   "environmental_events": 0,
+   "social_events": 1,
+   "governance_events": 0,
+   "reliability": 0.167,
+   "headlines": [
+    "Infosys targetting everything to be AI-first, hiring to support guidance: CEO Salil Parekh amid TCS layoffs"
+   ]
+  },
+  "market": {
+   "id": "K1",
+   "available": true,
+   "FY_Return_Pct": -7.93,
+   "Return_1Y_Pct": -27.43,
+   "Volatility_Pct": 21.01,
+   "Max_Drawdown_Pct": -23.51,
+   "source": "static price fixture/snapshot"
+  },
+  "air_quality": {
+   "id": "A1",
+   "available": true,
+   "location": "Mumbai",
+   "avg_aqi": 257.0,
+   "category": "Poor",
+   "match": "exact",
+   "note": "context only; not proof of company performance"
+  },
+  "consistency": {
+   "id": "G1",
+   "level": "Moderate",
+   "signals": [
+    "implausible_claims",
+    "claim_contradicted"
+   ],
+   "claims": [
+    {
+     "claim": "Improved Renewable Energy Percentage",
+     "verdict": "consistent",
+     "evidence": "E1 [metric_value] BRSR Renewable Energy Percentage = 79.22 (XBRL_DERIVED, confidence 0.90) || E2 [trend_improved] Renewable Energy Percentage moved from 74.09 to 79.22 (+6.9%), comparable years || E3 "
+    },
+    {
+     "claim": "Improved GHG Intensity",
+     "verdict": "consistent",
+     "evidence": "E1 [metric_value] BRSR GHG Intensity = 0.298 (XBRL_DERIVED, confidence 0.90) || E2 [trend_improved] GHG Intensity moved from 0.3972 to 0.298 (-25.0%), comparable years || E3 [news_none] no relevant ES"
+    },
+    {
+     "claim": "Unacknowledged deterioration in Energy Intensity",
+     "verdict": "potential_inconsistency",
+     "evidence": "E1 [metric_value] BRSR Energy Intensity = 846.6 (MANUAL_PDF, confidence 0.90) || E2 [trend_worsened] Energy Intensity worsened from 754.2 to 846.6 (+12.2%); PDF acknowledgement was not found || E3 [ab"
+    },
+    {
+     "claim": "Unacknowledged deterioration in Water Intensity",
+     "verdict": "potential_inconsistency",
+     "evidence": "E1 [metric_value] BRSR Water Intensity = 4.5 (MANUAL_PDF, confidence 0.90) || E2 [trend_worsened] Water Intensity worsened from 3.9 to 4.5 (+15.4%); PDF acknowledgement was not found || E3 [absolute_o"
+    },
+    {
+     "claim": "Unacknowledged deterioration in Waste Recovered Percentage",
+     "verdict": "potential_inconsistency",
+     "evidence": "E1 [metric_value] BRSR Waste Recovered Percentage = 58.85 (XBRL_DERIVED, confidence 0.90) || E2 [trend_worsened] Waste Recovered Percentage worsened from 59.55 to 58.85 (-1.2%); PDF acknowledgement wa"
+    }
+   ]
+  },
+  "limitations": {
+   "id": "L1",
+   "items": []
+  },
+  "withheld": false,
+  "weak_metrics": [
+   "Non-metro Wages Percentage",
+   "Differently Abled Employees Percentage",
+   "MSME and Small Producer Sourcing"
+  ]
+ }
+}

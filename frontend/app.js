@@ -3,7 +3,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const API = "";
 const PAGES = [
-  ["analyze", "Analyze Company", "🔎"], ["dashboard", "Dashboard", "📊"], ["performance", "ESG Performance", "🌱"],
+  ["analyze", "Analyze Company", "🔎"], ["dashboard", "Dashboard", "📊"], ["performance", "ESG Performance", "🌱"], ["years", "Year-over-Year", "📅"],
   ["market", "Market Analysis", "📈"], ["news", "News Intelligence", "📰"], ["env", "Environmental Risk", "🌫️"],
   ["greenwashing", "Greenwashing Detection", "🕵️"], ["agents", "Agent Activity", "🤖"], ["telemetry", "Run Telemetry", "🧪"],
   ["sources", "Sources & Evidence", "📚"], ["validation", "Validation & Research", "🔬"], ["cohort", "Cohort Ranking", "🏆"]];
@@ -703,6 +703,48 @@ async function pCompare() {
   $("#view").innerHTML = head + body;
   bind();
 }
+async function fetchYears() {
+  const r = S.report;
+  if (!r || !r.run) return null;
+  return get(`/api/years?mode=${S.mode}&run=${encodeURIComponent(r.run)}&company=${encodeURIComponent(r.company)}`);
+}
+async function addYearBadge() {                          // dashboard keeps the latest year as the headline; this is a summary badge only
+  try {
+    const y = await fetchYears(), m = y && y.master;
+    if (!m || m.Master_3Y_Weighted == null) return;
+    const yoy = m.YoY_Change, up = yoy > 0;
+    const html = `<div class="card" style="margin:12px 0"><div class="row" style="gap:18px;align-items:center;flex-wrap:wrap">
+      <div><small class="muted">3-year weighted master score (recency 50/30/20)</small><div class="kpi" style="font-size:28px">${num(m.Master_3Y_Weighted, 1)}</div></div>
+      <div><small class="muted">Year-over-year (${esc(m.Latest_Year || "")} vs ${esc(m.Compared_With || "—")})</small><div class="kpi" style="font-size:22px;color:var(--${yoy == null ? "muted" : up ? "good" : "bad"})">${yoy == null ? "—" : (up ? "▲ +" : "▼ ") + num(yoy, 2)} <small>pts</small></div></div>
+      <div class="muted" style="max-width:420px">Years used: ${esc(m.Years_Used)} · weights ${esc(m.Weights_Used)}${m.Missing_Years ? " · missing: " + esc(m.Missing_Years) : ""}<br>BRSR-metric basis, so it differs from the headline score above (which also includes consistency trust${isDyn() ? " and live signals" : ""}).
+      <a class="lnk" href="#years">Year-over-Year detail</a></div></div></div>`;
+    const hero = document.querySelector("#view .hero");
+    (hero ? (hero.closest(".grid") || hero) : $("#view")).insertAdjacentHTML(hero ? "afterend" : "afterbegin", html);
+  } catch (e) { /* optional */ }
+}
+async function pYears() {
+  const r = S.report; if (!r) return $("#view").innerHTML = need();
+  const y = await fetchYears();
+  if (!y || !(y.year_scores || []).length) return $("#view").innerHTML = `<div class="card empty">No multi-year data for ${esc(r.company)} in this run. Re-run it so Agent 1 writes <code>brsr_history.csv</code>.</div>`;
+  const m = y.master || {}, fys = y.year_scores.map(x => x.Financial_Year);
+  const pct = (a, b) => a == null || b == null || Number(b) === 0 ? "" : ` <small class="muted">(${(100 * (a - b) / Math.abs(b) >= 0 ? "+" : "") + (100 * (a - b) / Math.abs(b)).toFixed(0)}%)</small>`;
+  const sc = v => v == null ? "—" : `${num(v, 1)}${bar(v)}`;
+  const scoreRows = y.year_scores.map(x => `<tr><td><b>${esc(x.Financial_Year)}</b>${x.Year_Index === 0 ? " " + badge("headline year", "good") : ""}</td><td>${x.Status === "available" ? badge("available", "good") : badge(x.Status, "warn")}</td><td class="muted">${esc(x.Basis || x.Note || "")}</td>
+    <td>${sc(x.BRSR_Score)}</td><td>${sc(x.Environmental_Score)}</td><td>${sc(x.Social_Score)}</td><td>${sc(x.Governance_Score)}</td><td>${x.Usable_Metrics ?? 0}</td><td>${esc(x.Quality_Gate || "")}</td></tr>`).join("");
+  const by = {}; y.history.filter(x => x.Metric_Name).forEach(x => (by[x.Metric_Name] = by[x.Metric_Name] || {})[x.Financial_Year] = x);
+  const cell = x => x && x.Metric_Value != null ? `${Number(x.Metric_Value).toPrecision(4)}${/PRIOR/.test(x.Source || "") ? " <small class='muted'>(prior col.)</small>" : ""}` : "—";
+  const metricRows = Object.entries(by).sort().map(([n, v]) => { const a = v[fys[0]], b = v[fys[1]]; const d = a && b && a.Metric_Value != null && b.Metric_Value != null ? a.Metric_Value - b.Metric_Value : null;
+    return `<tr><td>${esc(n)}</td>${fys.map(f => `<td>${cell(v[f])}</td>`).join("")}<td>${d == null ? "—" : (d >= 0 ? "+" : "") + Number(d).toPrecision(3)}${d == null ? "" : pct(a.Metric_Value, b.Metric_Value)}</td></tr>`; }).join("");
+  const invRows = (y.inventory || []).map(x => `<tr><td>${esc(x.Financial_Year)}</td><td>${x.XBRL ? "✓" : "✗"}</td><td>${x.PDF ? "✓" : "✗"}</td><td>${x.Status === "available" ? badge("available", "good") : badge("not available", "warn")}</td></tr>`).join("");
+  $("#view").innerHTML = `<div class="card"><h3>${esc(r.company)} · Year-over-Year <small class="muted">${fys.join(" · ")}</small></h3>
+    <div class="row" style="gap:18px;flex-wrap:wrap"><div><small class="muted">3-year weighted master</small><div class="kpi">${m.Master_3Y_Weighted == null ? "—" : num(m.Master_3Y_Weighted, 1)}</div></div>
+    <div><small class="muted">YoY (${esc(m.Latest_Year || "")} vs ${esc(m.Compared_With || "—")})</small><div class="kpi">${m.YoY_Change == null ? "—" : (m.YoY_Change >= 0 ? "+" : "") + num(m.YoY_Change, 2)}<small> pts</small></div></div>
+    <div class="muted" style="max-width:520px">Weights used: ${esc(m.Weights_Used || "—")}${m.Missing_Years ? "<br>Missing: " + esc(m.Missing_Years) + " (not counted as zero; the other years are re-normalised)" : ""}${m.Comparability_Note ? "<br>⚠ " + esc(m.Comparability_Note) : ""}</div></div></div>
+  <div class="card" style="margin-top:16px"><h3>Scores per financial year <small class="muted">same scoring function for every year; consistency trust and live signals exist for the latest report only, so these are BRSR-metric scores. The Dashboard headline (${num(m.Headline_Master, 1)}) is unchanged.</small></h3>
+    <table><tr><th>Year</th><th>Status</th><th>Basis</th><th>Overall</th><th>Environmental</th><th>Social</th><th>Governance</th><th>Metrics</th><th>Gate</th></tr>${scoreRows}</table></div>
+  <div class="card" style="margin-top:16px"><h3>BRSR metrics by year <small class="muted">Δ = ${esc(fys[0])} minus ${esc(fys[1] || "")}</small></h3><div style="overflow:auto;max-height:560px"><table><tr><th>Metric</th>${fys.map(f => `<th>${esc(f)}</th>`).join("")}<th>Δ</th></tr>${metricRows}</table></div></div>
+  <div class="card" style="margin-top:16px"><h3>Filings on disk</h3><table><tr><th>Year</th><th>XBRL</th><th>PDF</th><th>Status</th></tr>${invRows}</table></div>`;
+}
 async function addHistoryCard() {                       // 3-year BRSR history under ESG Performance (single-company runs)
   const r = S.report;
   if (!r || !r.run) return;
@@ -801,9 +843,9 @@ async function pTelemetryCompare() {
 }
 function render() {
   if (S.section === "comparison") { nav(); return pCompare().catch(e => { $("#view").innerHTML = `<div class="card empty">Error: ${esc(e.message)}</div>`; }); }
-  const f = { analyze: pAnalyze, dashboard: pDashboard, coverage: pCoverage, performance: pPerformance, market: pMarket, news: pNews, env: pEnv, greenwashing: pGreen, agents: pAgents, timing: pTiming, telemetry: pTelemetry, sources: pSources, validation: pValidation, cohort: pCohort }[S.page];
+  const f = { analyze: pAnalyze, dashboard: pDashboard, coverage: pCoverage, performance: pPerformance, years: pYears, market: pMarket, news: pNews, env: pEnv, greenwashing: pGreen, agents: pAgents, timing: pTiming, telemetry: pTelemetry, sources: pSources, validation: pValidation, cohort: pCohort }[S.page];
   Promise.resolve(f()).catch(e => { $("#view").innerHTML = `<div class="card empty">Error: ${esc(e.message)}</div>`; })
-    .finally(() => { $("#view").insertAdjacentHTML("afterbegin", banner()); enhanceTables(); if (S.page === "performance") addHistoryCard(); });
+    .finally(() => { $("#view").insertAdjacentHTML("afterbegin", banner()); enhanceTables(); if (S.page === "performance") addHistoryCard(); if (S.page === "dashboard") addYearBadge(); });
 }
 document.querySelectorAll("#modeSwitch button").forEach(b => b.onclick = () => setMode(b.dataset.m));
 get("/api/health").then(h => { S.health = h; paintMode(); }).catch(() => { });

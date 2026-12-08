@@ -60,7 +60,12 @@ class BRSRExtractionAgent(BaseAgent):
              "When the evidence cannot decide, quarantine the value; do not invent one.",
              "Never score, rank or explain; only extract and audit."]
 
-    def __init__(self, *args, companies: Optional[List[str]] = None, force: bool = False, **kw):
+    def __init__(self, *args, companies: Optional[List[str]] = None, force: bool = False, fy: Optional[str] = None, **kw):
+        # fy: audit an EARLIER financial year with the very same steps. The target year is unchanged (outputs, overrides,
+        # period); an earlier year never writes files and never uses the hand-entered 2024-25 manual overrides.
+        self.fy = filings.fy_label(filings.fy_start(fy)) if fy else TARGET_FY
+        self.is_target = self.fy == TARGET_FY
+        self.period = TARGET_PERIOD if self.is_target else filings.fy_period(self.fy)
         self.target_codes = [c.upper() for c in companies] if companies else list(COMPANIES)
         unknown = [c for c in self.target_codes if c not in COMPANIES]
         if unknown:
@@ -97,14 +102,14 @@ class BRSRExtractionAgent(BaseAgent):
 
     # ----------------------------------------------------------- helpers
     def _xbrl_path(self, code: str) -> Optional[Path]:
-        return filings.xbrl_path(code, TARGET_FY)          # data/companies/<CODE>/<FY>/ first, legacy flat folder as fallback
+        return filings.xbrl_path(code, self.fy)            # data/companies/<CODE>/<FY>/ first, legacy flat folder as fallback
 
     def _pdf_path(self, code: str) -> Optional[Path]:
-        return filings.pdf_path(code, TARGET_FY)
+        return filings.pdf_path(code, self.fy)
 
     def _extract(self, code: str) -> Dict[str, Extracted]:
         ex = extract_all(self._filings[code], self.memory["scales"].get(code, {}))
-        if not MANUAL_OVERRIDES.exists():
+        if not self.is_target or not MANUAL_OVERRIDES.exists():          # manual overrides are 2024-25 values only
             return ex
         overrides = pd.read_csv(MANUAL_OVERRIDES)
         for _, o in overrides[overrides["Company_Code"].astype(str).str.upper() == code].iterrows():
@@ -132,7 +137,7 @@ class BRSRExtractionAgent(BaseAgent):
         scored = self.anchors["scored_metrics"]
         old = self.memory["rows"].get(code, {})
         override_rows = {}
-        if MANUAL_OVERRIDES.exists():
+        if self.is_target and MANUAL_OVERRIDES.exists():
             ov = pd.read_csv(MANUAL_OVERRIDES)
             override_rows = {
                 str(r["Metric_Name"]): r
@@ -147,7 +152,7 @@ class BRSRExtractionAgent(BaseAgent):
             if e.scale_ambiguous and val is not None and code not in self.memory["scales"]:
                 conf = min(conf, 0.8)
             row = {
-                "Company_Code": code, "Company_Name": COMPANIES[code]["full_name"], "Financial_Year": TARGET_FY,
+                "Company_Code": code, "Company_Name": COMPANIES[code]["full_name"], "Financial_Year": self.fy,
                 "Metric_Category": cat, "Metric_Name": name, "Unit": unit, "Metric_Value": val,
                 "Prior_Year_Value": e.prior_value,
                 "Final_Source": ("XBRL_DERIVED" if e.derived else "XBRL_EXACT") if val is not None else "NONE",
@@ -223,12 +228,12 @@ class BRSRExtractionAgent(BaseAgent):
             return {"ok": False, "error": f"XBRL unreadable: {type(exc).__name__}: {exc}"}
         self._filings[code] = filing
         start, end = filing.period()
-        period_ok = (start, end) == TARGET_PERIOD
+        period_ok = (start, end) == self.period
         self.memory["period"][code] = {"start": start, "end": end, "matches_target": period_ok}
         if not period_ok:
             self.memory["status"][code] = "period_mismatch"
             self.add_finding("period_mismatch", "high",
-                             f"{code}: filing period {start}..{end} is not FY{TARGET_FY} {TARGET_PERIOD}; not scored")
+                             f"{code}: filing period {start}..{end} is not FY{self.fy} {self.period}; not scored")
             return {"ok": True, "company": code, "status": "period_mismatch", "period": [start, end]}
         ex = self._extract(code)
         self.memory["rows"][code] = self._build_rows(code, ex)
@@ -248,6 +253,8 @@ class BRSRExtractionAgent(BaseAgent):
         for metric, concept in (("Total Energy Consumption", "TotalEnergyConsumedFromRenewableAndNonRenewableSources"),
                                 ("Total Water Consumption", "TotalVolumeOfWaterConsumption"),
                                 ("Total Waste Generated", "TotalWasteGenerated")):
+            if metric == "Total Energy Consumption" and f.is_legacy_taxonomy:
+                continue          # the original-taxonomy PDF prints renewable and non-renewable subtotals only: no total to find
             fx = f.get(concept)
             if fx is not None and fx.value:
                 out[metric] = (fx.value, fx.value)
@@ -437,8 +444,29 @@ class BRSRExtractionAgent(BaseAgent):
                     break
             if revenue and not au.revenue_plausible(revenue * proposed_scales["revenue"], value_map.get("Total Employees")):
                 return False, "revenue per employee remains implausible"
+            if revenue and self._filings[code].is_legacy_taxonomy:
+                # original taxonomy only: the filer's own printed energy intensity per rupee of turnover must be reproduced
+                f = self._filings[code]
+                energy, printed = f.get("TotalEnergyConsumedFromRenewableAndNonRenewableSources"), f.get("EnergyIntensityPerRupeeOfTurnover")
+                if energy is not None and printed is not None and au.printed_intensity_agrees(
+                        energy.value, revenue * proposed_scales["revenue"], printed.text) is False:
+                    return False, "revenue scale contradicts the filing's own printed energy intensity per rupee of turnover"
         passed, reason = au.company_cross_checks(value_map, value_map.get("Total Employees"))
         return passed, reason
+
+    def _intensity_from_untrusted_revenue(self, code: str, metric: str) -> bool:
+        """Original-taxonomy filings only: GHG intensity computed from a revenue whose unit is still unresolved is not
+        trusted when the filer printed that intensity itself (the PDF row is then used, as before the revenue repair existed)."""
+        if metric != "GHG Intensity" or not self._filings[code].is_legacy_taxonomy:
+            return False
+        rev, emp = None, self._emp(code)
+        for c in ("RevenueFromOperations", "TotalRevenueOfTheCompany", "Turnover"):
+            fx = self._filings[code].get(c)
+            if fx is not None and fx.value and fx.value > 0:
+                rev = fx.value
+                break
+        sc = self.memory["scales"].get(code, {})
+        return bool(rev and emp and not au.revenue_plausible(rev * sc.get("revenue", 1.0), emp))
 
     def t_audit(self, company_code: str) -> Dict[str, Any]:
         code = company_code.upper()
@@ -516,7 +544,8 @@ class BRSRExtractionAgent(BaseAgent):
                 continue
             value = row.get("Metric_Value")
             plausible, _ = au.plausible(metric, value) if is_num(value) else (False, "")
-            if is_num(value) and plausible and row.get("Validation_Status") != "QUARANTINED":
+            if is_num(value) and plausible and row.get("Validation_Status") != "QUARANTINED" \
+                    and not self._intensity_from_untrusted_revenue(code, metric):
                 continue
             pdf_value = au.pdf_metric_value(self._pages.get(code, []), metric)
             if pdf_value is not None:
@@ -771,6 +800,9 @@ class BRSRExtractionAgent(BaseAgent):
         return out
 
     def t_finalize(self) -> Dict[str, Any]:
+        if not self.is_target:                                # an earlier-year audit only fills memory; the caller reads the rows
+            self.memory["finalized"] = True
+            return {"ok": True, "rows": sum(len(r) for r in self.memory["rows"].values()), "coverage": {}}
         all_rows, audit_rows = [], []
         run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
         for code in self.target_codes:
@@ -808,7 +840,8 @@ class BRSRExtractionAgent(BaseAgent):
                "pdf_corroborated_values": int(df["PDF_Status"].isin(["MATCH", "MATCH_AFTER_SCALE"]).sum()),
                "pdf_mismatches": int((df["PDF_Status"] == "MISMATCH").sum())}
         try:                                                  # multi-year history (latest 3 years); never fatal
-            hist = multi_year.write_history(PROCESSED, self.target_codes, self.memory["rows"], TARGET_FY)
+            year_rows = multi_year.audited_year_rows(self.target_codes, TARGET_FY)       # same audit for the earlier years
+            hist = multi_year.write_history(PROCESSED, self.target_codes, self.memory["rows"], TARGET_FY, year_rows)
             cov["history_rows"] = hist["rows"]
             cov["history_values_per_year"] = hist["values_per_year"]
         except Exception as exc:

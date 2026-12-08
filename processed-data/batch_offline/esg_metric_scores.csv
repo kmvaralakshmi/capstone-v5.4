@@ -1816,8 +1816,10 @@ POLICYBZR,Governance,Board-Approved Policy Coverage,100.0,%,10.0,0.0,100.0,XBRL_
 POLICYBZR,Governance,BRSR Core Assurance,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
 POLICYBZR,Governance,Conflict-of-Interest Process,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
 DELHIVERY,Environmental,Renewable Energy Percentage,0.6388135266822805,%,0.106,0.0,60.0,XBRL_DERIVED,VALID,0.9
+DELHIVERY,Environmental,Energy Intensity,10386.68573747887,kWh/employee,1.56,20000.0,300.0,XBRL_RESCALED,REPAIRED,0.85
 DELHIVERY,Environmental,Water Intensity,3.441067854283427,KL/employee,8.613,100.0,2.0,XBRL_DERIVED,VALID,0.9
 DELHIVERY,Environmental,Waste Recovered Percentage,0.0,%,0.0,0.0,80.0,XBRL_DERIVED,VALID,0.9
+DELHIVERY,Environmental,Energy Intensity per INR crore,23238.896360039347,kWh/INR crore,0.0,20000.0,86.2,XBRL_RESCALED,REPAIRED,0.85
 DELHIVERY,Environmental,Water Intensity per INR crore,7.6989543396896485,KL/INR crore,3.474,50.6,0.224,XBRL_DERIVED,VALID,0.9
 DELHIVERY,Environmental,Waste Intensity per INR crore,0.27764749370088476,tonnes/INR crore,1.895,1.03,0.00102,XBRL_DERIVED,VALID,0.9
 DELHIVERY,Environmental,Renewable Electricity Percentage,5.3708087970060685,%,0.692,0.0,77.6,XBRL_DERIVED,VALID,0.9

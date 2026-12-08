@@ -85,6 +85,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--company", help="one company code, e.g. TCS")
     ap.add_argument("--years", type=int, default=filings.FILING_YEARS, help="latest N financial years (default 3)")
+    ap.add_argument("--fy", help="only this financial year, e.g. 2023-24 (used by Agent 0)")
     ap.add_argument("--only", choices=["xbrl", "pdf"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--delay", type=float, default=1.5, help="seconds between NSE requests")
@@ -92,7 +93,7 @@ def main() -> int:
 
     from esg_agents.common import COMPANIES
     codes = [a.company.upper()] if a.company else list(COMPANIES)
-    fys = filings.fy_list(n=a.years)
+    fys = [filings.fy_label(filings.fy_start(a.fy))] if a.fy else filings.fy_list(n=a.years)
     print(f"Financial years: {', '.join(fys)} | companies: {len(codes)} | target folder: {filings.COMPANIES_DIR}")
     todo = []
     for code in codes:

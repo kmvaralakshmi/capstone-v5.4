@@ -1,0 +1,2229 @@
+{
+  "written": "2026-12-08T11:50:23+00:00",
+  "report": {
+    "agent_id": "agent3",
+    "name": "Agent 3 - ESG News Sentiment Agent",
+    "status": "completed",
+    "steps": 5,
+    "seconds": 1832.64,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 5,
+      "guardrail": 0
+    },
+    "summary": "news sentiment written with reliability and shrinkage",
+    "findings": [],
+    "artifacts": [
+      "processed-data\\.batch_dynamic_llm_f8283db41bc947429de7346a8c362b68.staging\\esg_news_sentiment.csv"
+    ],
+    "llm_mode": true,
+    "llm_errors": [],
+    "judgements_by_source": {
+      "llm": 108,
+      "rule_fallback": 4,
+      "rule": 41
+    },
+    "judge_calls": 153,
+    "judge_seconds": 1806.892,
+    "judge_budget": 300,
+    "judge_time_budget_seconds": 1800.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": true,
+    "planner_mode": "recover",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 112,
+    "budget_reason": "time budget",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 1806.828,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_corpus",
+      "args": {},
+      "thought": "inspect the corpus first",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"source\": \"GDELT(cache) + Google News RSS(cache)\", \"articles\": 1710, \"companies_ok\": 46, \"failed\": [], \"no_articles\": [], \"_seconds\": 9.58}"
+    },
+    {
+      "step": 2,
+      "tool": "attribute_articles",
+      "args": {
+        "strict": true
+      },
+      "thought": "title-level attribution avoids false credit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"attributed_rows\": 703, \"same_story_copies_merged\": 350, \"rejected_roundups\": 299, \"rejected_ambiguous\": 0, \"companies_with_articles\": 45, \"companies_with_5plus\": 37, \"_seconds\": 1.82}"
+    },
+    {
+      "step": 3,
+      "tool": "score_articles",
+      "args": {},
+      "thought": "score relevant attributed articles",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"esg_relevant\": 77, \"rejected_not_esg\": 626, \"judgements\": {\"llm\": 108, \"rule_fallback\": 4, \"rule\": 41}, \"_seconds\": 1818.28}"
+    },
+    {
+      "step": 4,
+      "tool": "audit_distribution",
+      "args": {},
+      "thought": "verify the score distribution",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"share_abs_gt_0.9\": 0.013, \"class_mix\": {\"Negative\": 0.584, \"Positive\": 0.26, \"Neutral\": 0.156}, \"mean\": -0.165, \"std\": 0.458, \"companies_below_5_articles\": 41, \"_seconds\": 0.35}"
+    },
+    {
+      "step": 5,
+      "tool": "finalize",
+      "args": {},
+      "thought": "write outputs",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"articles_scored\": 77, \"companies_with_5plus_articles\": 5, \"_seconds\": 2.54}"
+    }
+  ],
+  "judgements": [
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TCS|Tata Consultancy Services : TCS goIT Brings Teachers Back fo",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "TCS goIT Brings Teachers Back for Foundational Student Skills Development",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATATECH|Tata Consultancy Services : TCS goIT Brings Teachers Back fo",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "TCS goIT Brings Teachers Back for Foundational Student Skills Development",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge OP Bhatt exit : Did board evaluation mask deeper boa",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Did board evaluation mask deeper boardroom differences ?",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|Wipro's Ivana Bartoletti on AI Content Governance",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Wipro's Ivana Bartoletti on AI Content Governance",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|Oracle Investors Weigh Fresh Wipro Deal Against Layoffs, Pro",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Oracle Investors Weigh Fresh Wipro Deal Against Layoffs, Project Jupiter Debt Stress",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|Wipro earthian Biodiversity Competition (India)",
+      "answer": {
+        "relevant": false,
+        "pillar": "",
+        "polarity": "",
+        "nature": "company_announcement",
+        "evidence_quote": "Wipro earthian Biodiversity Competition (India)",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|Wipro to take over bp finance operations workforce of 3,000 ",
+      "answer": {
+        "relevant": false,
+        "pillar": "none",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Wipro to take over bp finance operations workforce of 3,000 across three countries",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "INFY|US suspends Cognizant, Infosys, Tata and Wipro from Green Ca",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "US suspends Cognizant, Infosys, Tata and Wipro from Green Card programme",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|US suspends Cognizant, Infosys, Tata and Wipro from Green Ca",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "US suspends Cognizant, Infosys, Tata and Wipro from Green Card programme",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATATECH|US suspends Cognizant, Infosys, Tata and Wipro from Green Ca",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "US suspends Cognizant, Infosys, Tata and Wipro from Green Card programme",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|SEBI fines Supriya Kothari \u20b910 lakh for failing to cooperate",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "SEBI fines Supriya Kothari \u20b910 lakh for failing to cooperate",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TCS|Why US has suspended Indian IT firms Cognizant, TCS, Wipro, ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "US has suspended Indian IT firms Cognizant, TCS, Wipro, HCL from Green Card filings",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HCLTECH|Why US has suspended Indian IT firms Cognizant, TCS, Wipro, ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "US has suspended Indian IT firms Cognizant, TCS, Wipro, HCL from Green Card filings",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "ROUTE|US Freezes Green Card Route for Microsoft, Infosys, Tata; Va",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "US Freezes Green Card Route for Microsoft, Infosys, Tata; Vance Says Visa Fraud",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule_fallback",
+      "reason": "rejected: evidence_quote must be copied verbatim from the title or snippet",
+      "key": "TCS|$22 billion visa fraud? US Labour Dept\u2019s explosive claim put",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "INFY|$22 billion visa fraud? US Labour Dept\u2019s explosive claim put",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "US Labour Dept\u2019s explosive claim puts Infosys, TCS, Wipro in the crosshairs",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|$22 billion visa fraud? US Labour Dept\u2019s explosive claim put",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "$22 billion visa fraud? US Labour Dept\u2019s explosive claim puts Infosys, TCS, Wipro in the crosshairs",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|Wipro Gets Independent ESG Rating of 79.18",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "verified_finding",
+        "evidence_quote": "Wipro Gets Independent ESG Rating of 79.18",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|Wipro's AI drive delivers work equivalent to 20,000 employee",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Wipro's AI drive delivers work equivalent to 20,000 employees, with no layoffs",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "WIPRO|Borholla Higher Secondary School Wins Wipro earthian Nationa",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Borholla Higher Secondary School Wins Wipro earthian National Award 2026",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TCS|US Suspends TCS, Infosys And Other IT Firms From Green Card ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "US Suspends TCS, Infosys And Other IT Firms From Green Card Programme, What It Means For Indian Workers",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "INFY|US Suspends TCS, Infosys And Other IT Firms From Green Card ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "US Suspends TCS, Infosys And Other IT Firms From Green Card Programme, What It Means For Indian Workers",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HCLTECH|HCL Infosystems faces \u20b980.22 lakh CGST penalty from Noida ap",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "HCL Infosystems faces \u20b980.22 lakh CGST penalty from Noida appeals",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATATECH|Tata Motors Passenger Vehicles ESG rating reaffirmed at B+ f",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "verified_finding",
+        "evidence_quote": "Tata Motors Passenger Vehicles ESG rating reaffirmed at B+ for FY26",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "OFSS|Oracle Financial Services receives \u20b92.93 crore tax penalty f",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Oracle Financial Services receives \u20b92.93 crore tax penalty f",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TECHM|Mumbai Companies Shine In Best Companies For Women In India ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Tech Mahindra, HDFC Life, and P&G are among the companies that have been named as the best companies for women in India in the 2026 rankings.",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPHASIS|Mphasis Supports Green Bengaluru Initiative with SGBS Unnati",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "Mphasis Supports Green Bengaluru Initiative with SGBS Unnati Foundation and BMRCL",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPHASIS|Mphasis Net Zero Ambitions Are Validated -",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "verified_finding",
+        "evidence_quote": "Mphasis Net Zero Ambitions Are Validated -",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPHASIS|Mphasis Secures SBTi Validation For Near Term And Net Zero E",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "verified_finding",
+        "evidence_quote": "Mphasis Secures SBTi Validation For Near Term And Net Zero Emissions Goals",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPHASIS|Mphasis and Plaksha Advance Women in STEM",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Mphasis and Plaksha Advance Women in STEM",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPHASIS|Mphasis says clients boost cybersecurity spending as AI-driv",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "Mphasis says clients boost cybersecurity spending as AI-driven threats rise",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "PERSISTENT|Persistent Systems Appoints Kavitha Srinivasulu as Chief Cyb",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Persistent Systems Appoints Kavitha Srinivasulu as Chief Cyber and AI Security Officer",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "PERSISTENT|Suzlon Energy and Persistent Systems Report Separate Cyberse",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Suzlon Energy and Persistent Systems Report Separate Cybersecurity Incidents to Stock Exchanges",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "PERSISTENT|Persistent Systems Data Breach: IT Firm Says Employee Data L",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Persistent Systems Data Breach: IT Firm Says Employee Data Likely To Have Been Stolen In US Law Firm Cyberattack",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "PERSISTENT|Persistent Systems, LTTS assessing cybercrime group\u2019s data l",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Persistent Systems, LTTS assessing cybercrime group\u2019s data leak claims",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "LTTS|Persistent Systems, LTTS assessing cybercrime group\u2019s data l",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Persistent Systems, LTTS assessing cybercrime group\u2019s data leak claims",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "BHARTIARTL|Bharti Airtel Hit With Fresh \u20b913.72 Lakh DoT Penalty Over Ke",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "\u20b913.72 Lakh DoT Penalty Over Kerala Subscriber Audit",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge loses second director in a week amid corporate gover",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge loses second director in a week amid corporate governance concerns",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Amid board disclosure row, Coforge calls for auditable AI go",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge calls for auditable AI governance as investor concerns linger",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge boardroom drama: Company insists all good",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge boardroom drama: Company insists all good",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge chairman's resignation: What happened inside the boa",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge chairman's resignation: What happened inside the boardroom?",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge Partners with Chippenham RFC for Community Sports",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge Partners with Chippenham RFC for Community Sports",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge chairman Bhatt quit after audit flagged withholding ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge chairman Bhatt quit after audit flagged withholding of low rating",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge Saga: A Test of Board Governance",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge Saga: A Test of Board Governance",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|KPMG flagged gaps in Coforge board review",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "KPMG flagged gaps in Coforge board review",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Coforge Faces Governance Shake-up as Chairman and NRC Chair ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Coforge Faces Governance Shake-up as Chairman and NRC Chair Resign",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "COFORGE|Experts call for intense evaluation of boards as Coforge cha",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Experts call for intense evaluation of boards as Coforge chairman exits under a cloud",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "LTTS|L&T Technology Services says systems secure, operations norm",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "L&T Technology Services says systems secure, operations normal amid reports of cybersecurity incident",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATAELXSI|Tata Elxsi to restructure workforce, expand role of junior t",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Tata Elxsi to restructure workforce, expand role of junior talent",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATATECH|Tata Elxsi to restructure workforce, expand role of junior t",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Tata Elxsi to restructure workforce, expand role of junior talent",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule_fallback",
+      "reason": "rejected: evidence_quote must be copied verbatim from the title or snippet",
+      "key": "KPITTECH|KPIT Technologies gets SBTi validation for net-zero emission",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "CYIENT|Funding Wrap: Dreamteam, Style Union, Cyient Semiconductors ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Funding Wrap: Dreamteam, Style Union, Cyient Semiconductors raise fresh capital",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "BSOFT|Birlasoft Promotes Inclusive Education for Visually Impaired",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "Birlasoft Promotes Inclusive Education for Visually Impaired",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "TATATECH|Noel Seeks Tata Sons Board Meet Recordings, Objects To Venu ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Noel Seeks Tata Sons Board Meet Recordings, Objects To Venu Voting On Chandra's Reappointment",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HAPPSTMNDS|Cybersecurity demand creates new opportunities for Happiest ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Cybersecurity demand creates new opportunities for Happiest Minds as clients add AI safeguards",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "HAPPSTMNDS|Happiest Minds Earns Global Top 50 Ranking at LACP 2026; Int",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Happiest Minds Earns Global Top 50 Ranking at LACP 2026; Integrated Annual Report and ESG Report Win Gold",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "INTELLECT|Intellect Design Arena reports cyber incident at Canadian su",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Intellect Design Arena reports cyber incident at Canadian subsidiary",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "INTELLECT|Tech Query: Alkem Laboratories, Intellect Design Arena, Tren",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Tech Query: Alkem Laboratories, Intellect Design Arena, Trent, SRF \u2014 What is the outlook? Where are these stocks headed?",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "ROUTE|Route Mobile subsidiary 365squared launches AI voice fraud t",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Route Mobile subsidiary 365squared launches AI voice fraud tool",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "ECLERX|eClerx Acquires RegEdge to Deepen AI-Powered Compliance Capa",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "eClerx Services",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "ECLERX|eClerx recognized as a Leader in Everest Group\u2019s 2026 Financ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "eClerx recognized as a Leader in Everest Group\u2019s 2026 Financial Crime & Compliance Operations Services PEAK Matrix\u00ae Assessment",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MASTEK|Mastek receives RBI compounding order, pays \u20b911 lakh FEMA pe",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Mastek receives RBI compounding order, pays \u20b911 lakh FEMA penalty",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MASTEK|Mastek appoints B S R & Co. LLP as statutory auditors for fi",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Mastek appoints B S R & Co. LLP as statutory auditors for five years",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "NIITLTD|NIIT Foundation CEO Sapna Moudgil on AI, Skills-First Hiring",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "NIIT Foundation CEO Sapna Moudgil on AI, Skills-First Hiring and Inclusive Skilling",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "NIITLTD|NIIT University & Fractal Launch AI & Analytics CoE for Stud",
+      "answer": {
+        "relevant": false,
+        "pillar": "other",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "NIIT University & Fractal Launch AI & Analytics CoE for Student Internships & Jobs",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|SEBI imposes Rs 18 lakh penalty on Taurian MPS, directors an",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "SEBI imposes Rs 18 lakh penalty on Taurian MPS, directors and merchant banker over IPO disclosures",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Sebi Drops MPS, Fraud Charges Against Vinod Adani",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Sebi Drops MPS, Fraud Charges Against Vinod Adani",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Climate MPs Would Do PM Carney a Favour By Refusing Major Pr",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Climate MPs Would Do PM Carney a Favour By Refusing Major Projects Bill",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Cut \u2018net zero\u2019 from name of UK net zero department, MPs urge",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Cut \u2018net zero\u2019 from name of UK net zero department, MPs urge",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Biplab Deb, 14 MPs showcase democratic diversity of India at",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Biplab Deb, 14 MPs showcase democratic diversity of India at UNGA",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|ISI Bill 2026: Opposition MPs question proposal to overhaul ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "ISI Bill 2026: Opposition MPs question proposal to overhaul institute\u2019s governance model",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Labour expected to cut EV targets for UK\u2019s car industry desp",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Labour expected to cut EV targets for UK\u2019s car industry despite MPs\u2019 protests",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|'Not the answer': Labour MPs speak out against Rosebank as d",
+      "answer": {
+        "relevant": false,
+        "pillar": "other",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPSLTD|'Not the answer': Labour MPs speak out against Rosebank as decision looms",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPS installs acting CFO after district fell victim to $450K ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "MPS installs acting CFO after district fell victim to $450K fraud",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule_fallback",
+      "reason": "rejected: evidence_quote must be copied verbatim from the title or snippet",
+      "key": "MPSLTD|SEBI finds Omaxe, promoter-linked entities breached MPS norm",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Nearly 100 Labour MPs including ministerial aides oppose Ros",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Nearly 100 Labour MPs including ministerial aides oppose Rosebank oil field",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Ivanishvili MPs\u2019 Lawsuit Seeking to Ban Political Parties Co",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Ivanishvili MPs\u2019 Lawsuit Seeking to Ban Political Parties Contravenes Article 23(3) of the Constitution",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|UK needs \u2018new approach\u2019 to cross-government work on climate ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "UK needs \u2018new approach\u2019 to cross-government work on climate change, MPs warn",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs visit Deep Green data centre that heats Manchester leisu",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPS visit to Deep Green data centre that heats Manchester leisure centre pool",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs will debate a petition relating to holding a UK-wide bri",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPS will debate a petition relating to holding a UK-wide briefing on climate and nature risks",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Pupils tell MPs they learn about climate change from NGOs, n",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Pupils tell MPs they learn about climate change from NGOs, not teachers",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|For sustainable management of Congo Basin forests: Central A",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "For sustainable management of Congo Basin forests: Central African MPs, scientists brainstorm on data-driven policy-making, governance",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Several Labour MPs warn Jackdaw approval could undermine cli",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Several Labour MPs warn Jackdaw approval could undermine climate progress",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPS Loses $450,000 in Fraud Scheme, Announces CFO Change",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "MPS Loses $450,000 in Fraud Scheme, Announces CFO Change",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Labour rebellion over Rosebank oilfield expected to top 100 ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "Labour rebellion over Rosebank oilfield expected to top 100 MPs",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Climate change and security threats leave UK food supply at ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "Climate change and security threats leave UK food supply at risk, expert warns MPs",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Zimbabwe: MPs Advance Bill to Criminalize Paternity Fraud",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPSLTD|Zimbabwe: MPs Advance Bill to Criminalize Paternity Fraud",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Morning Mail: The rise of \u2018cop influencers\u2019; climate summit\u2019",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPSLTD|Morning Mail: The rise of \u2018cop influencers\u2019; climate summit\u2019s no deal; and MPs set new swearing record",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Some MPs keen to give up on climate change fight and focus o",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Some MPs keen to give up on climate change fight and focus on adapting",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs call for disability-inclusive governance",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPs call for disability-inclusive governance",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs question health and pollution impact of Mitsero asphalt ",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "MPs question health and pollution impact of Mitsero asphalt plant move",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|'Send money urgently': Fraudsters hack MPs\u2019 phone numbers",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "MPSLTD|'Send money urgently': Fraudsters hack MPs\u2019 phone numbers",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPS sued over student's alleged molesting of girl, 4",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "MPS sued over student's alleged molesting of girl, 4",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|UK MPs Urge Foreign Secretary to Ensure Safeguards for Sheik",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "UK MPs Urge Foreign Secretary to Ensure Safeguards for Sheikh Hasina Amid Death Penalty Concerns",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|We analysed which MPs mention climate the most \u2013 and we were",
+      "answer": {
+        "relevant": false,
+        "pillar": "",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPSLTD|We analysed which MPs mention climate the most \u2013 and we were",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs flag UHI gaps as government warns against fraud",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "MPs flag UHI gaps as government warns against fraud",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule_fallback",
+      "reason": "rejected: evidence_quote must be copied verbatim from the title or snippet",
+      "key": "MPSLTD|Seniors will \u2018risk arrest\u2019 to deliver climate-impact photos ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Incoming Green, ACT MPs on their first week at Parliament, T",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Incoming Green, ACT MPs on their first week at Parliament, Treaty issues and climate policy",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Focus on climate action, Tayebwa tells MPs",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "Focus on climate action, Tayebwa tells MPs",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs raise questions on $20m fine, delay in strengthening haz",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "MPs raise questions on $20m fine, delay in strengthening haze law, in six-hour debate",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs flag landslides, pollution, quarry mining threats in Bug",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "allegation",
+        "evidence_quote": "MPs flag landslides, pollution, quarry mining threats in Bugisu",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|'Immediate steps': MPs demand action from new Yorkshire Wate",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "'Immediate steps': MPs demand action from new Yorkshire Water boss on pollution",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs to track carbon credits",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPS to track carbon credits",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs seek annual mileage checks to stop used-car fraud",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental|Social|Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "annual mileage checks to stop used-car fraud",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Opposition MPs say they want answers on planned Parks Canada",
+      "answer": {
+        "relevant": false,
+        "pillar": "",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPSLTD|Opposition MPs say they want answers on planned Parks Canada",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Feds to unveil climate plan as MPs vote on fast-track bill",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Feds to unveil climate plan as MPs vote on fast-track bill",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPS reprimanded by ICO over information governance failures",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "MPS reprimanded by ICO over information governance failures",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|SADC MPs adopt resolution to strengthen regional governance",
+      "answer": {
+        "relevant": false,
+        "pillar": "",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "SADC MPs adopt resolution to strengthen regional governance",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Algeria MPs approve death penalty for people who deliberatel",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "Algeria MPs approve death penalty for people who deliberately start fires",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Macacua vows inclusive BARMM governance as 46 MPs sign coali",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "MPSLTD|Macacua vows inclusive BARMM governance as 46 MPs sign coalition accord",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|Marcos to new Bangsamoro MPs: Serve with humility, good gove",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "serve with humility, good governance",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "MPSLTD|MPs\u2019 PHONE NUMBERS HIDDEN! Parliament Blocks Public Access O",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "MPs\u2019 PHONE NUMBERS HIDDEN! Parliament Blocks Public Access Over Fraud Fears",
+        "company_is_subject": false
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MPSLTD|US hosts Sri Lankan MPs for talks on governance and innovati",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MPSLTD|Tracker: the Labour MPs opposed to Rosebank oilfield as rebe",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MPSLTD|MPs seek answers over reported pollution in Limassol sea",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MPSLTD|MPs urge Rayner to intervene after council appoints fraudste",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "ZOMATO|Delhi pollution hits startups: Snapdeal, Spinny, Eternal and",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "ZOMATO|Diversity Media Awards Debut in the Eternal City",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "ZOMATO|Turku Day celebrates a sustainable and eternal city together",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "ZOMATO|Hazy view of eternal love: Smog blurs Taj Mahal\u2019s iconic sil",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "POLICYBZR|PB Fintech Concall Takeaways: No Layoffs, Cost Cuts",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "DELHIVERY|Delhivery wins Golden Peacock Award for Excellence in Corpor",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "DELHIVERY|Delhivery calls automation existential amid labour volatilit",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "DELHIVERY|Binance hit with $6.3B breach; Delhivery reports net profit ",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "neutral",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Tata Communications, SASTRA University Launch Centre of Exce",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATACOMM|Tata Communications, SASTRA University Launch Centre of Exce",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Tata Group stocks rise ahead of board meeting as IPO buzz ga",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Big relief for Tata Communications: Spanish court scraps \u20ac33",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATACOMM|Big relief for Tata Communications: Spanish court scraps \u20ac33",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Noel Tata renews challenge to Chandrasekaran\u2019s reappointment",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "INDUSTOWER|Indus Towers adds 300 MW solar power across 50k sites",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "INDUSTOWER|Telecom infra company Indus Towers steps up solar adoption a",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "INDUSTOWER|Indus Towers Deploys 50,000 Solar-Powered Telecom Sites",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "INDUSTOWER|Indus Towers marks 10 years of scholarship programme, suppor",
+      "answer": {
+        "relevant": false,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "INDUSTOWER|Indus Towers\u2019 CSR initiatives positively impact 33.88 millio",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Tata Power Renewables commissions 300 MW project for SECI in",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel pays \u20b91,03,000 penalty for subscriber verifica",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel Foundation\u2019s Nuriya Ansari on Education, Teach",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel pays \u20b92.14 lakh penalty for verification viola",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel pays \u20b92.2 lakh penalty to DoT Karnataka over v",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel pays \u20b91.5 lakh penalty for subscriber verifica",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel faces fresh DoT penalties for verification nor",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Army Goodwill Schools Mark 10 Years of Educational Partnersh",
+      "answer": {
+        "relevant": false,
+        "pillar": null,
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel Receives Rs 1.07 Lakh Penalty Notice From DoT ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel Says Frauds on Its Network Have Dropped Dramat",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Bharti Airtel Pays DoT Penalties of \u20b91.41 Lakh and \u20b92.12 Lak",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "negative",
+        "nature": "verified_finding",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Tata Sons board meet today likely to see heated debate over ",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MAZDOCK|Mazagon Dock emerges as anchor shipyard for greenfield Dighi",
+      "answer": {
+        "relevant": true,
+        "pillar": null,
+        "polarity": "neutral",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MAZDOCK|Mumbai Cyber Fraud: 69-Year-Old Retired Mazagon Dock Employe",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MAZDOCK|Mazagon Dock Board Meet on 27 Oct for Q2 Results Dividend",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MAZDOCK|Maharashtra Labour Minister Akash Fundkar Seeks Job Security",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Noel Tata to exit 6 Tata company boards as he turns 70: Repo",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Tata Group's Leadership Transition: What Noel Tata's Exit Me",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    }
+  ]
+}

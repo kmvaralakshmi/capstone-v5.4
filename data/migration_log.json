@@ -1,0 +1,13 @@
+[
+  {
+    "when": "2026-12-07T08:59:30",
+    "moved": [
+      "D:\\capstone-v5.4\\data\\runs\\dynamic\\TCS_20261206_081428  ->  D:\\capstone-v5.4\\data\\runs\\dynamic_no_llm\\TCS_20261206_081428",
+      "D:\\capstone-v5.4\\processed-data\\batch_dynamic  ->  D:\\capstone-v5.4\\processed-data\\batch_dynamic_llm",
+      "D:\\capstone-v5.4\\processed-data\\batch_offline  ->  D:\\capstone-v5.4\\data\\_quarantine\\offline_with_llm_20261207_085930\\batch_offline",
+      "D:\\capstone-v5.4\\outputs\\runs\\offline\\llm  ->  D:\\capstone-v5.4\\data\\_quarantine\\offline_with_llm_20261207_085930\\telemetry_llm",
+      "D:\\capstone-v5.4\\outputs\\runs\\offline\\compare  ->  D:\\capstone-v5.4\\data\\_quarantine\\offline_with_llm_20261207_085930\\telemetry_compare"
+    ],
+    "skipped": []
+  }
+]

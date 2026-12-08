@@ -1,11 +1,11 @@
 {
-  "written": "2026-12-06T03:53:15+00:00",
+  "written": "2026-12-08T11:08:15+00:00",
   "report": {
     "agent_id": "agent6",
     "name": "Agent 6 - Master ESG Scoring Agent",
     "status": "completed",
     "steps": 48,
-    "seconds": 1.07,
+    "seconds": 2.45,
     "decisions_by_source": {
       "llm": 0,
       "policy": 48,
@@ -16,7 +16,7 @@
     "artifacts": [
       "esg_master_scores.csv"
     ],
-    "llm_mode": true,
+    "llm_mode": false,
     "llm_errors": [],
     "judgements_by_source": {},
     "judge_calls": 0,
@@ -41,7 +41,7 @@
       "args": {},
       "thought": "read audited inputs",
       "source": "policy",
-      "observation": "{\"ok\": true, \"brsr_rows\": 3220, \"trust_rows\": 46, \"_seconds\": 0.56}"
+      "observation": "{\"ok\": true, \"brsr_rows\": 3220, \"trust_rows\": 46, \"_seconds\": 0.16}"
     },
     {
       "step": 2,
@@ -51,7 +51,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TCS\", \"gate\": \"Pass\", \"master\": 75.55, \"base\": 75.55, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"gate\": \"Pass\", \"master\": 75.55, \"base\": 75.55, \"_seconds\": 0.01}"
     },
     {
       "step": 3,
@@ -121,7 +121,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"gate\": \"Pass\", \"master\": 83.11, \"base\": 83.11, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"gate\": \"Pass\", \"master\": 82.27, \"base\": 82.27, \"_seconds\": 0.01}"
     },
     {
       "step": 10,
@@ -291,7 +291,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"gate\": \"Pass\", \"master\": 69.95, \"base\": 69.95, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"gate\": \"Pass\", \"master\": 69.95, \"base\": 69.95, \"_seconds\": 0.01}"
     },
     {
       "step": 27,
@@ -301,7 +301,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"gate\": \"Pass\", \"master\": 64.13, \"base\": 64.13, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"DATAMATICS\", \"gate\": \"Pass\", \"master\": 64.13, \"base\": 64.13, \"_seconds\": 0.01}"
     },
     {
       "step": 28,
@@ -421,7 +421,7 @@
       },
       "thought": "score next company",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"gate\": \"Pass\", \"master\": 58.86, \"base\": 58.86, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"gate\": \"Pass\", \"master\": 57.47, \"base\": 57.47, \"_seconds\": 0.01}"
     },
     {
       "step": 40,
@@ -509,7 +509,7 @@
       "args": {},
       "thought": "all companies processed",
       "source": "policy",
-      "observation": "{\"ok\": true, \"companies\": 46, \"gates\": {\"Pass\": 45, \"Partial\": 1}, \"_seconds\": 0.08}"
+      "observation": "{\"ok\": true, \"companies\": 46, \"gates\": {\"Pass\": 45, \"Partial\": 1}, \"_seconds\": 1.86}"
     }
   ],
   "judgements": []

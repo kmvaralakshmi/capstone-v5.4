@@ -1,0 +1,2 @@
+Analysis,n,status,pearson_r,pearson_p,spearman_rho,spearman_p,reading
+Environmental pillar score vs HQ AQI,46,ok,-0.147,0.3301,-0.138,0.3588,"no statistically significant association (n=46, p=0.330)"

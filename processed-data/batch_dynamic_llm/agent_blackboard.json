@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "time": "2026-12-08T11:20:13+00:00",
+    "from": "agent4",
+    "to": "all",
+    "topic": "market_coverage",
+    "severity": "info",
+    "payload": {
+      "companies_without_prices": [],
+      "covered": 46,
+      "dynamic": true
+    }
+  },
+  {
+    "id": 2,
+    "time": "2026-12-08T11:20:46+00:00",
+    "from": "agent2",
+    "to": "all",
+    "topic": "environmental_coverage",
+    "severity": "info",
+    "payload": {
+      "companies_without_aqi": [],
+      "companies_using_proxy_cities": [
+        "WIPRO"
+      ],
+      "unresolved_cities": []
+    }
+  },
+  {
+    "id": 3,
+    "time": "2026-12-08T11:40:38+00:00",
+    "from": "agent1",
+    "to": "all",
+    "topic": "brsr_coverage",
+    "severity": "info",
+    "payload": {
+      "companies": 46,
+      "mean_scored_metrics_per_company": 49.11,
+      "companies_below_6_scored_metrics": [],
+      "repairs": 9,
+      "pdf_corroborated_values": 186,
+      "pdf_mismatches": 4,
+      "history_rows": 8091,
+      "history_values_per_year": {
+        "2022-23": 2089,
+        "2023-24": 2782,
+        "2024-25": 3220
+      }
+    }
+  },
+  {
+    "id": 4,
+    "time": "2026-12-08T11:50:23+00:00",
+    "from": "agent3",
+    "to": "all",
+    "topic": "news_coverage",
+    "severity": "info",
+    "payload": {
+      "companies_below_5_articles": [
+        "TCS",
+        "INFY",
+        "HCLTECH",
+        "TECHM",
+        "LTIM",
+        "MPHASIS",
+        "PERSISTENT",
+        "LTTS",
+        "TATAELXSI",
+        "OFSS",
+        "KPITTECH",
+        "CYIENT",
+        "BSOFT",
+        "ZENSARTECH",
+        "HAPPSTMNDS",
+        "SONATSOFTW",
+        "NEWGEN",
+        "TANLA",
+        "INTELLECT",
+        "ROUTE",
+        "RATEGAIN",
+        "ECLERX",
+        "DATAMATICS",
+        "MASTEK",
+        "SONACOMS",
+        "HGS",
+        "NIITLTD",
+        "AFFLE",
+        "SUBEXLTD",
+        "SIS",
+        "ZOMATO",
+        "PAYTM",
+        "POLICYBZR",
+        "DELHIVERY",
+        "NAZARA",
+        "TATACOMM",
+        "INDUSTOWER",
+        "TEJASNET",
+        "REDINGTON",
+        "MAZDOCK",
+        "TITAN"
+      ],
+      "extreme_share": 0.012987012987012988
+    }
+  }
+]

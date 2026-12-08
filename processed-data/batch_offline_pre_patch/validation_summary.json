@@ -1,0 +1,216 @@
+{
+  "generated": "2026-12-07T03:32:48+00:00",
+  "scored_companies": 46,
+  "analyses": {
+    "nse_top200": {
+      "status": "ok",
+      "cohort_scored": 46,
+      "cohort_in_top200_list": 18,
+      "cohort_in_top200_IT_sector": 11,
+      "caveat": "different methodology (NSE uses SES ESG's model), different year and scale basis; sector averages are compared, not company scores",
+      "sector_comparison": [
+        {
+          "Pillar": "Overall",
+          "Our_IT_Mean": 74.1,
+          "Our_IT_Median": 74.8,
+          "Our_IT_Min": 66.2,
+          "Our_IT_Max": 82.3,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 77,
+          "NSE_IT_Median": 78,
+          "NSE_IT_Min": 71,
+          "NSE_IT_Max": 82,
+          "Mean_Difference": -2.9,
+          "Our_Mean_Within_NSE_Range": true
+        },
+        {
+          "Pillar": "Environmental",
+          "Our_IT_Mean": 70.7,
+          "Our_IT_Median": 69.6,
+          "Our_IT_Min": 56.4,
+          "Our_IT_Max": 86.6,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 64,
+          "NSE_IT_Median": 64,
+          "NSE_IT_Min": 53,
+          "NSE_IT_Max": 74,
+          "Mean_Difference": 6.7,
+          "Our_Mean_Within_NSE_Range": true
+        },
+        {
+          "Pillar": "Social",
+          "Our_IT_Mean": 66.0,
+          "Our_IT_Median": 65.7,
+          "Our_IT_Min": 61.3,
+          "Our_IT_Max": 71.3,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 76,
+          "NSE_IT_Median": 77,
+          "NSE_IT_Min": 64,
+          "NSE_IT_Max": 83,
+          "Mean_Difference": -10.0,
+          "Our_Mean_Within_NSE_Range": true
+        },
+        {
+          "Pillar": "Governance",
+          "Our_IT_Mean": 85.1,
+          "Our_IT_Median": 83.9,
+          "Our_IT_Min": 76.8,
+          "Our_IT_Max": 94.2,
+          "n_our_IT_companies": 11,
+          "NSE_IT_Avg": 85,
+          "NSE_IT_Median": 82,
+          "NSE_IT_Min": 80,
+          "NSE_IT_Max": 94,
+          "Mean_Difference": 0.1,
+          "Our_Mean_Within_NSE_Range": true
+        }
+      ]
+    },
+    "nse_cfa": {
+      "status": "ok",
+      "metrics_compared": 2,
+      "comparison": [
+        {
+          "Metric": "Scope 1 and 2 Emissions",
+          "Our_Pct_Companies_With_Verified_Value": 73.9,
+          "Reference_Pct_Companies_Reporting": 94,
+          "Difference_pp": -20.099999999999994
+        },
+        {
+          "Metric": "Total Energy Consumption",
+          "Our_Pct_Companies_With_Verified_Value": 93.5,
+          "Reference_Pct_Companies_Reporting": 96,
+          "Difference_pp": -2.5
+        }
+      ],
+      "caveat": "reference = FY2022-23, 300 listed companies; ours = FY2024-25, a technology-heavy cohort; our rate counts values that passed the audit"
+    },
+    "esg_stock": {
+      "status": "insufficient sample (n=7); run in --dynamic mode so more companies have prices",
+      "FY_Return_Pct": {
+        "n": 7,
+        "status": "insufficient sample (n=7, need >= 10)"
+      },
+      "Return_1Y_Pct": {
+        "n": 7,
+        "status": "insufficient sample (n=7, need >= 10)"
+      },
+      "Volatility_Pct": {
+        "n": 7,
+        "status": "insufficient sample (n=7, need >= 10)"
+      },
+      "Max_Drawdown_Pct": {
+        "n": 7,
+        "status": "insufficient sample (n=7, need >= 10)"
+      }
+    },
+    "esg_news": {
+      "Shrunk_Sentiment": {
+        "n": 6,
+        "status": "insufficient sample (n=6, need >= 10)"
+      },
+      "Negative_Share": {
+        "n": 6,
+        "status": "insufficient sample (n=6, need >= 10)"
+      },
+      "Negative_Events": {
+        "n": 6,
+        "status": "insufficient sample (n=6, need >= 10)"
+      },
+      "status": "insufficient sample (n=6); run in --dynamic mode (GDELT) for more articles"
+    },
+    "esg_air": {
+      "status": "ok",
+      "environmental_vs_hq_aqi": {
+        "n": 46,
+        "status": "ok",
+        "pearson_r": -0.147,
+        "pearson_p": 0.3301,
+        "spearman_rho": -0.138,
+        "spearman_p": 0.3588,
+        "reading": "no statistically significant association (n=46, p=0.330)"
+      },
+      "note": "air quality is local context, not evidence about the company"
+    },
+    "sensitivity": {
+      "status": "ok",
+      "trials": 300,
+      "companies": 46,
+      "spearman_vs_baseline_median": 0.964,
+      "spearman_vs_baseline_p5": 0.931,
+      "mean_abs_rank_shift_median": 2.48,
+      "top_11_retained_median": 0.91,
+      "risk_band_unchanged_median": 0.8,
+      "perturbation": "each anchor +/-20% of its span (log anchors +/-40% multiplicative), hygiene weight 0.25-1.0, trust weight +/-0.10, pillar weights x0.7-1.3 (300 random trials, seed 42)",
+      "reading": "rankings are robust to these choices"
+    },
+    "calibration": {
+      "status": "ok",
+      "metrics": 52,
+      "saturated_metrics": [
+        "Environmental Law Compliance",
+        "Untreated Water Discharge Percentage",
+        "Anti-Corruption Policy",
+        "Board Sustainability Committee",
+        "Board and KMP Conflict of Interest Complaints",
+        "Board and KMP Disciplinary Actions",
+        "Conflict-of-Interest Process",
+        "Cybersecurity and Data Privacy Policy",
+        "Accessible Premises",
+        "Equal Opportunity Policy",
+        "Occupational Health and Safety System"
+      ],
+      "mostly_saturated_metrics": [
+        "Landfill Disposal Percentage",
+        "Scope 3 Emissions Disclosed",
+        "Board Ethics Awareness Coverage",
+        "Board-Approved Policy Coverage",
+        "Employee Ethics Awareness Coverage",
+        "KMP Ethics Awareness Coverage",
+        "Accident Insurance Coverage",
+        "Customer Data Breaches",
+        "Health Insurance Coverage",
+        "Health and Safety Assessment Coverage",
+        "Human Rights Training Coverage",
+        "Lost Time Injury Frequency Rate",
+        "Maternity Benefits Coverage",
+        "Paternity Benefits Coverage",
+        "Recordable Injuries per 1000 Employees",
+        "Work-related Fatalities"
+      ],
+      "reading": "some scored metrics are saturated across the cohort: they carry little ranking information (hygiene metrics are down-weighted for this reason)"
+    }
+  },
+  "interpretations": {
+    "nse_top200": {
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule"
+    },
+    "nse_cfa": {
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule"
+    },
+    "esg_stock": {
+      "text": "Not interpretable yet: insufficient sample (n=7); run in --dynamic mode so more companies have prices.",
+      "source": "rule"
+    },
+    "esg_news": {
+      "text": "Not interpretable yet: insufficient sample (n=6); run in --dynamic mode (GDELT) for more articles.",
+      "source": "rule"
+    },
+    "esg_air": {
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule"
+    },
+    "sensitivity": {
+      "text": "Across 300 perturbations the median Spearman correlation with the baseline ranking is 0.964 (5th percentile 0.931); rankings are robust to these choices.",
+      "source": "rule"
+    },
+    "calibration": {
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule"
+    }
+  },
+  "caveat": "All relationships are statistical associations, not causal claims."
+}

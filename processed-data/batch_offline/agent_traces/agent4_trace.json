@@ -1,11 +1,11 @@
 {
-  "written": "2026-12-06T03:15:41+00:00",
+  "written": "2026-12-08T11:07:01+00:00",
   "report": {
     "agent_id": "agent4",
     "name": "Agent 4 - Market Performance Agent",
     "status": "completed",
     "steps": 2,
-    "seconds": 3.55,
+    "seconds": 4.24,
     "decisions_by_source": {
       "llm": 0,
       "policy": 2,
@@ -20,9 +20,9 @@
       }
     ],
     "artifacts": [
-      ".batch_offline_8093015b9ec34b13b93d3fbd277992bf.staging\\stock_esg_correlation.csv"
+      ".batch_offline_c1443f0b64dc43de956055c730fa53a9.staging\\stock_esg_correlation.csv"
     ],
-    "llm_mode": true,
+    "llm_mode": false,
     "llm_errors": [],
     "judgements_by_source": {},
     "judge_calls": 0,
@@ -47,7 +47,7 @@
       "args": {},
       "thought": "fetch all price histories in parallel",
       "source": "policy",
-      "observation": "{\"ok\": true, \"with_data\": 7, \"without_data\": 39, \"by_source\": {\"static price fixture/snapshot\": 7}, \"_seconds\": 3.51}"
+      "observation": "{\"ok\": true, \"with_data\": 7, \"without_data\": 39, \"by_source\": {\"static price fixture/snapshot\": 7}, \"_seconds\": 4.2}"
     },
     {
       "step": 2,
@@ -55,7 +55,7 @@
       "args": {},
       "thought": "score and write",
       "source": "policy",
-      "observation": "{\"ok\": true, \"covered\": 7, \"without_prices\": 39, \"_seconds\": 0.05}"
+      "observation": "{\"ok\": true, \"covered\": 7, \"without_prices\": 39, \"_seconds\": 0.04}"
     }
   ],
   "judgements": []

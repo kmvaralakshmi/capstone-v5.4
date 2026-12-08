@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "kind": "tests",
+  "trigger": "test_suite",
+  "run_id": "TESTS_20261208_153936",
+  "run_mode": "offline",
+  "llm_enabled": false,
+  "llm_variant": "no_llm",
+  "llm_available": null,
+  "llm_effective": null,
+  "company": "TESTS",
+  "company_key": "TESTS",
+  "companies": [],
+  "timestamp": "2026-12-08T10:09:31+00:00",
+  "finished_at": "2026-12-08T10:09:36+00:00",
+  "status": "completed",
+  "error": null,
+  "system": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 8,
+    "memory_method": "psutil"
+  },
+  "timing": {
+    "total_seconds": 5.4387,
+    "stages": {},
+    "agents": {}
+  },
+  "resources": {
+    "peak_rss_mb": 106.75,
+    "start_rss_mb": 55.79,
+    "end_rss_mb": 106.02,
+    "samples": 88,
+    "method": "psutil"
+  },
+  "calls": {},
+  "results": {
+    "available": false
+  },
+  "tests": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "edge_case_tests": 1,
+    "edge_case_passed": 1,
+    "pass_rate": 1.0,
+    "sum_test_seconds": 5.3857,
+    "modules": {
+      "test_legacy_taxonomy": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 5.3857,
+        "edge_case_tests": 1,
+        "edge_case_passed": 1,
+        "pass_rate": 1.0,
+        "edge_case_share": 0.0909
+      }
+    },
+    "slowest": [
+      {
+        "id": "test_legacy_taxonomy.Legacy2022_23Audit.test_agent1_audit_establishes_scales_and_keeps_ghg_pdf_value",
+        "seconds": 4.9069
+      },
+      {
+        "id": "test_legacy_taxonomy.ModernFilingsUnchanged.test_2023_24_and_2024_25_extraction_equals_the_pre_patch_snapshot",
+        "seconds": 0.2022
+      },
+      {
+        "id": "test_legacy_taxonomy.Detection.test_only_the_original_taxonomy_is_legacy",
+        "seconds": 0.1899
+      },
+      {
+        "id": "test_legacy_taxonomy.Detection.test_alias_is_not_consulted_for_a_current_taxonomy_filing",
+        "seconds": 0.0842
+      },
+      {
+        "id": "test_legacy_taxonomy.Legacy2022_23.test_energy_starts_as_joules_and_is_never_silently_a_plausible_value",
+        "seconds": 0.0013
+      },
+      {
+        "id": "test_legacy_taxonomy.Legacy2022_23.test_metrics_not_in_the_original_taxonomy_stay_missing",
+        "seconds": 0.0003
+      },
+      {
+        "id": "test_legacy_taxonomy.Legacy2022_23.test_printed_intensity_selects_the_revenue_scale",
+        "seconds": 0.0003
+      },
+      {
+        "id": "test_legacy_taxonomy.Legacy2022_23.test_energy_total_alias_and_ratios_need_no_unit",
+        "seconds": 0.0002
+      }
+    ],
+    "failures": [],
+    "edge_case_method": "heuristic: test name or first docstring line contains an edge-case keyword (empty, missing, invalid, nan, zero, fallback, reject, ...)",
+    "tests_run": 11,
+    "wall_seconds": 5.4387
+  },
+  "artifacts": {
+    "charts_dir": "charts",
+    "charts": [
+      "01_test_coverage.png",
+      "01_test_coverage.svg"
+    ]
+  },
+  "ablation": null
+}

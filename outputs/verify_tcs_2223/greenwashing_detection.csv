@@ -1,0 +1,2 @@
+Company_Code,Company_Name,Usable_Metrics,Signal_Count,Inconsistency_Risk_Score,Trust_Score,Risk_Level,Signals,Signal_Detail,Trust_Basis,Claims_Investigated,Claims_Consistent,Claims_Potential_Inconsistency,Claims_Insufficient_Evidence
+TCS,Tata Consultancy Services,52,2,3.375,6.62,Moderate,implausible_claims | claim_contradicted,0 values quarantined and 2 repaired by the plausibility audit | 7 claim(s) with a potential inconsistency,6.6/10 on 9 claims,9,2,7,0

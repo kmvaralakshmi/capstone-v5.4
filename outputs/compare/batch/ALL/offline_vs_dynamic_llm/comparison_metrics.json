@@ -1,0 +1,166 @@
+{
+  "generated": "2026-12-08T12:30:51+00:00",
+  "run_mode": "offline",
+  "company": "ALL",
+  "company_key": "ALL",
+  "scope": "batch",
+  "profiles": [
+    "offline",
+    "dynamic_llm"
+  ],
+  "labels": {
+    "a": "Offline",
+    "b": "Dynamic with LLM"
+  },
+  "runs": {
+    "llm": "ALL_20261208_163649",
+    "no_llm": "ALL_20261208_164931"
+  },
+  "timing": {
+    "total_a": 93.0858,
+    "total_b": 4241.5335,
+    "delta_seconds": -4148.4477,
+    "delta_pct": -97.81,
+    "llm_seconds": 0
+  },
+  "llm_calls": 0,
+  "peak_memory_mb": {
+    "a": 355.96,
+    "b": 308.27
+  },
+  "agents": {
+    "agent1": {
+      "a": 70.2333,
+      "b": 1247.2133,
+      "delta_seconds": -1176.98,
+      "delta_pct": -94.37
+    },
+    "agent2": {
+      "a": 19.5009,
+      "b": 55.8507,
+      "delta_seconds": -36.3498,
+      "delta_pct": -65.08
+    },
+    "agent3": {
+      "a": 3.8933,
+      "b": 1833.2264,
+      "delta_seconds": -1829.3331,
+      "delta_pct": -99.79
+    },
+    "agent4": {
+      "a": 4.2501,
+      "b": 22.7659,
+      "delta_seconds": -18.5158,
+      "delta_pct": -81.33
+    },
+    "agent5": {
+      "a": 5.2657,
+      "b": 1856.7958,
+      "delta_seconds": -1851.5301,
+      "delta_pct": -99.72
+    },
+    "agent6": {
+      "a": 2.4529,
+      "b": 3.2266,
+      "delta_seconds": -0.7737,
+      "delta_pct": -23.98
+    },
+    "agent7": {
+      "a": 1.017,
+      "b": 234.8642,
+      "delta_seconds": -233.8472,
+      "delta_pct": -99.57
+    },
+    "agent8": {
+      "a": 13.1169,
+      "b": 301.084,
+      "delta_seconds": -287.9671,
+      "delta_pct": -95.64
+    }
+  },
+  "confidence": {
+    "agent1": {
+      "a": 0.9226,
+      "b": 0.9227,
+      "delta": -0.0001
+    },
+    "agent2": {
+      "a": 0.7708,
+      "b": 0.7708,
+      "delta": 0.0
+    },
+    "agent3": {
+      "a": 0.0244,
+      "b": 0.1678,
+      "delta": -0.1434
+    },
+    "agent4": {
+      "a": 0.1522,
+      "b": 1.0,
+      "delta": -0.8478
+    },
+    "agent5": {
+      "a": 0.6044,
+      "b": 0.6265,
+      "delta": -0.0221
+    },
+    "agent6": {
+      "a": 0.9227,
+      "b": 0.9228,
+      "delta": -0.0001
+    }
+  },
+  "scores": {
+    "master": {
+      "a": 66.358,
+      "b": 63.6393,
+      "delta": 2.7187
+    },
+    "base": {
+      "a": 66.358,
+      "b": 66.3637,
+      "delta": -0.0057
+    },
+    "environmental": {
+      "a": 56.7537,
+      "b": 56.8211,
+      "delta": -0.0674
+    },
+    "social": {
+      "a": 64.5859,
+      "b": 64.5613,
+      "delta": 0.0246
+    },
+    "governance": {
+      "a": 77.3983,
+      "b": 77.3739,
+      "delta": 0.0244
+    },
+    "trust_10": {
+      "a": 6.3757,
+      "b": 6.3593,
+      "delta": 0.0164
+    },
+    "evidence_confidence": {
+      "a": 0.9227,
+      "b": 0.9228,
+      "delta": -0.0001
+    },
+    "metric_coverage": {
+      "a": 0.9452,
+      "b": 0.9444,
+      "delta": 0.0008
+    },
+    "inconsistency_risk": {
+      "a": 3.5838,
+      "b": 3.6001,
+      "delta": -0.0163
+    }
+  },
+  "per_company": {
+    "companies": 46,
+    "mean_abs_delta": 2.7335,
+    "max_abs_delta": 7.23,
+    "changed": 46
+  }
+}

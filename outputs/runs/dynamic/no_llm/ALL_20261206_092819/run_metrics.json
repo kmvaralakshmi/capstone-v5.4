@@ -2754,14 +2754,11 @@
       "llm": "ALL_20261206_093527",
       "no_llm": "ALL_20261206_092819"
     },
-    "compare_dir": "runs/dynamic/compare/ALL",
-    "timing": {
-      "total_with_llm": 3885.994,
-      "total_without_llm": 323.8088,
-      "delta_seconds": 3562.1852,
-      "delta_pct": 1100.09,
-      "llm_seconds": 4450.9301
-    },
+    "dir": "compare/batch/ALL/dynamic_llm_vs_dynamic_no_llm",
+    "charts": [
+      "comparison_delta.png",
+      "comparison_delta.svg"
+    ],
     "scores": {
       "master": -0.068,
       "base": 0.024,
@@ -2772,6 +2769,13 @@
       "evidence_confidence": 0.0001,
       "metric_coverage": -0.0008,
       "inconsistency_risk": 0.0041
+    },
+    "timing": {
+      "total_a": 3885.994,
+      "total_b": 323.8088,
+      "delta_seconds": 3562.1852,
+      "delta_pct": 1100.09,
+      "llm_seconds": 4450.9301
     },
     "llm_calls": 396
   }

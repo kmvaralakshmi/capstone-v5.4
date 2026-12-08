@@ -6,7 +6,7 @@ HCLTECH,52,,,Pass
 TECHM,51,GHG Intensity,GHG Intensity,Pass
 LTIM,50,GHG Intensity | BRSR Core Assurance,GHG Intensity,Pass
 MPHASIS,48,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore,Pass
-PERSISTENT,46,Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Non-metro Wages Percentage | Related-Party Purchases Percentage | Related-Party Sales Percentage,,Pass
+PERSISTENT,46,Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Non-metro Wages Percentage | Related-Party Purchases Percentage | Related-Party Sales Percentage,Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore,Pass
 COFORGE,51,Related-Party Purchases Percentage,,Pass
 LTTS,50,GHG Intensity | BRSR Core Assurance,GHG Intensity,Pass
 TATAELXSI,49,GHG Intensity | Water Intensity per INR crore | Waste Intensity per INR crore,GHG Intensity | Water Intensity per INR crore | Waste Intensity per INR crore,Pass
@@ -36,7 +36,7 @@ SIS,52,,,Pass
 ZOMATO,52,,Scope 1 and 2 Emissions,Pass
 PAYTM,51,GHG Intensity,GHG Intensity,Pass
 POLICYBZR,51,Waste Intensity per INR crore,Waste Intensity per INR crore,Pass
-DELHIVERY,48,Energy Intensity | GHG Intensity | Energy Intensity per INR crore | Environmental Law Compliance,Energy Intensity | GHG Intensity | Total Energy Consumption | Scope 1 and 2 Emissions | Energy Intensity per INR crore | Top-10 Dealer Sales Concentration,Pass
+DELHIVERY,50,GHG Intensity | Environmental Law Compliance,GHG Intensity | Scope 1 and 2 Emissions | Top-10 Dealer Sales Concentration,Pass
 NAZARA,42,GHG Intensity | Water Intensity | Waste Recovered Percentage | Water Intensity per INR crore | Waste Intensity per INR crore | Hazardous Waste Percentage | Plastic and E-waste Percentage | Landfill Disposal Percentage | Waste Recycled or Reused Percentage | Non-metro Wages Percentage,GHG Intensity | Water Intensity | Scope 1 and 2 Emissions | Water Intensity per INR crore | Waste Intensity per INR crore | Total Water Withdrawal,Pass
 TATACOMM,51,GHG Intensity,GHG Intensity,Pass
 INDUSTOWER,52,,Total Energy Consumption | Scope 1 and 2 Emissions,Pass

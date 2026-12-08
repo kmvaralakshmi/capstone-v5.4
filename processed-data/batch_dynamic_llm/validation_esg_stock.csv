@@ -1,0 +1,5 @@
+Analysis,n,status,pearson_r,pearson_p,spearman_rho,spearman_p,reading
+ESG vs FY_Return_Pct,46,ok,-0.037,0.8096,0.098,0.517,"no statistically significant association (n=46, p=0.517)"
+ESG vs Return_1Y_Pct,46,ok,-0.229,0.1266,-0.152,0.3132,"no statistically significant association (n=46, p=0.127)"
+ESG vs Volatility_Pct,46,ok,-0.467,0.0011,-0.385,0.0083,moderate negative association (not causation)
+ESG vs Max_Drawdown_Pct,46,ok,0.366,0.0123,0.34,0.0207,moderate positive association (not causation)

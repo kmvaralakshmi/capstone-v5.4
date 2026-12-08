@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T03:55:42+00:00",
+  "generated": "2026-12-08T11:08:29+00:00",
   "scored_companies": 46,
   "analyses": {
     "nse_top200": {
@@ -14,7 +14,7 @@
           "Our_IT_Mean": 74.1,
           "Our_IT_Median": 74.8,
           "Our_IT_Min": 66.2,
-          "Our_IT_Max": 83.1,
+          "Our_IT_Max": 82.3,
           "n_our_IT_companies": 11,
           "NSE_IT_Avg": 77,
           "NSE_IT_Median": 78,
@@ -25,21 +25,21 @@
         },
         {
           "Pillar": "Environmental",
-          "Our_IT_Mean": 70.8,
+          "Our_IT_Mean": 70.7,
           "Our_IT_Median": 69.6,
           "Our_IT_Min": 56.4,
-          "Our_IT_Max": 87.4,
+          "Our_IT_Max": 86.6,
           "n_our_IT_companies": 11,
           "NSE_IT_Avg": 64,
           "NSE_IT_Median": 64,
           "NSE_IT_Min": 53,
           "NSE_IT_Max": 74,
-          "Mean_Difference": 6.8,
+          "Mean_Difference": 6.7,
           "Our_Mean_Within_NSE_Range": true
         },
         {
           "Pillar": "Social",
-          "Our_IT_Mean": 66.1,
+          "Our_IT_Mean": 66.0,
           "Our_IT_Median": 65.7,
           "Our_IT_Min": 61.3,
           "Our_IT_Max": 71.3,
@@ -48,12 +48,12 @@
           "NSE_IT_Median": 77,
           "NSE_IT_Min": 64,
           "NSE_IT_Max": 83,
-          "Mean_Difference": -9.9,
+          "Mean_Difference": -10.0,
           "Our_Mean_Within_NSE_Range": true
         },
         {
           "Pillar": "Governance",
-          "Our_IT_Mean": 85.2,
+          "Our_IT_Mean": 85.1,
           "Our_IT_Median": 83.9,
           "Our_IT_Min": 76.8,
           "Our_IT_Max": 94.2,
@@ -62,7 +62,7 @@
           "NSE_IT_Median": 82,
           "NSE_IT_Min": 80,
           "NSE_IT_Max": 94,
-          "Mean_Difference": 0.2,
+          "Mean_Difference": 0.1,
           "Our_Mean_Within_NSE_Range": true
         }
       ]
@@ -79,9 +79,9 @@
         },
         {
           "Metric": "Total Energy Consumption",
-          "Our_Pct_Companies_With_Verified_Value": 91.3,
+          "Our_Pct_Companies_With_Verified_Value": 93.5,
           "Reference_Pct_Companies_Reporting": 96,
-          "Difference_pp": -4.700000000000003
+          "Difference_pp": -2.5
         }
       ],
       "caveat": "reference = FY2022-23, 300 listed companies; ours = FY2024-25, a technology-heavy cohort; our rate counts values that passed the audit"
@@ -125,11 +125,11 @@
       "environmental_vs_hq_aqi": {
         "n": 46,
         "status": "ok",
-        "pearson_r": -0.136,
-        "pearson_p": 0.3661,
-        "spearman_rho": -0.135,
-        "spearman_p": 0.3712,
-        "reading": "no statistically significant association (n=46, p=0.366)"
+        "pearson_r": -0.147,
+        "pearson_p": 0.3301,
+        "spearman_rho": -0.138,
+        "spearman_p": 0.3588,
+        "reading": "no statistically significant association (n=46, p=0.330)"
       },
       "note": "air quality is local context, not evidence about the company"
     },
@@ -185,31 +185,31 @@
   "interpretations": {
     "nse_top200": {
       "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
-      "source": "rule_fallback"
+      "source": "rule"
     },
     "nse_cfa": {
-      "text": "The 'nse_cfa' validation result indicates that 73.9% of companies have verified values for Scope 1 and 2 emissions, compared to 94% of companies reporting. This represents a difference of -20.1%. The validation also shows that 91.3% of companies have verified values for total energy consumption, compared to 96% of companies reporting. This represents a difference of -4.7%. The validation rate counts values that passed the audit, which may not be representative of the entire population. The reference data is for FY2022-23, while our data is for FY2024-25, focusing on a technology-heavy cohort. These differences and caveats should be considered when interpreting the results.",
-      "source": "llm"
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule"
     },
     "esg_stock": {
-      "text": "The 'esg_stock' validation result is based on a small sample size of 7 companies, with insufficient data for 1-year return, volatility, and maximum drawdown metrics. The results cannot be generalized and should be interpreted with caution. Associations between ESG factors and financial performance are not causation and should not be used to make investment decisions. Limitations: The sample size is too small for the required metrics. ",
-      "source": "llm"
+      "text": "Not interpretable yet: insufficient sample (n=7); run in --dynamic mode so more companies have prices.",
+      "source": "rule"
     },
     "esg_news": {
-      "text": "The 'esg_news' validation result indicates an insufficient sample size (n=6) for sentiment analysis, negative share, negative events, and overall status. The run in --dynamic mode (GDELT) is recommended for more articles to improve the analysis. Associations between these metrics are not causation and should be interpreted with caution. Limitations include the need for a minimum sample size of 10 for each metric.",
-      "source": "llm"
+      "text": "Not interpretable yet: insufficient sample (n=6); run in --dynamic mode (GDELT) for more articles.",
+      "source": "rule"
     },
     "esg_air": {
-      "text": "The 'esg_air' validation result indicates a non-statistically significant association between environmental quality and the company's air quality index (AQI). The sample size is 46, and the p-value is 0.366, suggesting the association is not statistically significant. This means that while there is a slight negative correlation, it is not strong enough to be considered causation. The limitations of this analysis are that it is based on local environmental data and not necessarily representative of the company's overall performance or practices.",
-      "source": "llm"
+      "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
+      "source": "rule"
     },
     "sensitivity": {
       "text": "Across 300 perturbations the median Spearman correlation with the baseline ranking is 0.964 (5th percentile 0.931); rankings are robust to these choices.",
-      "source": "rule_fallback"
+      "source": "rule"
     },
     "calibration": {
       "text": "Results are statistical associations or descriptive comparisons; see the statistics and caveats.",
-      "source": "rule_fallback"
+      "source": "rule"
     }
   },
   "caveat": "All relationships are statistical associations, not causal claims."

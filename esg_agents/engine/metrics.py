@@ -72,8 +72,23 @@ METRIC_UNITS: Dict[str, tuple] = {
 METRIC_UNITS.update(CORE_UNITS)        # the BRSR Core KPIs added in v5.6 (engine/core_metrics.py)
 
 
-def _unit_key(filing: XbrlFiling, fact: Fact) -> str:
+# Original BRSR taxonomy (FY2022-23 filings): energy, water and waste facts are dimensionless ("pure") - the unit is not
+# written in the XBRL at all, only in the SEBI format they were typed into: energy "in Joules or multiples", water "in
+# kilolitres", waste "in metric tonnes". Those format units are the only defaults ever applied (and only to a "pure"
+# fact of an original-taxonomy filing). For water and waste they are the prescribed unit itself. For energy the format
+# only fixes the base unit (Joule), not the multiple, so the value starts out as Joules and the plausibility audit
+# (Agent 1 resolve_scale_issue: bounds + cross-checks, or the PDF) must establish the multiple; nothing is assumed.
+_LEGACY_FORMAT_UNIT = {"energy": "j", "water": "kl", "waste": "t"}
+
+
+def _legacy_unit_family(table: dict) -> Optional[str]:
+    return {id(_ENERGY_TO_KWH): "energy", id(_WATER_TO_KL): "water", id(_MASS_TO_T): "waste"}.get(id(table))
+
+
+def _unit_key(filing: XbrlFiling, fact: Fact, legacy_family: Optional[str] = None) -> str:
     m = filing.unit_label(fact).split(":")[-1].strip().lower()
+    if legacy_family and m in ("pure", "") and getattr(filing, "is_legacy_taxonomy", False):
+        return _LEGACY_FORMAT_UNIT[legacy_family]
     return m.replace("kilolitres", "kl").replace("kiloliters", "kl").replace("tonne", "t").replace("tonnes", "t")
 
 
@@ -87,9 +102,14 @@ def _scaled(filing: XbrlFiling, concept: str, table: dict, ctx: str = "DCYMain")
     f = _num(filing, concept, ctx)
     if f is None:
         return None, None, "concept not reported"
-    key = _unit_key(filing, f)
+    family = _legacy_unit_family(table)
+    key = _unit_key(filing, f, family)
     if key in table:
-        return f.value * table[key], f, ""
+        note = ""
+        if family and filing.is_legacy_taxonomy and key == _LEGACY_FORMAT_UNIT[family] \
+                and _unit_key(filing, f) not in table:
+            note = f"original BRSR taxonomy: no unit in the XBRL; SEBI format unit '{key}' applied"
+        return f.value * table[key], f, note
     return None, f, f"unrecognised unit label '{filing.unit_label(f)}'"
 
 

@@ -55,7 +55,8 @@ class FilingDiscoveryAgent(BaseAgent):
         self.queries = [query] if query else list(companies or [])
         self.hq_city = hq_city
         super().__init__(*args, **kw)
-        self.memory.update({"resolved": {}, "local": {}, "valid": {}, "attempts": {}, "finalized": False})
+        self.memory.update({"resolved": {}, "local": {}, "valid": {}, "attempts": {}, "finalized": False,
+                            "history": {}, "history_attempts": {}})
 
     def build_tools(self) -> List[Tool]:
         q = {"query": {"type": "string", "description": "company name or NSE symbol"}}
@@ -68,6 +69,8 @@ class FilingDiscoveryAgent(BaseAgent):
                  self.t_xbrl, {"company_code": {"type": "string"}}, ["company_code"]),
             Tool("fetch_pdf", "Download the BRSR PDF from the NSE listing attachment.",
                  self.t_pdf, {"company_code": {"type": "string"}}, ["company_code"]),
+            Tool("fetch_history", "Download the XBRL and PDF of an EARLIER financial year (latest 3 years are kept per company).",
+                 self.t_history, {"company_code": {"type": "string"}, "fy": {"type": "string"}}, ["company_code", "fy"]),
             Tool("validate_filings", "Validate downloaded XBRL/PDF files.",
                  self.t_validate, {"company_code": {"type": "string"}}, ["company_code"]),
             Tool("finalize", "Write filing_discovery.json.", self.t_finalize),
@@ -129,6 +132,11 @@ class FilingDiscoveryAgent(BaseAgent):
 
     def t_local(self, company_code: str) -> Dict[str, Any]:
         code = company_code.upper()
+        from . import filings
+        try:                                     # copy (never move) the old flat files into data/companies/<CODE>/<FY>/
+            filings.copy_legacy_to_company_folder(code)
+        except OSError:
+            pass
         pdf, xml = self._paths(code)
         self.memory["local"][code] = {"pdf": pdf.exists() and pdf.stat().st_size > 50_000,
                                       "xbrl": xml.exists() and xml.stat().st_size > 5_000}
@@ -173,6 +181,22 @@ class FilingDiscoveryAgent(BaseAgent):
         pdf.write_bytes(r.content)
         return {"ok": True, "saved": str(pdf.relative_to(ROOT)), "bytes": len(r.content)}
 
+    def t_history(self, company_code: str, fy: str) -> Dict[str, Any]:
+        """Same download logic as the target year (NSE BRSR listing / NSE attachment), for one earlier financial year.
+        A year that cannot be fetched is recorded as not available; this never fails the run."""
+        import os
+        from . import filings
+        code = company_code.upper()
+        self.memory["history_attempts"][(code, fy)] = True
+        rc, tail = 0, "skipped (ESG_SKIP_HISTORY_DOWNLOAD=1)"
+        if os.getenv("ESG_SKIP_HISTORY_DOWNLOAD", "0") != "1":
+            rc, tail = self._run_script(["tools/fetch_filing_history.py", "--company", code, "--fy", fy, "--delay", "0.5"], timeout=360)
+        x, p = filings.xbrl_path(code, fy), filings.pdf_path(code, fy)
+        self.memory["history"][(code, fy)] = {"xbrl": bool(x), "pdf": bool(p), "returncode": rc}
+        if not (x or p) and os.getenv("ESG_SKIP_HISTORY_DOWNLOAD", "0") != "1":
+            filings.mark_missing(code, fy)                       # retry after ESG_HISTORY_RETRY_HOURS, not on every run
+        return {"ok": bool(x or p), "company": code, "fy": fy, "xbrl": bool(x), "pdf": bool(p), "detail": tail}
+
     def t_validate(self, company_code: str) -> Dict[str, Any]:
         code = company_code.upper()
         pdf, xml = self._paths(code)
@@ -196,15 +220,30 @@ class FilingDiscoveryAgent(BaseAgent):
         return {"ok": True, "company": code, **res}
 
     def t_finalize(self) -> Dict[str, Any]:
+        hist: Dict[str, Dict[str, Any]] = {}
+        for (c, fy), v in self.memory["history"].items():
+            hist.setdefault(c, {})[fy] = {"xbrl": v["xbrl"], "pdf": v["pdf"],
+                                          "status": "available" if (v["xbrl"] or v["pdf"]) else "not available"}
+        for c in self.memory["valid"]:                                   # years skipped by the retry cooldown are reported too
+            for fy in __import__("esg_agents.filings", fromlist=["x"]).fy_list()[1:]:
+                if fy not in hist.get(c, {}):
+                    f = __import__("esg_agents.filings", fromlist=["x"])
+                    x, p = f.xbrl_path(c, fy), f.pdf_path(c, fy)
+                    hist.setdefault(c, {})[fy] = {"xbrl": bool(x), "pdf": bool(p),
+                                                  "status": "available" if (x or p) else "not available"}
         out = {"companies": {c: {"valid": self.memory["valid"].get(c, {}), "local": self.memory["local"].get(c, {})}
                              for c in self.memory["valid"]},
-               "queries": self.memory["resolved"]}
+               "queries": self.memory["resolved"], "earlier_years": hist}
         (PROCESSED / "filing_discovery.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
         none = [c for c, v in self.memory["valid"].items() if not (v["pdf"] or v["xbrl"])]
         self.board.post(self.agent_id, "filings", out,
                         severity="high" if none else "info")
         for c in none:
             self.add_finding("no_filings", "high", f"{c}: no valid BRSR PDF or XBRL could be found")
+        for c, years in hist.items():
+            gone = [fy for fy, v in years.items() if v["status"] == "not available"]
+            if gone:
+                self.add_finding("history_missing", "low", f"{c}: earlier year(s) not available: {', '.join(gone)} (the 3-year score re-normalises)")
         self.memory["finalized"] = True
         return {"ok": True, "no_filings": none}
 
@@ -219,8 +258,20 @@ class FilingDiscoveryAgent(BaseAgent):
                   and ("pdf", c) not in self.memory["attempts"] and self._listing_url(c)]
         need_val = [c for c in codes if c in self.memory["local"] and not need_x and not need_p
                     and c not in self.memory["valid"]]
+        import os
+        from . import filings
+        need_hist = []
+        if os.getenv("ESG_SKIP_HISTORY_DOWNLOAD", "0") != "1":           # target year first; earlier years after it validated
+            for c in codes:
+                if c not in self.memory["valid"]:
+                    continue
+                for fy in filings.fy_list()[1:]:
+                    if (c, fy) not in self.memory["history_attempts"] and not (filings.xbrl_path(c, fy) and filings.pdf_path(c, fy)) \
+                            and not filings.recently_missing(c, fy):
+                        need_hist.append((c, fy))
         return {"unresolved": unresolved, "need_check": need_check, "need_xbrl": need_x,
-                "need_pdf": need_p, "need_validation": need_val, "finalized": self.memory["finalized"]}
+                "need_pdf": need_p, "need_validation": need_val, "need_history": need_hist,
+                "finalized": self.memory["finalized"]}
 
     def is_done(self, s) -> Tuple[bool, str]:
         if s["finalized"]:
@@ -239,11 +290,17 @@ class FilingDiscoveryAgent(BaseAgent):
         if s["need_validation"]:
             # re-check local state first so validation sees freshly downloaded files
             return Decision("validate_filings", {"company_code": s["need_validation"][0]}, "verify files")
+        if s["need_history"]:
+            c, fy = s["need_history"][0]
+            return Decision("fetch_history", {"company_code": c, "fy": fy}, "keep the latest 3 financial years")
         return Decision("finalize", {}, "record the discovery result")
 
     def reflect(self, decision: Decision, result: Dict[str, Any]) -> None:
         if decision.tool in ("discover_xbrl", "fetch_pdf"):
             self.t_local(decision.args["company_code"])
+        if decision.tool == "fetch_history" and not result.get("ok"):
+            self.add_finding("history_missing", "low", f"{decision.args['company_code']}: FY{decision.args['fy']} filing not available "
+                             f"(recorded; the run continues): {str(result.get('detail', ''))[-120:]}")
         if decision.tool in ("discover_xbrl", "fetch_pdf") and not result.get("ok"):
             self.add_finding("download_failed", "medium",
                              f"{decision.args['company_code']}: {decision.tool} failed: "

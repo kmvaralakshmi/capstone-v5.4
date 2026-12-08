@@ -1,0 +1,4 @@
+Company_Code,Financial_Year,Status,XBRL,PDF,XBRL_File,PDF_File
+TCS,2024-25,available,True,True,data\companies\TCS\2024-25\TCS_BRSR_2024_25.xml,data\companies\TCS\2024-25\TCS_BR_24-25.pdf
+TCS,2023-24,available,True,True,data\companies\TCS\2023-24\TCS_BRSR_2023_24.xml,data\companies\TCS\2023-24\TCS_BR_23-24.pdf
+TCS,2022-23,available,True,True,data\companies\TCS\2022-23\TCS_BRSR_2022_23.xml,data\companies\TCS\2022-23\TCS_BR_22-23.pdf

@@ -1,0 +1,47 @@
+Company_Code,Company_Name,Stock_Ticker,Return_1M_Pct,Return_3M_Pct,Return_6M_Pct,Return_1Y_Pct,Return_3Y_Pct,FY_Return_Pct,Volatility_Pct,Max_Drawdown_Pct,Stock_Performance_Score,Data_Points,Window_End,Window_Policy,Data_Source,Coverage
+TCS,Tata Consultancy Services,TCS.NS,1.32,0.38,-13.31,-27.43,-9.06,-7.93,21.01,-23.51,6.91,722,2025-11-11,capped_to_offline_history,yfinance(cache),price_data
+INFY,Infosys,INFY.NS,2.48,7.46,-2.44,-17.73,-5.55,5.03,23.49,-21.46,7.35,722,2025-11-11,capped_to_offline_history,yfinance(cache),price_data
+WIPRO,Wipro,WIPRO.NS,-1.4,-0.01,-3.93,-15.71,19.74,8.16,29.03,-18.82,6.74,722,2025-11-11,capped_to_offline_history,yfinance(cache),price_data
+HCLTECH,HCL Technologies,HCLTECH.NS,5.04,4.73,-3.06,-15.92,42.55,2.3,23.67,-23.07,6.91,722,2025-11-11,capped_to_offline_history,yfinance(cache),price_data
+TECHM,Tech Mahindra,TECHM.NS,-2.96,-6.71,-10.46,-17.38,31.08,13.96,26.87,-22.28,7.7,722,2025-11-11,capped_to_offline_history,yfinance(cache),price_data
+LTIM,LTIMindtree,LTIM.NS,5.29,2.64,13.67,-27.32,-21.21,-8.01,28.93,-35.3,6.09,987,2026-12-08,latest_available,yfinance(cache),price_data
+MPHASIS,Mphasis,MPHASIS.NS,0.15,4.4,5.05,-15.13,1.04,1.56,32.05,-31.19,5.91,987,2026-12-08,latest_available,yfinance(cache),price_data
+PERSISTENT,Persistent Systems,PERSISTENT.NS,6.37,15.56,28.04,1.23,96.87,37.96,37.35,-23.2,6.96,987,2026-12-08,latest_available,yfinance(cache),price_data
+COFORGE,Coforge,COFORGE.NS,10.82,16.33,60.66,16.26,93.4,47.87,36.09,-26.54,7.65,987,2026-12-08,latest_available,yfinance(cache),price_data
+LTTS,L&T Technology Services,LTTS.NS,9.21,35.41,34.28,1.08,-7.18,-19.65,30.35,-25.22,5.09,987,2026-12-08,latest_available,yfinance(cache),price_data
+TATAELXSI,Tata Elxsi,TATAELXSI.NS,0.95,12.46,-7.76,-22.0,-53.51,-32.67,33.5,-42.32,4.26,987,2026-12-08,latest_available,yfinance(cache),price_data
+OFSS,Oracle Financial Services Software,OFSS.NS,-3.38,-17.66,0.63,20.86,130.24,-12.28,37.27,-43.64,4.43,987,2026-12-08,latest_available,yfinance(cache),price_data
+KPITTECH,KPIT Technologies,KPITTECH.NS,2.47,-1.11,-26.5,-54.47,-62.02,-12.18,38.6,-35.92,4.39,987,2026-12-08,latest_available,yfinance(cache),price_data
+CYIENT,Cyient,CYIENT.NS,30.08,30.83,64.49,24.46,-29.06,-36.96,39.72,-44.91,2.74,987,2026-12-08,latest_available,yfinance(cache),price_data
+BSOFT,Birlasoft,BSOFT.NS,-9.72,6.52,-6.06,-29.93,-54.55,-49.1,33.86,-50.5,2.91,987,2026-12-08,latest_available,yfinance(cache),price_data
+ZENSARTECH,Zensar Technologies,ZENSARTECH.NS,3.58,30.07,26.26,-19.74,12.69,14.87,42.71,-33.62,5.48,987,2026-12-08,latest_available,yfinance(cache),price_data
+TATATECH,Tata Technologies,TATATECH.NS,6.41,-11.28,-4.92,8.85,-42.74,-35.24,25.82,-44.74,4.91,746,2026-12-08,latest_available,yfinance(cache),price_data
+HAPPSTMNDS,Happiest Minds Technologies,HAPPSTMNDS.NS,-3.37,-12.44,-14.21,-38.44,-65.57,-25.08,27.61,-34.95,5.26,987,2026-12-08,latest_available,yfinance(cache),price_data
+SONATSOFTW,Sonata Software,SONATSOFTW.NS,-10.62,-16.55,-12.99,-35.48,-67.54,-51.73,46.7,-54.54,0.96,987,2026-12-08,latest_available,yfinance(cache),price_data
+NEWGEN,Newgen Software Technologies,NEWGEN.NS,-1.76,-16.34,-11.77,-49.16,-39.36,25.41,55.99,-47.69,5.09,987,2026-12-08,latest_available,yfinance(cache),price_data
+TANLA,Tanla Platforms,TANLA.NS,2.68,29.84,28.46,24.74,-27.24,-44.5,41.98,-57.83,1.83,987,2026-12-08,latest_available,yfinance(cache),price_data
+INTELLECT,Intellect Design Arena,INTELLECT.NS,13.54,-16.25,-22.94,-43.34,-25.68,-35.87,45.17,-42.38,2.17,987,2026-12-08,latest_available,yfinance(cache),price_data
+ROUTE,Route Mobile,ROUTE.NS,-2.3,-12.49,-17.49,-32.96,-71.71,-42.34,35.93,-50.69,3.04,987,2026-12-08,latest_available,yfinance(cache),price_data
+RATEGAIN,RateGain Travel Technologies,RATEGAIN.NS,-3.04,-21.18,-9.39,3.01,4.29,-39.7,40.55,-49.29,2.43,986,2026-12-08,latest_available,yfinance(cache),price_data
+ECLERX,eClerx Services,ECLERX.NS,4.79,-17.71,13.12,-32.75,24.39,16.03,35.28,-34.5,7.04,987,2026-12-08,latest_available,yfinance(cache),price_data
+DATAMATICS,Datamatics Global Services,DATAMATICS.NS,-3.38,-4.8,-9.37,-12.05,-1.82,10.94,49.41,-26.86,4.48,987,2026-12-08,latest_available,yfinance(cache),price_data
+MASTEK,Mastek,MASTEK.NS,0.08,-9.21,-7.42,-29.47,-37.04,-16.31,39.75,-35.39,3.96,987,2026-12-08,latest_available,yfinance(cache),price_data
+SONACOMS,Sona BLW Precision Forgings,SONACOMS.NS,5.81,21.6,62.45,101.03,71.53,-32.59,33.6,-38.52,4.3,987,2026-12-08,latest_available,yfinance(cache),price_data
+HGS,Hinduja Global Solutions,HGS.NS,-5.48,-15.45,-18.05,-27.51,-66.85,-40.78,36.38,-50.09,2.91,987,2026-12-08,latest_available,yfinance(cache),price_data
+NIITLTD,NIIT,NIITLTD.NS,-4.68,-27.96,-29.98,-22.52,-39.75,11.13,60.24,-52.6,4.26,987,2026-12-08,latest_available,yfinance(cache),price_data
+AFFLE,Affle India,AFFLE.NS,-1.42,-0.4,6.71,-0.44,35.0,49.09,36.28,-24.41,7.7,987,2026-12-08,latest_available,yfinance(cache),price_data
+MPSLTD,MPS,MPSLTD.NS,-4.23,-21.71,16.83,3.72,27.63,84.76,47.25,-24.27,6.26,986,2026-12-08,latest_available,yfinance(cache),price_data
+SUBEXLTD,Subex,SUBEXLTD.NS,19.32,4.06,92.96,74.76,-40.53,-61.33,46.87,-67.79,0.74,987,2026-12-08,latest_available,yfinance(cache),price_data
+SIS,Security and Intelligence Services,SIS.NS,-4.3,-12.55,-11.19,14.81,-21.26,-25.43,28.96,-39.06,4.96,987,2026-12-08,latest_available,yfinance(cache),price_data
+ZOMATO,Eternal (formerly Zomato),ETERNAL.NS,4.39,17.97,54.45,33.01,220.3,9.32,42.5,-33.51,5.04,987,2026-12-08,latest_available,yfinance(cache),price_data
+PAYTM,One 97 Communications,PAYTM.NS,-1.45,5.51,64.37,33.38,168.33,92.94,54.36,-34.84,6.22,987,2026-12-08,latest_available,yfinance(cache),price_data
+POLICYBZR,PB Fintech,POLICYBZR.NS,25.67,-34.36,-19.95,-37.37,48.15,35.62,46.41,-39.89,5.74,986,2026-12-08,latest_available,yfinance(cache),price_data
+DELHIVERY,Delhivery,DELHIVERY.NS,7.39,2.25,5.86,16.86,20.85,-43.27,34.37,-48.27,3.09,987,2026-12-08,latest_available,yfinance(cache),price_data
+NAZARA,Nazara Technologies,NAZARA.NS,-5.44,4.7,38.47,71.42,93.39,36.79,43.66,-21.14,6.04,987,2026-12-08,latest_available,yfinance(cache),price_data
+TATACOMM,Tata Communications,TATACOMM.NS,3.29,0.2,-11.11,-3.06,2.89,-22.51,28.98,-39.03,5.13,987,2026-12-08,latest_available,yfinance(cache),price_data
+INDUSTOWER,Indus Towers,INDUSTOWER.NS,-0.4,2.4,-8.92,-5.21,99.01,6.06,36.77,-30.7,5.57,987,2026-12-08,latest_available,yfinance(cache),price_data
+BHARTIARTL,Bharti Airtel,BHARTIARTL.NS,4.47,10.38,12.18,30.87,145.29,42.39,23.53,-13.89,9.09,722,2025-11-11,capped_to_offline_history,yfinance(cache),price_data
+TEJASNET,Tejas Networks,TEJASNET.NS,-2.2,-30.57,-24.21,-13.23,-49.74,4.39,59.46,-55.26,3.57,987,2026-12-08,latest_available,yfinance(cache),price_data
+REDINGTON,Redington,REDINGTON.NS,-4.17,-15.73,31.0,17.51,85.01,15.72,42.04,-28.23,5.78,987,2026-12-08,latest_available,yfinance(cache),price_data
+MAZDOCK,Mazagon Dock Shipbuilders,MAZDOCK.NS,3.73,-21.02,-20.01,-21.57,83.97,164.27,66.52,-32.27,6.0,987,2026-12-08,latest_available,yfinance(cache),price_data
+TITAN,Titan Company,TITAN.NS,7.89,9.34,6.99,18.89,47.57,-18.06,24.15,-21.28,5.91,722,2025-11-11,capped_to_offline_history,yfinance(cache),price_data

@@ -114,6 +114,8 @@ def fingerprint(folder: Path, company: Optional[str] = None) -> Optional[str]:
     rows(_frame(folder, "greenwashing_claims.csv"), ["Company_Code", "Claim_ID"],
          ["Verdict", "LLM_Verdict", "Judgement_Source", "Confidence"], "C")
     rows(_frame(folder, "greenwashing_detection.csv"), ["Company_Code"], ["Inconsistency_Risk_Score", "Trust_Score"], "G")
+    rows(_frame(folder, "esg_year_scores.csv"), ["Company_Code", "Financial_Year"],           # per-year scores are results too
+         ["Status", "BRSR_Score", "Environmental_Score", "Social_Score", "Governance_Score", "Usable_Metrics"], "Y")
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest() if parts else None
 
 

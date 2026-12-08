@@ -1,0 +1,438 @@
+{
+  "run_id": "20261207_090111",
+  "finished": "2026-12-07T03:32:48+00:00",
+  "mode": "offline",
+  "llm_mode": false,
+  "llm": "none (deterministic policies)",
+  "llm_problem": null,
+  "dynamic": false,
+  "companies": null,
+  "agents": [
+    {
+      "agent_id": "agent1",
+      "name": "Agent 1 - BRSR Extraction & Audit Agent",
+      "status": "completed",
+      "steps": 225,
+      "seconds": 49.95,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 225,
+        "guardrail": 0
+      },
+      "summary": "all companies extracted, corroborated and audited; files written",
+      "findings": [],
+      "artifacts": [
+        ".batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\brsr_extracted_metrics.csv",
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent1_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent2",
+      "name": "Agent 2 - Environmental Context Agent",
+      "status": "completed",
+      "steps": 49,
+      "seconds": 53.9,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 49,
+        "guardrail": 0
+      },
+      "summary": "46/46 companies have an environmental score",
+      "findings": [],
+      "artifacts": [
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\company_location_environmental_risk.csv",
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent2_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "off",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent3",
+      "name": "Agent 3 - ESG News Sentiment Agent",
+      "status": "completed",
+      "steps": 6,
+      "seconds": 10.72,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 6,
+        "guardrail": 0
+      },
+      "summary": "news sentiment written with reliability and shrinkage",
+      "findings": [
+        {
+          "kind": "relaxed_attribution",
+          "severity": "low",
+          "message": "strict title attribution left <40% of companies with 5+ articles; relaxed to lead-text attribution"
+        }
+      ],
+      "artifacts": [
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\esg_news_sentiment.csv",
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent3_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {
+        "rule": 14
+      },
+      "judge_calls": 14,
+      "judge_seconds": 0.003,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent4",
+      "name": "Agent 4 - Market Performance Agent",
+      "status": "completed",
+      "steps": 2,
+      "seconds": 11.41,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 2,
+        "guardrail": 0
+      },
+      "summary": "7/46 companies have market data",
+      "findings": [
+        {
+          "kind": "market_coverage_gap",
+          "severity": "high",
+          "message": "39/46 companies have no price history"
+        }
+      ],
+      "artifacts": [
+        ".batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\stock_esg_correlation.csv",
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent4_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent5",
+      "name": "Agent 5 - Disclosure-Consistency Agent",
+      "status": "completed",
+      "steps": 321,
+      "seconds": 10.5,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 321,
+        "guardrail": 0
+      },
+      "summary": "227 claims investigated for 46 companies",
+      "findings": [],
+      "artifacts": [
+        ".batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\greenwashing_detection.csv",
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent5_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {
+        "rule": 227
+      },
+      "judge_calls": 227,
+      "judge_seconds": 0.008,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent6",
+      "name": "Agent 6 - Master ESG Scoring Agent",
+      "status": "completed",
+      "steps": 48,
+      "seconds": 2.32,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 48,
+        "guardrail": 0
+      },
+      "summary": "46 companies scored or withheld",
+      "findings": [],
+      "artifacts": [
+        "esg_master_scores.csv",
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent6_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent7",
+      "name": "Agent 7 - Explanation Agent",
+      "status": "completed",
+      "steps": 94,
+      "seconds": 2.26,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 94,
+        "guardrail": 0
+      },
+      "summary": "46 explanations (0 LLM-written, verified)",
+      "findings": [],
+      "artifacts": [
+        ".batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\multi_agent_explanations.csv",
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent7_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 300,
+      "judge_time_budget_seconds": 1800.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent8",
+      "name": "Agent 8 - Validation & Research Agent",
+      "status": "completed",
+      "steps": 10,
+      "seconds": 28.46,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 10,
+        "guardrail": 0
+      },
+      "summary": "validation_summary.json written",
+      "findings": [],
+      "artifacts": [
+        "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\agent_traces\\agent8_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {
+        "rule": 7
+      },
+      "judge_calls": 7,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    }
+  ],
+  "timing": {
+    "run_id": "20261207_090111",
+    "company": "all",
+    "started": "2026-12-07T03:31:11+00:00",
+    "total_seconds": 97.531,
+    "stage_wall_total_seconds": 97.51,
+    "overhead_seconds": 0.021,
+    "stages": {
+      "acquisition": {
+        "sum_seconds": 126.019,
+        "spans": 4,
+        "stage_wall_seconds": 53.906
+      },
+      "consistency": {
+        "sum_seconds": 10.505,
+        "spans": 1,
+        "stage_wall_seconds": 10.509
+      },
+      "scoring": {
+        "sum_seconds": 2.32,
+        "spans": 1,
+        "stage_wall_seconds": 2.325
+      },
+      "explanation": {
+        "sum_seconds": 2.293,
+        "spans": 1,
+        "stage_wall_seconds": 2.298
+      },
+      "validation": {
+        "sum_seconds": 28.466,
+        "spans": 1,
+        "stage_wall_seconds": 28.472
+      }
+    },
+    "fetches": {
+      "market:TCS.NS": 0.721,
+      "market:INFY.NS": 0.059,
+      "market:WIPRO.NS": 0.12,
+      "market:HCLTECH.NS": 0.804,
+      "market:TECHM.NS": 1.012,
+      "market:LTIM.NS": 0.175,
+      "market:MPHASIS.NS": 0.142,
+      "market:PERSISTENT.NS": 0.268,
+      "market:COFORGE.NS": 0.137,
+      "market:LTTS.NS": 0.206,
+      "market:TATAELXSI.NS": 0.142,
+      "market:OFSS.NS": 0.158,
+      "market:KPITTECH.NS": 0.207,
+      "market:CYIENT.NS": 0.144,
+      "market:BSOFT.NS": 0.222,
+      "market:ZENSARTECH.NS": 0.176,
+      "market:TATATECH.NS": 0.145,
+      "market:HAPPSTMNDS.NS": 0.252,
+      "market:SONATSOFTW.NS": 0.174,
+      "market:NEWGEN.NS": 0.207,
+      "market:TANLA.NS": 0.206,
+      "market:INTELLECT.NS": 0.223,
+      "market:ROUTE.NS": 0.157,
+      "market:RATEGAIN.NS": 0.174,
+      "market:ECLERX.NS": 0.31,
+      "market:DATAMATICS.NS": 0.129,
+      "market:MASTEK.NS": 0.191,
+      "market:SONACOMS.NS": 0.069,
+      "market:HGS.NS": 0.232,
+      "market:NIITLTD.NS": 0.017,
+      "market:AFFLE.NS": 0.03,
+      "market:MPSLTD.NS": 0.011,
+      "market:SUBEXLTD.NS": 0.017,
+      "market:SIS.NS": 0.01,
+      "market:ETERNAL.NS": 0.022,
+      "market:PAYTM.NS": 0.01,
+      "market:POLICYBZR.NS": 0.018,
+      "market:DELHIVERY.NS": 0.009,
+      "market:NAZARA.NS": 0.009,
+      "market:TATACOMM.NS": 0.013,
+      "market:INDUSTOWER.NS": 0.009,
+      "market:BHARTIARTL.NS": 0.035,
+      "market:TEJASNET.NS": 0.016,
+      "market:REDINGTON.NS": 0.012,
+      "market:MAZDOCK.NS": 0.015,
+      "market:TITAN.NS": 0.046
+    },
+    "bottleneck": {
+      "name": "Agent 2 - Environmental Context Agent",
+      "seconds": 53.898
+    },
+    "fallbacks_used": [],
+    "failures": [
+      "market:LTIM.NS",
+      "market:MPHASIS.NS",
+      "market:PERSISTENT.NS",
+      "market:COFORGE.NS",
+      "market:LTTS.NS",
+      "market:TATAELXSI.NS",
+      "market:OFSS.NS",
+      "market:KPITTECH.NS",
+      "market:CYIENT.NS",
+      "market:BSOFT.NS",
+      "market:ZENSARTECH.NS",
+      "market:TATATECH.NS",
+      "market:HAPPSTMNDS.NS",
+      "market:SONATSOFTW.NS",
+      "market:NEWGEN.NS",
+      "market:TANLA.NS",
+      "market:INTELLECT.NS",
+      "market:ROUTE.NS",
+      "market:RATEGAIN.NS",
+      "market:ECLERX.NS",
+      "market:DATAMATICS.NS",
+      "market:MASTEK.NS",
+      "market:SONACOMS.NS",
+      "market:HGS.NS",
+      "market:NIITLTD.NS",
+      "market:AFFLE.NS",
+      "market:MPSLTD.NS",
+      "market:SUBEXLTD.NS",
+      "market:SIS.NS",
+      "market:ETERNAL.NS",
+      "market:PAYTM.NS",
+      "market:POLICYBZR.NS",
+      "market:DELHIVERY.NS",
+      "market:NAZARA.NS",
+      "market:TATACOMM.NS",
+      "market:INDUSTOWER.NS",
+      "market:TEJASNET.NS",
+      "market:REDINGTON.NS",
+      "market:MAZDOCK.NS"
+    ]
+  }
+}

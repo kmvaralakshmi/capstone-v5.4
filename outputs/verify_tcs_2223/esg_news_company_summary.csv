@@ -1,0 +1,2 @@
+Company_Code,Articles,Raw_Sentiment,Shrunk_Sentiment,Sentiment_Reliability,Positive_Share,Negative_Share,News_Sentiment_Score_10,General_Articles,General_Sentiment_Shrunk,Environmental_Events,Social_Events,Governance_Events,Negative_Events,Corpus_Source
+TCS,1,-0.268,-0.0447,0.167,0.0,1.0,4.78,17,0.0743,0,1,0,1,bundled csv

@@ -1,0 +1,344 @@
+{
+  "run_id": "20261208_154335",
+  "finished": "2026-12-08T10:13:38+00:00",
+  "mode": "offline",
+  "llm_mode": false,
+  "llm": "none (deterministic policies)",
+  "llm_problem": null,
+  "dynamic": false,
+  "companies": [
+    "TCS"
+  ],
+  "agents": [
+    {
+      "agent_id": "agent0",
+      "name": "Agent 0 - Filing Discovery Agent",
+      "status": "completed",
+      "steps": 4,
+      "seconds": 0.3,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      },
+      "summary": "1 company/companies have validated filing status",
+      "findings": [],
+      "artifacts": [
+        "outputs\\verify_tcs_2223\\agent_traces\\agent0_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": [],
+      "resolved_codes": [
+        "TCS"
+      ]
+    },
+    {
+      "agent_id": "agent1",
+      "name": "Agent 1 - BRSR Extraction & Audit Agent",
+      "status": "completed",
+      "steps": 4,
+      "seconds": 2.35,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      },
+      "summary": "all companies extracted, corroborated and audited; files written",
+      "findings": [],
+      "artifacts": [
+        "verify_tcs_2223\\brsr_extracted_metrics.csv",
+        "outputs\\verify_tcs_2223\\agent_traces\\agent1_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent2",
+      "name": "Agent 2 - Environmental Context Agent",
+      "status": "completed",
+      "steps": 4,
+      "seconds": 2.22,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      },
+      "summary": "1/1 companies have an environmental score",
+      "findings": [],
+      "artifacts": [
+        "outputs\\verify_tcs_2223\\company_location_environmental_risk.csv",
+        "outputs\\verify_tcs_2223\\agent_traces\\agent2_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "off",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent3",
+      "name": "Agent 3 - ESG News Sentiment Agent",
+      "status": "completed",
+      "steps": 5,
+      "seconds": 1.74,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 5,
+        "guardrail": 0
+      },
+      "summary": "news sentiment written with reliability and shrinkage",
+      "findings": [],
+      "artifacts": [
+        "outputs\\verify_tcs_2223\\esg_news_sentiment.csv",
+        "outputs\\verify_tcs_2223\\agent_traces\\agent3_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {
+        "rule": 4
+      },
+      "judge_calls": 4,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent4",
+      "name": "Agent 4 - Market Performance Agent",
+      "status": "completed",
+      "steps": 2,
+      "seconds": 0.76,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 2,
+        "guardrail": 0
+      },
+      "summary": "1/1 companies have market data",
+      "findings": [],
+      "artifacts": [
+        "verify_tcs_2223\\stock_esg_correlation.csv",
+        "outputs\\verify_tcs_2223\\agent_traces\\agent4_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent5",
+      "name": "Agent 5 - Disclosure-Consistency Agent",
+      "status": "completed",
+      "steps": 13,
+      "seconds": 0.12,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 13,
+        "guardrail": 0
+      },
+      "summary": "9 claims investigated for 1 companies",
+      "findings": [],
+      "artifacts": [
+        "verify_tcs_2223\\greenwashing_detection.csv",
+        "outputs\\verify_tcs_2223\\agent_traces\\agent5_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {
+        "rule": 9
+      },
+      "judge_calls": 9,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent6",
+      "name": "Agent 6 - Master ESG Scoring Agent",
+      "status": "completed",
+      "steps": 3,
+      "seconds": 0.08,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 3,
+        "guardrail": 0
+      },
+      "summary": "1 companies scored or withheld",
+      "findings": [],
+      "artifacts": [
+        "esg_master_scores.csv",
+        "outputs\\verify_tcs_2223\\agent_traces\\agent6_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    },
+    {
+      "agent_id": "agent7",
+      "name": "Agent 7 - Explanation Agent",
+      "status": "completed",
+      "steps": 4,
+      "seconds": 0.03,
+      "decisions_by_source": {
+        "llm": 0,
+        "policy": 4,
+        "guardrail": 0
+      },
+      "summary": "1 explanations (0 LLM-written, verified)",
+      "findings": [],
+      "artifacts": [
+        "verify_tcs_2223\\multi_agent_explanations.csv",
+        "outputs\\verify_tcs_2223\\agent_traces\\agent7_trace.json"
+      ],
+      "llm_mode": false,
+      "llm_errors": [],
+      "judgements_by_source": {},
+      "judge_calls": 0,
+      "judge_seconds": 0.0,
+      "judge_budget": 40,
+      "judge_time_budget_seconds": 420.0,
+      "judge_budget_reached": false,
+      "judge_time_budget_reached": false,
+      "planner_mode": "recover",
+      "llm_planning_calls": 0,
+      "llm_planning_decisions": 0,
+      "llm_judgements": 0,
+      "budget_reason": "none",
+      "llm_planning_seconds": 0.0,
+      "llm_judging_seconds": 0.0,
+      "guardrail_rejections": []
+    }
+  ],
+  "timing": {
+    "run_id": "20261208_154335",
+    "company": "TCS",
+    "started": "2026-12-08T10:13:35+00:00",
+    "total_seconds": 2.923,
+    "stage_wall_total_seconds": 2.919,
+    "overhead_seconds": 0.004,
+    "stages": {
+      "discovery": {
+        "sum_seconds": 0.302,
+        "spans": 1,
+        "stage_wall_seconds": 0.305
+      },
+      "acquisition": {
+        "sum_seconds": 7.114,
+        "spans": 4,
+        "stage_wall_seconds": 2.378
+      },
+      "consistency": {
+        "sum_seconds": 0.124,
+        "spans": 1,
+        "stage_wall_seconds": 0.125
+      },
+      "scoring": {
+        "sum_seconds": 0.081,
+        "spans": 1,
+        "stage_wall_seconds": 0.083
+      },
+      "explanation": {
+        "sum_seconds": 0.027,
+        "spans": 1,
+        "stage_wall_seconds": 0.028
+      }
+    },
+    "fetches": {
+      "market:TCS.NS": 0.614
+    },
+    "bottleneck": {
+      "name": "Agent 1 - BRSR Extraction & Audit Agent",
+      "seconds": 2.349
+    },
+    "fallbacks_used": [],
+    "failures": []
+  }
+}

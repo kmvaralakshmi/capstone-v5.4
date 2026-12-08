@@ -1,6 +1,6 @@
 Pillar,Metric,n,Mean_Score,Share_at_ceiling,Share_at_floor,Flag
-Environmental,Energy Intensity,43,6.18,0.07,0.09,
-Environmental,Energy Intensity per INR crore,39,4.04,0.08,0.05,
+Environmental,Energy Intensity,44,6.07,0.07,0.09,
+Environmental,Energy Intensity per INR crore,40,3.94,0.07,0.07,
 Environmental,Environmental Data Assurance Coverage,46,5.97,0.46,0.26,
 Environmental,Environmental Law Compliance,40,9.75,0.97,0.03,saturated: cannot discriminate
 Environmental,GHG Intensity,20,7.15,0.2,0.05,

@@ -1,0 +1,202 @@
+timestamp,company_code,company_name,financial_year,source,action,status,file,sha256,reason
+2026-12-07T14:31:54,TCS,Tata Consultancy Services,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-07T14:31:56,TCS,Tata Consultancy Services,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TCS\2023-24\TCS_BR_23-24.pdf,a76dddc8d582f4a0b6d36c87e0e3ded356f2a52f16fcc62b015798322298c43e,standalone BRSR validated
+2026-12-07T14:32:03,TCS,Tata Consultancy Services,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-07T14:32:04,TCS,Tata Consultancy Services,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TCS\2022-23\TCS_BR_22-23.pdf,ac3b4785146a8b5883567ca5601110211a141d5043b31c70c0556a6d45c43677,standalone BRSR validated
+2026-12-08T16:25:53,INFY,Infosys,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for INFY
+2026-12-08T16:25:53,INFY,Infosys,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:25:56,INFY,Infosys,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for INFY
+2026-12-08T16:25:56,INFY,Infosys,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:25:59,WIPRO,Wipro,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:00,WIPRO,Wipro,2023-24,NSE,VALIDATION,FAILED,D:\capstone-v5.4\data\companies\WIPRO\2023-24\WIPRO_BR_23-24.pdf.download.tmp,d8b02492aeadf082227604a2fccdabfa69685fd18285175c5f9ff7457217f53f,FY 2023-24 could not be confirmed
+2026-12-08T16:26:00,WIPRO,Wipro,2023-24,all sources,PENDING,PENDING,,,all configured sources failed validation/download
+2026-12-08T16:26:02,WIPRO,Wipro,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:04,WIPRO,Wipro,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\WIPRO\2022-23\WIPRO_BR_22-23.pdf,ee1ae15ac0267d32b5b70d6a1dc026531d23cc36c179090900ae9f8e9e202e11,standalone BRSR validated
+2026-12-08T16:26:07,HCLTECH,HCL Technologies,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:08,HCLTECH,HCL Technologies,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\HCLTECH\2023-24\HCLTECH_BR_23-24.pdf,e63a046ea5bb3309a2b7c756b162955c8adc4d4642c3caca4795140dbbcc8e4c,standalone BRSR validated
+2026-12-08T16:26:10,HCLTECH,HCL Technologies,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for HCLTECH
+2026-12-08T16:26:10,HCLTECH,HCL Technologies,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:13,TECHM,Tech Mahindra,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:15,TECHM,Tech Mahindra,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TECHM\2023-24\TECHM_BR_23-24.pdf,09502578131122f4d43805cfd3e2ccd1a86042b0ea3563900be502202c68a238,standalone BRSR validated
+2026-12-08T16:26:19,TECHM,Tech Mahindra,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for TECHM
+2026-12-08T16:26:19,TECHM,Tech Mahindra,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:22,LTIM,LTIMindtree,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for LTIM
+2026-12-08T16:26:22,LTIM,LTIMindtree,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:25,LTIM,LTIMindtree,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for LTIM
+2026-12-08T16:26:25,LTIM,LTIMindtree,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:28,MPHASIS,Mphasis,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for MPHASIS
+2026-12-08T16:26:28,MPHASIS,Mphasis,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:31,MPHASIS,Mphasis,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for MPHASIS
+2026-12-08T16:26:31,MPHASIS,Mphasis,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:34,PERSISTENT,Persistent Systems,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:36,PERSISTENT,Persistent Systems,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\PERSISTENT\2023-24\PERSISTENT_BR_23-24.pdf,19c2ded45db9821c861037db2c17e70aef800639007af0549a09bd9b55c129bb,standalone BRSR validated
+2026-12-08T16:26:39,PERSISTENT,Persistent Systems,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:41,PERSISTENT,Persistent Systems,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\PERSISTENT\2022-23\PERSISTENT_BR_22-23.pdf,8fb8f9e594b4a4560a46b80b2deab6f6009fb34240f67348a06281b15adc9b84,standalone BRSR validated
+2026-12-08T16:26:44,COFORGE,Coforge,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for COFORGE
+2026-12-08T16:26:44,COFORGE,Coforge,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:47,COFORGE,Coforge,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for COFORGE
+2026-12-08T16:26:47,COFORGE,Coforge,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:26:50,LTTS,L&T Technology Services,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:53,LTTS,L&T Technology Services,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\LTTS\2023-24\LTTS_BR_23-24.pdf,beb0ad3abd537e290df44c760dbbbe05a43a1a4749401d7fc0541979b896fbb5,standalone BRSR validated
+2026-12-08T16:26:56,LTTS,L&T Technology Services,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:26:58,LTTS,L&T Technology Services,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\LTTS\2022-23\LTTS_BR_22-23.pdf,0da2a7e88a78b9fa4a2b2db06322c71dfe0d7c77478c42403b3e37e8c4f0d177,standalone BRSR validated
+2026-12-08T16:27:01,TATAELXSI,Tata Elxsi,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:03,TATAELXSI,Tata Elxsi,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TATAELXSI\2023-24\TATAELXSI_BR_23-24.pdf,86978d3a0f0485787fb03e732eda44a6db8a41e18ad12a7c3c634a6136a619a8,standalone BRSR validated
+2026-12-08T16:27:06,TATAELXSI,Tata Elxsi,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:08,TATAELXSI,Tata Elxsi,2022-23,NSE,VALIDATION,FAILED,D:\capstone-v5.4\data\companies\TATAELXSI\2022-23\TATAELXSI_BR_22-23.pdf.download.tmp,fa5547ab93cbc0c0b4d2d005572883373851993ca144aa0221fed612ccc04a7e,BRSR content could not be confirmed
+2026-12-08T16:27:08,TATAELXSI,Tata Elxsi,2022-23,all sources,PENDING,PENDING,,,all configured sources failed validation/download
+2026-12-08T16:27:11,OFSS,Oracle Financial Services Software,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:13,OFSS,Oracle Financial Services Software,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\OFSS\2023-24\OFSS_BR_23-24.pdf,4727dcdd51c0451c4eafb4334bb262449fb0672546191a734ec3fe140b93586c,standalone BRSR validated
+2026-12-08T16:27:17,OFSS,Oracle Financial Services Software,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:19,OFSS,Oracle Financial Services Software,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\OFSS\2022-23\OFSS_BR_22-23.pdf,7602eff281c69cbf0611fb1d7a3841997c4382480bb3c2ac015364425e622163,standalone BRSR validated
+2026-12-08T16:27:23,KPITTECH,KPIT Technologies,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for KPITTECH
+2026-12-08T16:27:23,KPITTECH,KPIT Technologies,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:27:26,KPITTECH,KPIT Technologies,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for KPITTECH
+2026-12-08T16:27:26,KPITTECH,KPIT Technologies,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:27:29,CYIENT,Cyient,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for CYIENT
+2026-12-08T16:27:29,CYIENT,Cyient,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:27:32,CYIENT,Cyient,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:34,CYIENT,Cyient,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\CYIENT\2022-23\CYIENT_BR_22-23.pdf,99af9447f8532d53f675f8f55d2b3dd8cd00dfcde05552a2eb038af70e825a3e,standalone BRSR validated
+2026-12-08T16:27:37,BSOFT,Birlasoft,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:40,BSOFT,Birlasoft,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\BSOFT\2023-24\BSOFT_BR_23-24.pdf,a50fca43ad37ce1f6097c775806b96a3d19d49be6812b44a736a8c7e63f42f58,standalone BRSR validated
+2026-12-08T16:27:43,BSOFT,Birlasoft,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:45,BSOFT,Birlasoft,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\BSOFT\2022-23\BSOFT_BR_22-23.pdf,a623698b0ddd75a83feae83d37002a6ebfcfa4c77fdd139dd2c1e360d836b978,standalone BRSR validated
+2026-12-08T16:27:48,ZENSARTECH,Zensar Technologies,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:27:50,ZENSARTECH,Zensar Technologies,2023-24,NSE,VALIDATION,FAILED,D:\capstone-v5.4\data\companies\ZENSARTECH\2023-24\ZENSARTECH_BR_23-24.pdf.download.tmp,3aff78305f3b9572aa8ddf04c4379d352399a44ca68373219e707cabfcd840a3,BRSR content could not be confirmed
+2026-12-08T16:27:50,ZENSARTECH,Zensar Technologies,2023-24,all sources,PENDING,PENDING,,,all configured sources failed validation/download
+2026-12-08T16:27:53,ZENSARTECH,Zensar Technologies,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for ZENSARTECH
+2026-12-08T16:27:53,ZENSARTECH,Zensar Technologies,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:27:56,TATATECH,Tata Technologies,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for TATATECH
+2026-12-08T16:27:56,TATATECH,Tata Technologies,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:27:59,TATATECH,Tata Technologies,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for TATATECH
+2026-12-08T16:27:59,TATATECH,Tata Technologies,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:28:02,HAPPSTMNDS,Happiest Minds Technologies,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for HAPPSTMNDS
+2026-12-08T16:28:02,HAPPSTMNDS,Happiest Minds Technologies,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:28:05,HAPPSTMNDS,Happiest Minds Technologies,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:28:08,HAPPSTMNDS,Happiest Minds Technologies,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\HAPPSTMNDS\2022-23\HAPPSTMNDS_BR_22-23.pdf,66515644583cfe33754eb2d3a88e32cc658b36ce6f39848c5b3b476943586003,standalone BRSR validated
+2026-12-08T16:28:11,SONATSOFTW,Sonata Software,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:28:13,SONATSOFTW,Sonata Software,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\SONATSOFTW\2023-24\SONATSOFTW_BR_23-24.pdf,b665d47c9ceb33c7245cafe32981c2c594c8c0eba68c7e3596dc057583acd252,standalone BRSR validated
+2026-12-08T16:28:17,SONATSOFTW,Sonata Software,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:28:19,SONATSOFTW,Sonata Software,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\SONATSOFTW\2022-23\SONATSOFTW_BR_22-23.pdf,55fb40cf2da7094c39202885a5a70d18c442b66f34f529c4168db91155bed4f2,standalone BRSR validated
+2026-12-08T16:28:23,NEWGEN,Newgen Software Technologies,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:28:25,NEWGEN,Newgen Software Technologies,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\NEWGEN\2023-24\NEWGEN_BR_23-24.pdf,d15e46116c337a4aacc01a4de92d63f4ab83668ad111e468ba1b5a16ac22334f,standalone BRSR validated
+2026-12-08T16:28:28,NEWGEN,Newgen Software Technologies,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:28:47,NEWGEN,Newgen Software Technologies,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\NEWGEN\2022-23\NEWGEN_BR_22-23.pdf,51a22d54fd1681726ddd7510330c0db39ec5507eb18fd9d8d093b26f7463575d,standalone BRSR validated
+2026-12-08T16:28:49,TANLA,Tanla Platforms,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:28:51,TANLA,Tanla Platforms,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TANLA\2023-24\TANLA_BR_23-24.pdf,32fc28946afb8d7f74dca8c2c09c6959f242d13f972fa6b8bbafb85f5ef984cd,standalone BRSR validated
+2026-12-08T16:28:54,TANLA,Tanla Platforms,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:28:56,TANLA,Tanla Platforms,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TANLA\2022-23\TANLA_BR_22-23.pdf,6763923cb87cac754ceb601a4ac1fda2e5968b4f40a545f878775c1fdc806eac,standalone BRSR validated
+2026-12-08T16:28:59,INTELLECT,Intellect Design Arena,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:01,INTELLECT,Intellect Design Arena,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\INTELLECT\2023-24\INTELLECT_BR_23-24.pdf,13fac5a625342ba54083bf7e1f81d6d9e7105c071bcceb2c2bd261879bcdc2ab,standalone BRSR validated
+2026-12-08T16:29:04,INTELLECT,Intellect Design Arena,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:11,INTELLECT,Intellect Design Arena,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\INTELLECT\2022-23\INTELLECT_BR_22-23.pdf,93646e964622f7e2998cd0948f6af1b9cbe2adafb3c2e61bf4c5ab6d30c0a14d,company + FY2024-25 + BRSR validated
+2026-12-08T16:29:14,ROUTE,Route Mobile,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:16,ROUTE,Route Mobile,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\ROUTE\2023-24\ROUTE_BR_23-24.pdf,dae8b2174c454793f1b2273dab6dba33ab633c1a065e3e2cd0d98ea93b1594a7,company + FY2024-25 + BRSR validated
+2026-12-08T16:29:22,ROUTE,Route Mobile,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:24,ROUTE,Route Mobile,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\ROUTE\2022-23\ROUTE_BR_22-23.pdf,537647e7238625cdcb9ef102aaa25f63a7b4cce20c1d5b1ee95ac6316494ad16,standalone BRSR validated
+2026-12-08T16:29:27,RATEGAIN,RateGain Travel Technologies,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for RATEGAIN
+2026-12-08T16:29:27,RATEGAIN,RateGain Travel Technologies,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:29:30,RATEGAIN,RateGain Travel Technologies,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:31,RATEGAIN,RateGain Travel Technologies,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\RATEGAIN\2022-23\RATEGAIN_BR_22-23.pdf,99d2edd0065434ee14729d7d15c641093cde235f93f11c107df7aa5b3db83061,standalone BRSR validated
+2026-12-08T16:29:34,ECLERX,eClerx Services,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:36,ECLERX,eClerx Services,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\ECLERX\2023-24\ECLERX_BR_23-24.pdf,8f5146626c901f88db4442653a0136009562f94e347c310c5653eda671e5d630,standalone BRSR validated
+2026-12-08T16:29:40,ECLERX,eClerx Services,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:42,ECLERX,eClerx Services,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\ECLERX\2022-23\ECLERX_BR_22-23.pdf,b270d3b58ba450de57434a0ec77e1d575c0cce8c2b99e2394a52afa46d4ca536,standalone BRSR validated
+2026-12-08T16:29:45,DATAMATICS,Datamatics Global Services,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:47,DATAMATICS,Datamatics Global Services,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\DATAMATICS\2023-24\DATAMATICS_BR_23-24.pdf,64e1e0afb32a1238338ff1364325de926971243727afd9bcf5ce67ee018b3909,standalone BRSR validated
+2026-12-08T16:29:50,DATAMATICS,Datamatics Global Services,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:52,DATAMATICS,Datamatics Global Services,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\DATAMATICS\2022-23\DATAMATICS_BR_22-23.pdf,ae7796b8e630ed32b16f158eb7dc89ae6368634dc308db52bf3c98d3269f3db8,standalone BRSR validated
+2026-12-08T16:29:56,MASTEK,Mastek,2024-25,NSE BRSR,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:29:58,MASTEK,Mastek,2024-25,NSE BRSR,VALIDATION,FAILED,D:\capstone-v5.4\data\companies\MASTEK\2024-25\MASTEK_BR_24-25.pdf.download.tmp,e1f9273738db2cc912b22751d74a87e9ee151dfabbe34ea0755c9eb981b030e9,standalone BRSR document does not contain BRSR content
+2026-12-08T16:29:58,MASTEK,Mastek,2024-25,all sources,PENDING,PENDING,,,all configured sources failed validation/download
+2026-12-08T16:30:01,MASTEK,Mastek,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for MASTEK
+2026-12-08T16:30:01,MASTEK,Mastek,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:04,MASTEK,Mastek,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:30:06,MASTEK,Mastek,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\MASTEK\2022-23\MASTEK_BR_22-23.pdf,4076e49a802695022b3e8b753cbda8219c359cf912e90d0545db7d5d45b952d2,standalone BRSR validated
+2026-12-08T16:30:09,SONACOMS,Sona BLW Precision Forgings,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for SONACOMS
+2026-12-08T16:30:09,SONACOMS,Sona BLW Precision Forgings,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:12,SONACOMS,Sona BLW Precision Forgings,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:30:14,SONACOMS,Sona BLW Precision Forgings,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\SONACOMS\2022-23\SONACOMS_BR_22-23.pdf,1c771cd7645e5dd48e0830c8a303055e16f90f816318ccddfcf5574451f177ba,standalone BRSR validated
+2026-12-08T16:30:17,HGS,Hinduja Global Solutions,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:30:21,HGS,Hinduja Global Solutions,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\HGS\2023-24\HGS_BR_23-24.pdf,d753f78b5555404ddf065c37c53551e4cd0571c87b240e2785966389bb9802a7,standalone BRSR validated
+2026-12-08T16:30:24,HGS,Hinduja Global Solutions,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:30:28,HGS,Hinduja Global Solutions,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\HGS\2022-23\HGS_BR_22-23.pdf,b453e8a9b30415a7500ac19cb824da89fe083f812e1ebbb2bc642a40d6939aa0,standalone BRSR validated
+2026-12-08T16:30:31,NIITLTD,NIIT,2024-25,NSE BRSR,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for NIITLTD
+2026-12-08T16:30:31,NIITLTD,NIIT,2024-25,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:34,NIITLTD,NIIT,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for NIITLTD
+2026-12-08T16:30:34,NIITLTD,NIIT,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:37,NIITLTD,NIIT,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for NIITLTD
+2026-12-08T16:30:37,NIITLTD,NIIT,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:40,AFFLE,Affle India,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:30:42,AFFLE,Affle India,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\AFFLE\2023-24\AFFLE_BR_23-24.pdf,b662556079fc0e08810819dc557ab5800fc4627228dc21922c7cd149de8a09a6,standalone BRSR validated
+2026-12-08T16:30:45,AFFLE,Affle India,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for AFFLE
+2026-12-08T16:30:45,AFFLE,Affle India,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:49,MPSLTD,MPS,2024-25,NSE BRSR,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for MPSLTD
+2026-12-08T16:30:49,MPSLTD,MPS,2024-25,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:51,MPSLTD,MPS,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for MPSLTD
+2026-12-08T16:30:51,MPSLTD,MPS,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:30:54,MPSLTD,MPS,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:30:56,MPSLTD,MPS,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\MPSLTD\2022-23\MPSLTD_BR_22-23.pdf,723ec0a2ec13c5f5401a3a6f0035595ec8647cd244624d37f307c4c2c959bb26,standalone BRSR validated
+2026-12-08T16:30:59,SUBEXLTD,Subex,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:31:01,SUBEXLTD,Subex,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\SUBEXLTD\2023-24\SUBEXLTD_BR_23-24.pdf,d28f42c1ed9cfe2ff8fb7f7fde32fc0fc2f401f3d25cda4e34d9ed6c7ba4e139,standalone BRSR validated
+2026-12-08T16:31:04,SUBEXLTD,Subex,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:31:06,SUBEXLTD,Subex,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\SUBEXLTD\2022-23\SUBEXLTD_BR_22-23.pdf,108e3f5b27a10549db2f07afef4e42817850c20830d6cfe6c8145d4d92605950,standalone BRSR validated
+2026-12-08T16:31:09,SIS,Security and Intelligence Services,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:31:11,SIS,Security and Intelligence Services,2023-24,NSE,VALIDATION,FAILED,D:\capstone-v5.4\data\companies\SIS\2023-24\SIS_BR_23-24.pdf.download.tmp,b198713ddfa35f3ab71df26b8be5db994af4d154b653ae2a9c67f933e4dc9999,BRSR content could not be confirmed
+2026-12-08T16:31:11,SIS,Security and Intelligence Services,2023-24,all sources,PENDING,PENDING,,,all configured sources failed validation/download
+2026-12-08T16:31:14,SIS,Security and Intelligence Services,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:31:38,SIS,Security and Intelligence Services,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\SIS\2022-23\SIS_BR_22-23.pdf,72867c6c5db618f9efbb89ef515f4d992e8fd667cc229319c8e43a9779afdb12,standalone BRSR validated
+2026-12-08T16:31:40,ZOMATO,Eternal (formerly Zomato),2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for ETERNAL
+2026-12-08T16:31:40,ZOMATO,Eternal (formerly Zomato),2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:31:43,ZOMATO,Eternal (formerly Zomato),2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:31:44,ZOMATO,Eternal (formerly Zomato),2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\ZOMATO\2022-23\ZOMATO_BR_22-23.pdf,6c44531c8fd752ec9b685c00a1b762258f325dd3a0bf77b347eacb873f6567ca,standalone BRSR validated
+2026-12-08T16:31:47,PAYTM,One 97 Communications,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:31:48,PAYTM,One 97 Communications,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\PAYTM\2023-24\PAYTM_BR_23-24.pdf,b848a6b917a0ed5653ec14af34080bf54b562b3bfe413e7b24674bc75f12635a,standalone BRSR validated
+2026-12-08T16:31:51,PAYTM,One 97 Communications,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:31:53,PAYTM,One 97 Communications,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\PAYTM\2022-23\PAYTM_BR_22-23.pdf,f06ca1224c2ec0885cbb650d13d072a0db92f5e99755f0d5e3c90d0b11811e38,standalone BRSR validated
+2026-12-08T16:31:55,POLICYBZR,PB Fintech,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for POLICYBZR
+2026-12-08T16:31:55,POLICYBZR,PB Fintech,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:31:58,POLICYBZR,PB Fintech,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:03,POLICYBZR,PB Fintech,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\POLICYBZR\2022-23\POLICYBZR_BR_22-23.pdf,9f4bffda2d13b1779e34b02a29c84d73aab29e8f392a77690385d4fce075031f,standalone BRSR validated
+2026-12-08T16:32:06,DELHIVERY,Delhivery,2024-25,NSE BRSR,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:07,DELHIVERY,Delhivery,2024-25,NSE BRSR,VALIDATION,FAILED,D:\capstone-v5.4\data\companies\DELHIVERY\2024-25\DELHIVERY_BR_24-25.pdf.download.tmp,201019ebc0e8ea2a28d99374f07f72ecfdb1092afc351632ee14d46a05cc8683,standalone BRSR document does not contain BRSR content
+2026-12-08T16:32:07,DELHIVERY,Delhivery,2024-25,all sources,PENDING,PENDING,,,all configured sources failed validation/download
+2026-12-08T16:32:10,DELHIVERY,Delhivery,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for DELHIVERY
+2026-12-08T16:32:10,DELHIVERY,Delhivery,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:32:12,DELHIVERY,Delhivery,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for DELHIVERY
+2026-12-08T16:32:12,DELHIVERY,Delhivery,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:32:15,NAZARA,Nazara Technologies,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:18,NAZARA,Nazara Technologies,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\NAZARA\2023-24\NAZARA_BR_23-24.pdf,3bd4e0324eabf9f6b3fe53afe2e9fff481f61c6930b14baaee1a67d44806fa60,company + FY2024-25 + BRSR validated
+2026-12-08T16:32:21,NAZARA,Nazara Technologies,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:29,NAZARA,Nazara Technologies,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\NAZARA\2022-23\NAZARA_BR_22-23.pdf,ff63d9270ec7c667ab275876b4ee65965106c028fc55c888adaa9215cabffb54,company + FY2024-25 + BRSR validated
+2026-12-08T16:32:31,TATACOMM,Tata Communications,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for TATACOMM
+2026-12-08T16:32:31,TATACOMM,Tata Communications,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:32:34,TATACOMM,Tata Communications,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:36,TATACOMM,Tata Communications,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TATACOMM\2022-23\TATACOMM_BR_22-23.pdf,4261c8b0b7e32678d4b4cc6b204ce5fd0819db4a521f8b8bb866b06bf642de88,company + FY2024-25 + BRSR validated
+2026-12-08T16:32:38,INDUSTOWER,Indus Towers,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:41,INDUSTOWER,Indus Towers,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\INDUSTOWER\2023-24\INDUSTOWER_BR_23-24.pdf,1baf1c1d9ad337a58f26cfdc914688a3c8491a4d46c6cb9799258f1c7101cc89,standalone BRSR validated
+2026-12-08T16:32:43,INDUSTOWER,Indus Towers,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:47,INDUSTOWER,Indus Towers,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\INDUSTOWER\2022-23\INDUSTOWER_BR_22-23.pdf,91fbc53bca135f2dfcca5fcc035357294ad4ba6f088b60f8992c1571e5322776,company + FY2024-25 + BRSR validated
+2026-12-08T16:32:50,BHARTIARTL,Bharti Airtel,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:32:53,BHARTIARTL,Bharti Airtel,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\BHARTIARTL\2023-24\BHARTIARTL_BR_23-24.pdf,42541fc07be27ce834bb6c42812fd4d07f8cf9b8300becd3cc7eaca1cc841f8d,standalone BRSR validated
+2026-12-08T16:32:56,BHARTIARTL,Bharti Airtel,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for BHARTIARTL
+2026-12-08T16:32:56,BHARTIARTL,Bharti Airtel,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:32:59,TEJASNET,Tejas Networks,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:33:00,TEJASNET,Tejas Networks,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TEJASNET\2023-24\TEJASNET_BR_23-24.pdf,d3594af0418d1fd6f7128f3181f00caca51b3f8cd72dba5e7089e771146763a8,standalone BRSR validated
+2026-12-08T16:33:03,TEJASNET,Tejas Networks,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:33:05,TEJASNET,Tejas Networks,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TEJASNET\2022-23\TEJASNET_BR_22-23.pdf,af53665c5194484997f88e7efea5e5d1661656703c24b7ca62cedde487fb7250,standalone BRSR validated
+2026-12-08T16:33:08,REDINGTON,Redington,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for REDINGTON
+2026-12-08T16:33:08,REDINGTON,Redington,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:33:11,REDINGTON,Redington,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:33:16,REDINGTON,Redington,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\REDINGTON\2022-23\REDINGTON_BR_22-23.pdf,d0ed87cd1d1b60cc37f270b2a094f5ea7b0170a0cb0fff1953a7e085d88ca931,company + FY2024-25 + BRSR validated
+2026-12-08T16:33:20,MAZDOCK,Mazagon Dock Shipbuilders,2024-25,NSE BRSR,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:33:25,MAZDOCK,Mazagon Dock Shipbuilders,2024-25,NSE BRSR,VALIDATION,FAILED,D:\capstone-v5.4\data\companies\MAZDOCK\2024-25\MAZDOCK_BR_24-25.pdf.download.tmp,d5bb383630c89cbfe989429a70d29f562d4596fa9f4cb4f7c95c5c9fd62a3b3f,standalone BRSR document does not contain BRSR content
+2026-12-08T16:33:25,MAZDOCK,Mazagon Dock Shipbuilders,2024-25,all sources,PENDING,PENDING,,,all configured sources failed validation/download
+2026-12-08T16:33:28,MAZDOCK,Mazagon Dock Shipbuilders,2023-24,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:33:35,MAZDOCK,Mazagon Dock Shipbuilders,2023-24,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\MAZDOCK\2023-24\MAZDOCK_BR_23-24.pdf,0c12b2c693b9e7d921cf917abd4c01e5bc89f061b5a81dcf00d4fa99c76890f7,company + FY2024-25 + BRSR validated
+2026-12-08T16:33:38,MAZDOCK,Mazagon Dock Shipbuilders,2022-23,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for MAZDOCK
+2026-12-08T16:33:38,MAZDOCK,Mazagon Dock Shipbuilders,2022-23,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:33:41,TITAN,Titan Company,2023-24,NSE,DISCOVER,FAILED,,,No FY 2024-25 BRSR announcement found for TITAN
+2026-12-08T16:33:41,TITAN,Titan Company,2023-24,none,PENDING,PENDING,,,no configured source URLs
+2026-12-08T16:33:44,TITAN,Titan Company,2022-23,NSE,DOWNLOAD,STARTED,,,source attempt started
+2026-12-08T16:33:45,TITAN,Titan Company,2022-23,NSE,DOWNLOAD,PASS,D:\capstone-v5.4\data\companies\TITAN\2022-23\TITAN_BR_22-23.pdf,0a619e63ed1efb296902b102916cd38110e946b941dc0603e735f308bcb8586f,standalone BRSR validated

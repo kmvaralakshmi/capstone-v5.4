@@ -623,31 +623,32 @@
   "ablation": {
     "status": "ok",
     "pair": {
-      "llm": "TCS_20261206_080715",
+      "llm": "TCS_20261208_181650",
       "no_llm": "TCS_20261206_081428"
     },
-    "compare_dir": "runs/dynamic/compare/TCS",
-    "timing": {
-      "total_with_llm": 370.735,
-      "total_without_llm": 2.6277,
-      "delta_seconds": 368.1073,
-      "delta_pct": 14008.73,
-      "llm_seconds": 282.0875
-    },
+    "dir": "compare/single/TCS/dynamic_llm_vs_dynamic_no_llm",
+    "charts": [
+      "comparison_delta.png",
+      "comparison_delta.svg"
+    ],
     "scores": {
-      "master": -0.15,
+      "master": 0.2,
       "base": 0.0,
       "environmental": 0.0,
       "social": 0.0,
       "governance": 0.0,
       "trust_10": 0.0,
       "evidence_confidence": 0.0,
+      "metric_coverage": null,
       "inconsistency_risk": 0.0
     },
-    "llm_calls": 26,
-    "charts": [
-      "06_llm_ablation_delta.png",
-      "06_llm_ablation_delta.svg"
-    ]
+    "timing": {
+      "total_a": 285.4823,
+      "total_b": 2.6277,
+      "delta_seconds": 282.8546,
+      "delta_pct": 10764.34,
+      "llm_seconds": 280.9693
+    },
+    "llm_calls": 21
   }
 }

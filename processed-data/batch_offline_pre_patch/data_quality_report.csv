@@ -1,0 +1,47 @@
+Company_Code,Usable_Scored_Metrics,Missing_Scored_Metrics,Quarantined_Metrics,Quality_Gate_Status
+TCS,52,,,Pass
+INFY,49,GHG Intensity | Related-Party Purchases Percentage | Related-Party Sales Percentage,GHG Intensity,Pass
+WIPRO,52,,,Pass
+HCLTECH,52,,,Pass
+TECHM,51,GHG Intensity,GHG Intensity,Pass
+LTIM,50,GHG Intensity | BRSR Core Assurance,GHG Intensity,Pass
+MPHASIS,48,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore,Pass
+PERSISTENT,46,Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Non-metro Wages Percentage | Related-Party Purchases Percentage | Related-Party Sales Percentage,Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore,Pass
+COFORGE,51,Related-Party Purchases Percentage,,Pass
+LTTS,50,GHG Intensity | BRSR Core Assurance,GHG Intensity,Pass
+TATAELXSI,49,GHG Intensity | Water Intensity per INR crore | Waste Intensity per INR crore,GHG Intensity | Water Intensity per INR crore | Waste Intensity per INR crore,Pass
+OFSS,51,Conflict-of-Interest Process,,Pass
+KPITTECH,48,Energy Intensity | GHG Intensity | Water Intensity | Energy Intensity per INR crore,Energy Intensity | GHG Intensity | Water Intensity | Total Energy Consumption | Scope 1 and 2 Emissions | Energy Intensity per INR crore | Scope 3 Emissions,Pass
+CYIENT,52,,Scope 3 Emissions,Pass
+BSOFT,51,GHG Intensity,GHG Intensity,Pass
+ZENSARTECH,49,GHG Intensity | Waste Recycled or Reused Percentage | Related-Party Sales Percentage,GHG Intensity | Scope 1 and 2 Emissions | Waste Recycled or Reused Percentage,Pass
+TATATECH,51,GHG Intensity,GHG Intensity,Pass
+HAPPSTMNDS,50,GHG Intensity | Related-Party Purchases Percentage,GHG Intensity,Pass
+SONATSOFTW,49,Non-metro Wages Percentage | Related-Party Purchases Percentage | Related-Party Sales Percentage,,Pass
+NEWGEN,50,GHG Intensity | Conflict-of-Interest Process,GHG Intensity,Pass
+TANLA,48,Environmental Law Compliance | Non-metro Wages Percentage | Related-Party Purchases Percentage | Related-Party Sales Percentage,,Pass
+INTELLECT,47,GHG Intensity | Non-metro Wages Percentage | Related-Party Purchases Percentage | Related-Party Sales Percentage | Conflict-of-Interest Process,GHG Intensity | Scope 1 and 2 Emissions,Pass
+ROUTE,51,Environmental Law Compliance,,Pass
+RATEGAIN,51,Environmental Law Compliance,Scope 3 Emissions,Pass
+ECLERX,52,,,Pass
+DATAMATICS,52,,,Pass
+MASTEK,49,GHG Intensity | Non-metro Wages Percentage | Related-Party Purchases Percentage,GHG Intensity | Scope 3 Emissions,Pass
+SONACOMS,45,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Environmental Law Compliance | Related-Party Purchases Percentage | Related-Party Sales Percentage,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore,Pass
+HGS,47,GHG Intensity | Water Intensity | Water Intensity per INR crore | Non-metro Wages Percentage | Conflict-of-Interest Process,GHG Intensity | Water Intensity | Water Intensity per INR crore | Total Water Withdrawal,Pass
+NIITLTD,42,GHG Intensity | Waste Recovered Percentage | Waste Intensity per INR crore | Hazardous Waste Percentage | Plastic and E-waste Percentage | Landfill Disposal Percentage | Waste Recycled or Reused Percentage | Women's Share of Wages | Related-Party Purchases Percentage | Related-Party Sales Percentage,GHG Intensity | Scope 1 and 2 Emissions | Waste Intensity per INR crore,Pass
+AFFLE,37,Renewable Energy Percentage | Energy Intensity | GHG Intensity | Water Intensity | Waste Recovered Percentage | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Renewable Electricity Percentage | Hazardous Waste Percentage | Plastic and E-waste Percentage | Landfill Disposal Percentage | Waste Recycled or Reused Percentage | Non-metro Wages Percentage | Conflict-of-Interest Process,GHG Intensity | Water Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Total Water Withdrawal,Partial
+MPSLTD,44,GHG Intensity | Waste Recovered Percentage | Waste Intensity per INR crore | Hazardous Waste Percentage | Plastic and E-waste Percentage | Landfill Disposal Percentage | Waste Recycled or Reused Percentage | Non-metro Wages Percentage,GHG Intensity | Scope 1 and 2 Emissions | Waste Intensity per INR crore,Pass
+SUBEXLTD,44,Waste Recovered Percentage | Waste Intensity per INR crore | Hazardous Waste Percentage | Plastic and E-waste Percentage | Landfill Disposal Percentage | Waste Recycled or Reused Percentage | Environmental Law Compliance | Conflict-of-Interest Process,Waste Intensity per INR crore,Pass
+SIS,52,,,Pass
+ZOMATO,52,,Scope 1 and 2 Emissions,Pass
+PAYTM,51,GHG Intensity,GHG Intensity,Pass
+POLICYBZR,51,Waste Intensity per INR crore,Waste Intensity per INR crore,Pass
+DELHIVERY,50,GHG Intensity | Environmental Law Compliance,GHG Intensity | Scope 1 and 2 Emissions | Top-10 Dealer Sales Concentration,Pass
+NAZARA,42,GHG Intensity | Water Intensity | Waste Recovered Percentage | Water Intensity per INR crore | Waste Intensity per INR crore | Hazardous Waste Percentage | Plastic and E-waste Percentage | Landfill Disposal Percentage | Waste Recycled or Reused Percentage | Non-metro Wages Percentage,GHG Intensity | Water Intensity | Scope 1 and 2 Emissions | Water Intensity per INR crore | Waste Intensity per INR crore | Total Water Withdrawal,Pass
+TATACOMM,51,GHG Intensity,GHG Intensity,Pass
+INDUSTOWER,52,,Total Energy Consumption | Scope 1 and 2 Emissions,Pass
+BHARTIARTL,52,,,Pass
+TEJASNET,47,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Gender Pay Ratio,GHG Intensity | Energy Intensity per INR crore | Water Intensity per INR crore | Waste Intensity per INR crore | Scope 3 Emissions,Pass
+REDINGTON,50,Related-Party Purchases Percentage | Related-Party Sales Percentage,,Pass
+MAZDOCK,50,GHG Intensity | Related-Party Purchases Percentage,GHG Intensity | Scope 1 and 2 Emissions,Pass
+TITAN,51,GHG Intensity,GHG Intensity | Scope 3 Emissions,Pass

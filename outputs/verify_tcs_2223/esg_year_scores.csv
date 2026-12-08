@@ -1,0 +1,4 @@
+Company_Code,Financial_Year,Year_Index,Status,Basis,BRSR_Score,Environmental_Score,Social_Score,Governance_Score,Pillars_Scored,Usable_Metrics,Quality_Gate,Headline_Master,Note
+TCS,2024-25,0,available,audited XBRL + PDF,77.21,75.49,62.95,92.7,"E,S,G",52,Pass,75.55441855743337,
+TCS,2023-24,1,available,audited XBRL + PDF,80.31,76.2,71.16,93.18,"E,S,G",51,Pass,,
+TCS,2022-23,2,available,audited XBRL + PDF,81.54,75.92,76.29,92.08,"E,S,G",47,Pass,,

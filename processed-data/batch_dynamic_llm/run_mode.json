@@ -1,0 +1,20 @@
+{
+  "mode": "dynamic",
+  "profile": "dynamic_llm",
+  "fingerprint": "1123972b91531712faf539466752a905a9b83f19a958dded61a603551012209a",
+  "removed_duplicate_runs": [],
+  "live_data": true,
+  "llm_requested": true,
+  "llm_available": true,
+  "llm_used": true,
+  "llm": "ollama:qwen2.5:1.5b-instruct",
+  "started": "2026-12-08T16:49:31",
+  "finished": "2026-12-08T18:00:22",
+  "kind": "batch",
+  "query": null,
+  "companies": null,
+  "status": "completed",
+  "statistics_status": "written",
+  "statistics_path": "processed-data/statistics/dynamic_llm/20261208_164942",
+  "statistics_error": null
+}

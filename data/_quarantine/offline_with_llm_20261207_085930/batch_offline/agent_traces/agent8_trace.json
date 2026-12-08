@@ -1,0 +1,196 @@
+{
+  "written": "2026-12-06T03:55:42+00:00",
+  "report": {
+    "agent_id": "agent8",
+    "name": "Agent 8 - Validation & Research Agent",
+    "status": "completed",
+    "steps": 10,
+    "seconds": 146.47,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 9,
+      "guardrail": 1
+    },
+    "summary": "validation_summary.json written",
+    "findings": [],
+    "artifacts": [],
+    "llm_mode": true,
+    "llm_errors": [
+      "load_results must run first"
+    ],
+    "judgements_by_source": {
+      "rule_fallback": 3,
+      "llm": 4
+    },
+    "judge_calls": 7,
+    "judge_seconds": 130.676,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 1,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 7,
+    "budget_reason": "none",
+    "llm_planning_seconds": 7.595,
+    "llm_judging_seconds": 130.675,
+    "guardrail_rejections": [
+      {
+        "step": 1,
+        "proposal": {
+          "tool": "run_nse_top200",
+          "args": {}
+        },
+        "reason": "load_results must run first"
+      }
+    ]
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_results",
+      "args": {},
+      "thought": "load outputs",
+      "source": "guardrail",
+      "observation": "{\"ok\": true, \"scored_companies\": 46, \"_seconds\": 0.03}"
+    },
+    {
+      "step": 2,
+      "tool": "run_nse_top200",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"nse_top200\", \"status\": \"ok\", \"_seconds\": 0.07}"
+    },
+    {
+      "step": 3,
+      "tool": "run_nse_cfa",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"nse_cfa\", \"status\": \"ok\", \"_seconds\": 0.04}"
+    },
+    {
+      "step": 4,
+      "tool": "run_esg_stock",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"esg_stock\", \"status\": \"insufficient sample (n=7); run in --dynamic mode so more companies have prices\", \"_seconds\": 5.94}"
+    },
+    {
+      "step": 5,
+      "tool": "run_esg_news",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"esg_news\", \"status\": \"insufficient sample (n=6); run in --dynamic mode (GDELT) for more articles\", \"_seconds\": 0.01}"
+    },
+    {
+      "step": 6,
+      "tool": "run_esg_air",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"esg_air\", \"status\": \"ok\", \"_seconds\": 0.13}"
+    },
+    {
+      "step": 7,
+      "tool": "run_sensitivity",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"sensitivity\", \"status\": \"ok\", \"_seconds\": 1.94}"
+    },
+    {
+      "step": 8,
+      "tool": "run_calibration",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"calibration\", \"status\": \"ok\", \"_seconds\": 0.03}"
+    },
+    {
+      "step": 9,
+      "tool": "interpret",
+      "args": {},
+      "thought": "interpret the results",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"interpreted\": 7, \"_seconds\": 130.68}"
+    },
+    {
+      "step": 10,
+      "tool": "finalize",
+      "args": {},
+      "thought": "write summary",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analyses\": {\"nse_top200\": \"ok\", \"nse_cfa\": \"ok\", \"esg_stock\": \"insufficient sample (n=7); run in --dynamic mode so more companies have prices\", \"esg_news\": \"insufficient sample (n=6); run in --dynamic mode (GDELT) for more articles\", \"esg_air\": \"ok\", \"sensitivity\": \"ok\", \"calibration\": \"ok\"}, \"_seconds\": 0.01}"
+    }
+  ],
+  "judgements": [
+    {
+      "task": "interpret the 'nse_top200' validation result cautiously",
+      "source": "rule_fallback",
+      "reason": "rejected: numbers not present in the statistics: ['39', '9.9']",
+      "key": "nse_top200",
+      "answer": {
+        "interpretation": "Results are statistical associations or descriptive comparisons; see the statistics and caveats."
+      }
+    },
+    {
+      "task": "interpret the 'nse_cfa' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "nse_cfa",
+      "answer": {
+        "interpretation": "The 'nse_cfa' validation result indicates that 73.9% of companies have verified values for Scope 1 and 2 emissions, compared to 94% of companies reporting. This represents a difference of -20.1%. The validation also shows that 91.3% of companies have verified values for total energy consumption, compared to 96% of companies reporting. This represents a difference of -4.7%. The validation rate counts values that passed the audit, which may not be representative of the entire population. The reference data is for FY2022-23, while our data is for FY2024-25, focusing on a technology-heavy cohort. These differences and caveats should be considered when interpreting the results."
+      }
+    },
+    {
+      "task": "interpret the 'esg_stock' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "esg_stock",
+      "answer": {
+        "interpretation": "The 'esg_stock' validation result is based on a small sample size of 7 companies, with insufficient data for 1-year return, volatility, and maximum drawdown metrics. The results cannot be generalized and should be interpreted with caution. Associations between ESG factors and financial performance are not causation and should not be used to make investment decisions. Limitations: The sample size is too small for the required metrics. "
+      }
+    },
+    {
+      "task": "interpret the 'esg_news' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "esg_news",
+      "answer": {
+        "interpretation": "The 'esg_news' validation result indicates an insufficient sample size (n=6) for sentiment analysis, negative share, negative events, and overall status. The run in --dynamic mode (GDELT) is recommended for more articles to improve the analysis. Associations between these metrics are not causation and should be interpreted with caution. Limitations include the need for a minimum sample size of 10 for each metric."
+      }
+    },
+    {
+      "task": "interpret the 'esg_air' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "esg_air",
+      "answer": {
+        "interpretation": "The 'esg_air' validation result indicates a non-statistically significant association between environmental quality and the company's air quality index (AQI). The sample size is 46, and the p-value is 0.366, suggesting the association is not statistically significant. This means that while there is a slight negative correlation, it is not strong enough to be considered causation. The limitations of this analysis are that it is based on local environmental data and not necessarily representative of the company's overall performance or practices."
+      }
+    },
+    {
+      "task": "interpret the 'sensitivity' validation result cautiously",
+      "source": "rule_fallback",
+      "reason": "rejected: numbers not present in the statistics: ['91']",
+      "key": "sensitivity",
+      "answer": {
+        "interpretation": "Across 300 perturbations the median Spearman correlation with the baseline ranking is 0.964 (5th percentile 0.931); rankings are robust to these choices."
+      }
+    },
+    {
+      "task": "interpret the 'calibration' validation result cautiously",
+      "source": "rule_fallback",
+      "reason": "rejected: do not use causal wording; these are associations",
+      "key": "calibration",
+      "answer": {
+        "interpretation": "Results are statistical associations or descriptive comparisons; see the statistics and caveats."
+      }
+    }
+  ]
+}

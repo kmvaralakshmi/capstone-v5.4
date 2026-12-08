@@ -1,0 +1,2 @@
+Company_Code,Company_Name,Stock_Ticker,Return_1M_Pct,Return_3M_Pct,Return_6M_Pct,Return_1Y_Pct,Return_3Y_Pct,FY_Return_Pct,Volatility_Pct,Max_Drawdown_Pct,Stock_Performance_Score,Data_Points,Window_End,Window_Policy,Data_Source,Coverage
+TCS,Tata Consultancy Services,TCS.NS,1.32,0.38,-13.31,-27.43,-8.65,-7.93,21.01,-23.51,5.14,5775,2025-11-11,latest_available,static price fixture/snapshot,price_data

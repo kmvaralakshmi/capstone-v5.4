@@ -1,11 +1,11 @@
 {
-  "written": "2026-12-06T03:53:16+00:00",
+  "written": "2026-12-08T11:08:16+00:00",
   "report": {
     "agent_id": "agent7",
     "name": "Agent 7 - Explanation Agent",
     "status": "completed",
     "steps": 94,
-    "seconds": 0.79,
+    "seconds": 1.01,
     "decisions_by_source": {
       "llm": 0,
       "policy": 94,
@@ -14,9 +14,9 @@
     "summary": "46 explanations (0 LLM-written, verified)",
     "findings": [],
     "artifacts": [
-      ".batch_offline_8093015b9ec34b13b93d3fbd277992bf.staging\\multi_agent_explanations.csv"
+      ".batch_offline_c1443f0b64dc43de956055c730fa53a9.staging\\multi_agent_explanations.csv"
     ],
-    "llm_mode": true,
+    "llm_mode": false,
     "llm_errors": [],
     "judgements_by_source": {},
     "judge_calls": 0,
@@ -41,7 +41,7 @@
       "args": {},
       "thought": "load all citable outputs",
       "source": "policy",
-      "observation": "{\"ok\": true, \"companies\": 46, \"_seconds\": 0.09}"
+      "observation": "{\"ok\": true, \"companies\": 46, \"_seconds\": 0.05}"
     },
     {
       "step": 2,
@@ -51,7 +51,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TCS\", \"metrics\": 52, \"trends\": 30, \"withheld\": false, \"_seconds\": 0.04}"
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"metrics\": 52, \"trends\": 30, \"withheld\": false, \"_seconds\": 0.2}"
     },
     {
       "step": 3,
@@ -131,7 +131,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"metrics\": 51, \"trends\": 25, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TECHM\", \"metrics\": 51, \"trends\": 25, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 11,
@@ -171,7 +171,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"metrics\": 48, \"trends\": 20, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"MPHASIS\", \"metrics\": 48, \"trends\": 20, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 15,
@@ -191,7 +191,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"metrics\": 46, \"trends\": 21, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"PERSISTENT\", \"metrics\": 46, \"trends\": 17, \"withheld\": false, \"_seconds\": 0.01}"
     },
     {
       "step": 17,
@@ -251,7 +251,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"metrics\": 49, \"trends\": 20, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TATAELXSI\", \"metrics\": 49, \"trends\": 20, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 23,
@@ -271,7 +271,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"metrics\": 51, \"trends\": 24, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"OFSS\", \"metrics\": 51, \"trends\": 24, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 25,
@@ -371,7 +371,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"metrics\": 51, \"trends\": 25, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"TATATECH\", \"metrics\": 51, \"trends\": 25, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 35,
@@ -391,7 +391,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"metrics\": 50, \"trends\": 17, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"HAPPSTMNDS\", \"metrics\": 50, \"trends\": 17, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 37,
@@ -411,7 +411,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"metrics\": 49, \"trends\": 19, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"SONATSOFTW\", \"metrics\": 49, \"trends\": 19, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 39,
@@ -431,7 +431,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"metrics\": 50, \"trends\": 21, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"NEWGEN\", \"metrics\": 50, \"trends\": 21, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 41,
@@ -471,7 +471,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"metrics\": 47, \"trends\": 18, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"INTELLECT\", \"metrics\": 47, \"trends\": 18, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 45,
@@ -491,7 +491,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ROUTE\", \"metrics\": 51, \"trends\": 19, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"ROUTE\", \"metrics\": 51, \"trends\": 19, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 47,
@@ -511,7 +511,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"metrics\": 51, \"trends\": 21, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"RATEGAIN\", \"metrics\": 51, \"trends\": 21, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 49,
@@ -531,7 +531,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"metrics\": 52, \"trends\": 24, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"ECLERX\", \"metrics\": 52, \"trends\": 24, \"withheld\": false, \"_seconds\": 0.03}"
     },
     {
       "step": 51,
@@ -571,7 +571,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MASTEK\", \"metrics\": 49, \"trends\": 15, \"withheld\": false, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"MASTEK\", \"metrics\": 49, \"trends\": 15, \"withheld\": false, \"_seconds\": 0.03}"
     },
     {
       "step": 55,
@@ -591,7 +591,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"metrics\": 45, \"trends\": 19, \"withheld\": false, \"_seconds\": 0.03}"
+      "observation": "{\"ok\": true, \"company\": \"SONACOMS\", \"metrics\": 45, \"trends\": 19, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 57,
@@ -611,7 +611,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"HGS\", \"metrics\": 47, \"trends\": 12, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"HGS\", \"metrics\": 47, \"trends\": 12, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 59,
@@ -651,7 +651,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"metrics\": 37, \"trends\": 6, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"AFFLE\", \"metrics\": 37, \"trends\": 6, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 63,
@@ -671,7 +671,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"MPSLTD\", \"metrics\": 44, \"trends\": 12, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"MPSLTD\", \"metrics\": 44, \"trends\": 12, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 65,
@@ -691,7 +691,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"metrics\": 44, \"trends\": 16, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"SUBEXLTD\", \"metrics\": 44, \"trends\": 16, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 67,
@@ -731,7 +731,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"metrics\": 52, \"trends\": 24, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"ZOMATO\", \"metrics\": 52, \"trends\": 24, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 71,
@@ -791,7 +791,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"metrics\": 48, \"trends\": 24, \"withheld\": false, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"DELHIVERY\", \"metrics\": 50, \"trends\": 26, \"withheld\": false, \"_seconds\": 0.01}"
     },
     {
       "step": 77,
@@ -811,7 +811,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"metrics\": 42, \"trends\": 9, \"withheld\": false, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"NAZARA\", \"metrics\": 42, \"trends\": 9, \"withheld\": false, \"_seconds\": 0.01}"
     },
     {
       "step": 79,
@@ -831,7 +831,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"metrics\": 51, \"trends\": 27, \"withheld\": false, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"TATACOMM\", \"metrics\": 51, \"trends\": 27, \"withheld\": false, \"_seconds\": 0.01}"
     },
     {
       "step": 81,
@@ -851,7 +851,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"metrics\": 52, \"trends\": 25, \"withheld\": false, \"_seconds\": 0.01}"
+      "observation": "{\"ok\": true, \"company\": \"INDUSTOWER\", \"metrics\": 52, \"trends\": 25, \"withheld\": false, \"_seconds\": 0.02}"
     },
     {
       "step": 83,
@@ -871,7 +871,7 @@
       },
       "thought": "assemble evidence",
       "source": "policy",
-      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"metrics\": 52, \"trends\": 28, \"withheld\": false, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"company\": \"BHARTIARTL\", \"metrics\": 52, \"trends\": 28, \"withheld\": false, \"_seconds\": 0.01}"
     },
     {
       "step": 85,
@@ -969,7 +969,7 @@
       "args": {},
       "thought": "all explained",
       "source": "policy",
-      "observation": "{\"ok\": true, \"explanations\": 46, \"llm_written\": 0, \"_seconds\": 0.02}"
+      "observation": "{\"ok\": true, \"explanations\": 46, \"llm_written\": 0, \"_seconds\": 0.01}"
     }
   ],
   "judgements": []

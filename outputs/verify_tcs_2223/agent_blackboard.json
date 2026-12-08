@@ -1,0 +1,108 @@
+[
+  {
+    "id": 1,
+    "time": "2026-12-08T10:13:35+00:00",
+    "from": "agent0",
+    "to": "all",
+    "topic": "filings",
+    "severity": "info",
+    "payload": {
+      "companies": {
+        "TCS": {
+          "valid": {
+            "pdf": true,
+            "xbrl": true,
+            "period_ok": true,
+            "period": [
+              "2024-04-01",
+              "2025-03-31"
+            ]
+          },
+          "local": {
+            "pdf": true,
+            "xbrl": true
+          }
+        }
+      },
+      "queries": {
+        "TCS": "TCS"
+      },
+      "earlier_years": {
+        "TCS": {
+          "2023-24": {
+            "xbrl": true,
+            "pdf": true,
+            "status": "available"
+          },
+          "2022-23": {
+            "xbrl": true,
+            "pdf": true,
+            "status": "available"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": 2,
+    "time": "2026-12-08T10:13:36+00:00",
+    "from": "agent4",
+    "to": "all",
+    "topic": "market_coverage",
+    "severity": "info",
+    "payload": {
+      "companies_without_prices": [],
+      "covered": 1,
+      "dynamic": false
+    }
+  },
+  {
+    "id": 3,
+    "time": "2026-12-08T10:13:37+00:00",
+    "from": "agent3",
+    "to": "all",
+    "topic": "news_coverage",
+    "severity": "info",
+    "payload": {
+      "companies_below_5_articles": [
+        "TCS"
+      ],
+      "extreme_share": 0.0
+    }
+  },
+  {
+    "id": 4,
+    "time": "2026-12-08T10:13:37+00:00",
+    "from": "agent2",
+    "to": "all",
+    "topic": "environmental_coverage",
+    "severity": "info",
+    "payload": {
+      "companies_without_aqi": [],
+      "companies_using_proxy_cities": [],
+      "unresolved_cities": []
+    }
+  },
+  {
+    "id": 5,
+    "time": "2026-12-08T10:13:37+00:00",
+    "from": "agent1",
+    "to": "all",
+    "topic": "brsr_coverage",
+    "severity": "info",
+    "payload": {
+      "companies": 1,
+      "mean_scored_metrics_per_company": 52.0,
+      "companies_below_6_scored_metrics": [],
+      "repairs": 0,
+      "pdf_corroborated_values": 5,
+      "pdf_mismatches": 0,
+      "history_rows": 195,
+      "history_values_per_year": {
+        "2022-23": 59,
+        "2023-24": 66,
+        "2024-25": 70
+      }
+    }
+  }
+]

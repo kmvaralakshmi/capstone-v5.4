@@ -1,0 +1,129 @@
+Company_Code,Metric_Name,Metric_Value,Final_Source,Validation_Status,PDF_Status,Audit_Status,Audit_Note
+TCS,Energy Intensity,846.6111111111111,MANUAL_PDF,REPAIRED,MANUAL_PDF,repaired,PDF reports 3047.8 MJ/FTE in FY2025 and 2715.2 MJ/FTE in FY2024; XBRL derives 3047.863 MJ/FTE from 1940926732 MJ divided by D_Gender_Employees_TableA=636833; final kWh/FTE is 846.611 using 3.6 MJ per kWh
+TCS,Water Intensity,4.5,MANUAL_PDF,REPAIRED,MANUAL_PDF,repaired,PDF reports 4.5 KL/FTE in FY2025 and 3.9 KL/FTE in FY2024; XBRL derives 4.509864 KL/FTE from 2871784 KL divided by D_Gender_Employees_TableA=636833
+INFY,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=0.29039267375072936"
+HCLTECH,GHG Intensity,1.0,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Total Scope 1 and Scope 2 emission intensity per rupee of turnover Metric tons of CO2 equivalent/ million ₹ 0.10 
+HCLTECH,Energy Intensity per INR crore,2222.222222222222,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Energy intensity per rupee of turnover (Total energy consumed/ Revenue from operations) (GJ/Million ₹) 0.80 0.90 
+HCLTECH,Water Intensity per INR crore,7.1,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Water intensity per rupee of turnover (Total water consumption/Revenue from operations (KL/Million ₹) 0.71 0.67 
+HCLTECH,Waste Intensity per INR crore,0.015,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Waste intensity per rupee of turnover (Total waste generated/Revenue from operations) per million ₹ 0.0015 0.0022 
+TECHM,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=1.6828243215955219"
+LTIM,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=0.5204416821338234"
+MPHASIS,Energy Intensity,2095.0426096485266,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Total Energy Consumption
+MPHASIS,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=1963757.7071931576"
+MPHASIS,Total Energy Consumption,25.704077777777776,XBRL_RESCALED_PDF,REPAIRED,MATCH_AFTER_SCALE,repaired,rescaled by PDF ratio x1e+09; PDF value=25.7041
+MPHASIS,Energy Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 2.77251e+09 outside plausible range [1, 1e+08]; removed value=2772510783.062342"
+MPHASIS,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 8.41189e+06 outside plausible range [0.001, 1e+06]; removed value=8411887.028509295"
+MPHASIS,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 21130.3 outside plausible range [1e-05, 10000]; removed value=21130.299522804708"
+PERSISTENT,GHG Intensity,0.4,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,"recovered from directly labeled BRSR PDF row; source unit=Total Scope 1 and Scope 2 tCO2e 4815.55 7,518.18 Total Scope 1 and Scope 2 emissions per rupee of turnover tCO2e / INR 0.000000040 0.000000077 "
+PERSISTENT,Energy Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 1.39341e+09 outside plausible range [1, 1e+08]; removed value=1393412104.3138702"
+PERSISTENT,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 6.49432e+06 outside plausible range [0.001, 1e+06]; removed value=6494317.6054847445"
+PERSISTENT,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 10234.8 outside plausible range [1e-05, 10000]; removed value=10234.768107829343"
+COFORGE,GHG Intensity,1.4000000000000001,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Total Scope 1 and Scope 2 emissions per rupee of turnover Metric tonnes of CO2 equivalent/ INR 0.00000014 0.00000019 
+COFORGE,Total Waste Generated,56.467,XBRL_EXACT,VALID,MISMATCH,passed,
+LTTS,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=1.3649084825821687"
+TATAELXSI,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=13249790.830884086"
+TATAELXSI,Energy Intensity per INR crore,3730.555555555555,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Energy intensity per rupee of turnover (Total energy consumption (GJ)/Revenue from operations (INR Crores)) 13.43 13.56 
+TATAELXSI,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 1.97649e+08 outside plausible range [0.001, 1e+06]; removed value=197648724.604724"
+TATAELXSI,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 122552 outside plausible range [1e-05, 10000]; removed value=122551.64868169824"
+KPITTECH,Energy Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale for energy could not be established: 7.6585e-07 outside plausible range [1, 1e+07]; removed value=7.65850263089592e-07"
+KPITTECH,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=1.3322807841387492"
+KPITTECH,Water Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=0.000304735612656615"
+KPITTECH,Total Energy Consumption,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=7.212777777777777e-09"
+KPITTECH,Scope 1 and 2 Emissions,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=3415.88"
+KPITTECH,Energy Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 2.81317e-06 outside plausible range [1, 1e+08]; removed value=2.8131682710154696e-06"
+KPITTECH,Scope 3 Emissions,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+KPITTECH,Women's Share of Wages,27.49,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=%
+CYIENT,Scope 3 Emissions,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+BSOFT,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=1.5775703984206206"
+ZENSARTECH,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=0.3518406999204635"
+ZENSARTECH,Scope 1 and 2 Emissions,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=1857.9299999999998"
+ZENSARTECH,Waste Recycled or Reused Percentage,,NONE,QUARANTINED,,quarantined,"quarantined: 100.007 outside plausible range [0, 100]; removed value=100.00661725780834"
+TATATECH,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=1.546691948263019"
+HAPPSTMNDS,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=2.6218907066290047"
+NEWGEN,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=2.139115928266607"
+NEWGEN,Total Waste Generated,42.6,XBRL_EXACT,VALID,MISMATCH,passed,
+INTELLECT,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=2.0240095817210246"
+INTELLECT,Scope 1 and 2 Emissions,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=3295.29"
+INTELLECT,Women's Share of Wages,20.78,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=%
+RATEGAIN,Scope 3 Emissions,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+MASTEK,GHG Intensity,,NONE,QUARANTINED,NO_PDF,quarantined,quarantined: scale unresolved: no rescaling makes the value plausible; removed value=0.0
+MASTEK,Scope 1 and 2 Emissions,,NONE,NOT_REPORTED,NO_PDF,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+MASTEK,Scope 3 Emissions,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+SONACOMS,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=18234240.575563427"
+SONACOMS,Energy Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 3.07616e+10 outside plausible range [1, 1e+08]; removed value=30761552486.889137"
+SONACOMS,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 4.19174e+07 outside plausible range [0.001, 1e+06]; removed value=41917405.45247758"
+SONACOMS,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 6.06031e+06 outside plausible range [1e-05, 10000]; removed value=6060305.339421284"
+HGS,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=4.977791933796587"
+HGS,Water Intensity,,NONE,QUARANTINED,,quarantined,quarantined: scale unresolved: no rescaling makes the value plausible; removed value=0.0
+HGS,Total Water Consumption,,NONE,NOT_REPORTED,,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+HGS,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [0.001, 1e+06]; removed value=0.0"
+HGS,Total Water Withdrawal,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+NIITLTD,GHG Intensity,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=7.722395238716125"
+NIITLTD,Scope 1 and 2 Emissions,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=972.66"
+NIITLTD,Total Waste Generated,,NONE,NOT_REPORTED,NO_PDF,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+NIITLTD,Waste Intensity per INR crore,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: 0 outside plausible range [1e-05, 10000]; removed value=0.0"
+AFFLE,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=None"
+AFFLE,Water Intensity,,NONE,QUARANTINED,,quarantined,quarantined: scale unresolved: no rescaling makes the value plausible; removed value=0.0
+AFFLE,Total Water Consumption,,NONE,NOT_REPORTED,,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+AFFLE,Total Waste Generated,,NONE,NOT_REPORTED,,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+AFFLE,Energy Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+08]; removed value=0.0"
+AFFLE,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [0.001, 1e+06]; removed value=0.0"
+AFFLE,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1e-05, 10000]; removed value=0.0"
+AFFLE,Total Water Withdrawal,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+AFFLE,Women's Share of Wages,19.4,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=%
+AFFLE,Occupational Health and Safety System,0.0,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Yes/No
+MPSLTD,GHG Intensity,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=8.443702765905607"
+MPSLTD,Scope 1 and 2 Emissions,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=2966.5699999999997"
+MPSLTD,Total Waste Generated,,NONE,NOT_REPORTED,NO_PDF,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+MPSLTD,Waste Intensity per INR crore,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: 0 outside plausible range [1e-05, 10000]; removed value=0.0"
+SUBEXLTD,Total Waste Generated,,NONE,NOT_REPORTED,,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+SUBEXLTD,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1e-05, 10000]; removed value=0.0"
+SIS,Energy Intensity,633.9642616730921,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Total Energy Consumption
+SIS,GHG Intensity,1.3446577891596476,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Scope 1 and 2 Emissions
+SIS,Water Intensity,6.575000183587296,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Total Water Consumption
+SIS,Total Energy Consumption,17.266016666666665,XBRL_RESCALED_PDF,REPAIRED,MATCH_AFTER_SCALE,repaired,rescaled by PDF ratio x1e-07; PDF value=17.266
+SIS,Scope 1 and 2 Emissions,6630.5599999999995,XBRL_RESCALED_PDF,REPAIRED,MATCH_AFTER_SCALE,repaired,rescaled by PDF ratio x1e-07; PDF value=6630.56
+SIS,Total Water Consumption,179070.13,XBRL_RESCALED_PDF,REPAIRED,MATCH_AFTER_SCALE,repaired,rescaled by PDF ratio x1e-07; PDF value=179070
+SIS,Total Waste Generated,30.372,XBRL_RESCALED_PDF,REPAIRED,MATCH_AFTER_SCALE,repaired,rescaled by PDF ratio x1e-07; PDF value=30.372
+SIS,Energy Intensity per INR crore,3501.496675785096,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Total Energy Consumption
+SIS,Water Intensity per INR crore,36.31488820104648,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Total Water Consumption
+SIS,Waste Intensity per INR crore,0.0061593510008742585,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Total Waste Generated
+SIS,Total Water Withdrawal,322326.22,XBRL_RESCALED_PDF,REPAIRED,,repaired,recomputed after PDF ratio repair of Total Water Consumption
+ZOMATO,GHG Intensity,0.013437000000000001,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Total Scope 1 and Scope 2 GHG emissions/ Revenue from operations) Metric tonnes of CO2 equivalent 0.0000000017139 tCO2e/ rupee of turnover 0.0000000013437 tCO2e/ rupee of turnover 
+ZOMATO,Scope 1 and 2 Emissions,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=147.69"
+ZOMATO,Total Waste Generated,6.2,XBRL_EXACT,VALID,MISMATCH,passed,
+PAYTM,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=0.36323842686569946"
+POLICYBZR,GHG Intensity,2.19,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Total Scope 1 and Scope 2 GHG emissions / Revenue from operations) Metric tonnes of CO2 Equivalent / Crores of Turnover 2.19 TCO2e / Crores of Turnover 2.09 TCO2e / Crores of Turnover 
+POLICYBZR,Energy Intensity per INR crore,2758.333333333333,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Energy intensity per rupee of turnover (Total energy consumed/ Revenue from operation) 9.93 GJ/Crores of Turnover 9.39 GJ/Crores of Turnover 
+POLICYBZR,Water Intensity per INR crore,2.08,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Water intensity per rupee of turnover (Total Water consumption /Revenue from operations) 2.08 KL/Crores of Turnover 4.36 KL/Crores of Turnover 
+POLICYBZR,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 24793 outside plausible range [1e-05, 10000]; removed value=24793.006523735185"
+DELHIVERY,Energy Intensity,10386.68573747887,XBRL_RESCALED,REPAIRED,NO_PDF,repaired,energy rescaled x1e+09 (rule): the only candidate passing plausibility and company cross-checks; original=1.038668573747887e-05
+DELHIVERY,GHG Intensity,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=27.694800097081917"
+DELHIVERY,Total Energy Consumption,207.56752777777777,XBRL_RESCALED,REPAIRED,NO_PDF,repaired,energy rescaled x1e+09 (rule): the only candidate passing plausibility and company cross-checks; original=2.0756752777777776e-07
+DELHIVERY,Scope 1 and 2 Emissions,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=247367.22000000003"
+DELHIVERY,Energy Intensity per INR crore,23238.896360039347,XBRL_RESCALED,REPAIRED,NO_PDF,repaired,energy rescaled x1e+09 (rule): the only candidate passing plausibility and company cross-checks; original=2.3238896360039348e-05
+DELHIVERY,Top-10 Dealer Sales Concentration,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: 176.591 outside plausible range [0, 100]; removed value=176.5913099580366"
+NAZARA,GHG Intensity,,NONE,QUARANTINED,DIRECT_PDF_IMPLAUSIBLE,quarantined,"quarantined: direct PDF value is not plausible: 3.9e-07 outside plausible range [0.0005, 50000]; removed value=None"
+NAZARA,Water Intensity,,NONE,QUARANTINED,,quarantined,quarantined: scale unresolved: no rescaling makes the value plausible; removed value=0.0
+NAZARA,Scope 1 and 2 Emissions,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=134.91"
+NAZARA,Total Water Consumption,,NONE,NOT_REPORTED,,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+NAZARA,Total Waste Generated,,NONE,NOT_REPORTED,,not_reported,quarantined: NOT_REPORTED: exact zero is not a reported positive quantity; removed value=0.0
+NAZARA,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [0.001, 1e+06]; removed value=0.0"
+NAZARA,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1e-05, 10000]; removed value=0.0"
+NAZARA,Total Water Withdrawal,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+TATACOMM,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=31734952.240703564"
+TATACOMM,Energy Intensity per INR crore,9563.888888888889,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Energy intensity per rupee of turnover (Total energy consumed / Revenue from operations) GJ per crores H in revenue 34.43 36.4 
+TATACOMM,Water Intensity per INR crore,22.6,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Water intensity per D Crore of turnover (Total water consumption / Revenue from operations) in KL/H crores 22.60 28.60* 
+TATACOMM,Waste Intensity per INR crore,0.076,PDF_DIRECT,REPAIRED,DIRECT_PDF,repaired,recovered from directly labeled BRSR PDF row; source unit=Waste intensity per rupee of turnover (Total waste generated / Revenue from operations) in MT/H Crores 0.076 0.052* 
+INDUSTOWER,Total Energy Consumption,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: 9995.88 outside plausible range [0.01, 5000]; removed value=9995.88388888889"
+INDUSTOWER,Scope 1 and 2 Emissions,,NONE,QUARANTINED,MATCH,quarantined,"quarantined: 7.41971e+06 outside plausible range [1, 5e+06]; removed value=7419706.0"
+TEJASNET,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=10779969.783741768"
+TEJASNET,Total Waste Generated,1736.612,XBRL_EXACT,VALID,MISMATCH,passed,
+TEJASNET,Energy Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 1.51945e+10 outside plausible range [1, 1e+08]; removed value=15194518875.939241"
+TEJASNET,Water Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 3.27388e+07 outside plausible range [0.001, 1e+06]; removed value=32738766.203103952"
+TEJASNET,Waste Intensity per INR crore,,NONE,QUARANTINED,,quarantined,"quarantined: 1.94781e+06 outside plausible range [1e-05, 10000]; removed value=1947806.8537293077"
+TEJASNET,Scope 3 Emissions,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"
+MAZDOCK,GHG Intensity,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=0.951482387649033"
+MAZDOCK,Scope 1 and 2 Emissions,,NONE,QUARANTINED,NO_PDF,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=10877.23"
+TITAN,GHG Intensity,,NONE,QUARANTINED,,quarantined,"quarantined: scale unresolved: no scale passes PDF, plausibility, and company cross-checks; removed value=0.552090901930453"
+TITAN,Scope 3 Emissions,,NONE,QUARANTINED,,quarantined,"quarantined: 0 outside plausible range [1, 1e+09]; removed value=0.0"

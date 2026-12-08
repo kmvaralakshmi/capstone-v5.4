@@ -1,0 +1,297 @@
+{
+  "written": "2026-12-07T03:31:21+00:00",
+  "report": {
+    "agent_id": "agent3",
+    "name": "Agent 3 - ESG News Sentiment Agent",
+    "status": "completed",
+    "steps": 6,
+    "seconds": 10.72,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 6,
+      "guardrail": 0
+    },
+    "summary": "news sentiment written with reliability and shrinkage",
+    "findings": [
+      {
+        "kind": "relaxed_attribution",
+        "severity": "low",
+        "message": "strict title attribution left <40% of companies with 5+ articles; relaxed to lead-text attribution"
+      }
+    ],
+    "artifacts": [
+      "processed-data\\.batch_offline_8b62c05175494c938a036d89dd0ff566.staging\\esg_news_sentiment.csv"
+    ],
+    "llm_mode": false,
+    "llm_errors": [],
+    "judgements_by_source": {
+      "rule": 14
+    },
+    "judge_calls": 14,
+    "judge_seconds": 0.003,
+    "judge_budget": 300,
+    "judge_time_budget_seconds": 1800.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 0,
+    "budget_reason": "none",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 0.0,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_corpus",
+      "args": {},
+      "thought": "inspect the corpus first",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"articles\": 3348, \"date_min\": \"2025-02-07\", \"date_max\": \"2025-08-21\", \"roundup_like_titles\": 1019, \"_seconds\": 1.59}"
+    },
+    {
+      "step": 2,
+      "tool": "attribute_articles",
+      "args": {
+        "strict": true
+      },
+      "thought": "title-level attribution avoids false credit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"attributed_rows\": 221, \"same_story_copies_merged\": 76, \"rejected_roundups\": 1131, \"rejected_ambiguous\": 0, \"companies_with_articles\": 22, \"companies_with_5plus\": 13, \"_seconds\": 2.39}"
+    },
+    {
+      "step": 3,
+      "tool": "attribute_articles",
+      "args": {
+        "strict": false
+      },
+      "thought": "title-level attribution avoids false credit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"attributed_rows\": 255, \"same_story_copies_merged\": 80, \"rejected_roundups\": 1131, \"rejected_ambiguous\": 4, \"companies_with_articles\": 23, \"companies_with_5plus\": 14, \"_seconds\": 5.62}"
+    },
+    {
+      "step": 4,
+      "tool": "score_articles",
+      "args": {},
+      "thought": "score relevant attributed articles",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"esg_relevant\": 7, \"rejected_not_esg\": 248, \"judgements\": {\"rule\": 14}, \"_seconds\": 0.66}"
+    },
+    {
+      "step": 5,
+      "tool": "audit_distribution",
+      "args": {},
+      "thought": "verify the score distribution",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"share_abs_gt_0.9\": 0.0, \"class_mix\": {\"Positive\": 0.429, \"Negative\": 0.286, \"Neutral\": 0.286}, \"mean\": 0.081, \"std\": 0.307, \"companies_below_5_articles\": 46, \"_seconds\": 0.02}"
+    },
+    {
+      "step": 6,
+      "tool": "finalize",
+      "args": {},
+      "thought": "write outputs",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"articles_scored\": 7, \"companies_with_5plus_articles\": 0, \"_seconds\": 0.43}"
+    }
+  ],
+  "judgements": [
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|IT shares snap three-day gaining streak ahead of US Fed meet",
+      "answer": {
+        "relevant": false,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "COFORGE|IT shares snap three-day gaining streak ahead of US Fed meet",
+      "answer": {
+        "relevant": false,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|NTPC, NHPC, SJVN ordered to mandate India-made solar cells i",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|Infosys targetting everything to be AI-first, hiring to supp",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "INFY|Infosys targetting everything to be AI-first, hiring to supp",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|'Sholay days of IT are over': CP Gurnani says TCS layoffs sh",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "LTTS|L&T to build India\u2019s maiden green hydrogen plant at IOC's re",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "BHARTIARTL|Indian billionaires shine in first half of 2025 despite mark",
+      "answer": {
+        "relevant": false,
+        "pillar": "Environmental",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|TCS to roll out wage hikes after announcing plans to cut 12,",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "HGS|Sebi may delay Hinduja\u2019s Invesco acquisition amid IndusInd B",
+      "answer": {
+        "relevant": true,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "allegation",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "MAZDOCK|MSCI August rejig: Swiggy, Mazagon Dock among likely additio",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "ROUTE|Alkem Laboratories shares sink as 1.4% stake offloaded in bl",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TATATECH|Stocks of IREDA, Tata Tech, 4 other F&O entrants extend loss",
+      "answer": {
+        "relevant": true,
+        "pillar": "Environmental",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "PAYTM|Madhur Deora to step down from Paytm board, to continue as P",
+      "answer": {
+        "relevant": false,
+        "pillar": "Governance",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    }
+  ]
+}

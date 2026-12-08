@@ -1,0 +1,22 @@
+{
+  "mode": "offline",
+  "profile": "offline",
+  "fingerprint": "561278b0def5ea591e65ccd192f0133d2d66b1d7ad3e0fe4a5e74421e2d64deb",
+  "removed_duplicate_runs": [],
+  "live_data": false,
+  "llm_requested": false,
+  "llm_available": false,
+  "llm_used": false,
+  "llm": "none (deterministic policies)",
+  "started": "2026-12-08T15:43:26",
+  "finished": "2026-12-08T15:43:38",
+  "kind": "on_demand",
+  "query": "TCS",
+  "companies": [
+    "TCS"
+  ],
+  "status": "completed",
+  "statistics_status": "written",
+  "statistics_path": "processed-data/statistics/offline/20261208_154335",
+  "statistics_error": null
+}

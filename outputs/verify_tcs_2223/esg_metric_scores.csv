@@ -1,0 +1,53 @@
+Company_Code,Pillar,Metric_Name,Value,Unit,Score_0_10,Anchor_0,Anchor_10,Source,Status,Confidence
+TCS,Environmental,Renewable Energy Percentage,79.2218337070129,%,10.0,0.0,60.0,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Energy Intensity,846.6111111111111,kWh/employee,7.53,20000.0,300.0,MANUAL_PDF,REPAIRED,0.9
+TCS,Environmental,GHG Intensity,0.29802838746063826,tCO2e/INR crore revenue,8.563,200.0,0.1,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Water Intensity,4.5,KL/employee,7.927,100.0,2.0,MANUAL_PDF,REPAIRED,0.9
+TCS,Environmental,Waste Recovered Percentage,58.847039967945506,%,7.356,0.0,80.0,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Energy Intensity per INR crore,2111.6162775314674,kWh/INR crore,4.128,20000.0,86.2,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Water Intensity per INR crore,11.247606962134386,KL/INR crore,2.775,50.6,0.224,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Waste Intensity per INR crore,0.03909934044586486,tonnes/INR crore,4.729,1.03,0.00102,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Renewable Electricity Percentage,84.70942272572206,%,10.0,0.0,77.6,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Untreated Water Discharge Percentage,0.0,%,10.0,20.0,0.0,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Hazardous Waste Percentage,3.9206651307222278,%,9.173,47.4,0.0,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Plastic and E-waste Percentage,10.046078333166381,%,8.577,69.2,0.229,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Landfill Disposal Percentage,24.863267554843233,%,6.109,63.9,0.0,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Waste Recycled or Reused Percentage,58.847039967945506,%,5.908,0.0,99.6,XBRL_DERIVED,VALID,0.9
+TCS,Environmental,Scope 3 Emissions Disclosed,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Environmental,Environmental Law Compliance,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Environmental,Environmental Data Assurance Coverage,100.0,%,10.0,0.0,100.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Female Employees Percentage,35.204998856868414,%,8.801,0.0,40.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Employee Turnover Rate,13.3,%,8.9,40.0,10.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Lost Time Injury Frequency Rate,0.025,per million hours,9.75,1.0,0.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Human Rights Training Coverage,96.3,%,9.63,0.0,100.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Differently Abled Employees Percentage,0.16694655571985217,%,0.835,0.0,2.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Health Insurance Coverage,98.0887700068588,%,9.809,0.0,100.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Accident Insurance Coverage,99.72112299931413,%,9.972,0.0,100.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Maternity Benefits Coverage,99.83999999999999,%,9.984,0.0,100.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Paternity Benefits Coverage,23.189999999999998,%,2.319,0.0,100.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Work-related Fatalities,0.0,count,10.0,3.0,0.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Recordable Injuries per 1000 Employees,0.08717406357785384,"per 1,000 employees",9.345,1.33,0.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Women's Share of Wages,24.805430721409643,%,8.076,6.78,29.1,XBRL_DERIVED,VALID,0.9
+TCS,Social,Gender Pay Ratio,0.6347305389221557,female/male median,2.695,0.5,1.0,XBRL_DERIVED,VALID,0.9
+TCS,Social,Non-metro Wages Percentage,4.921018735455566,%,0.559,0.0,88.1,XBRL_DERIVED,VALID,0.9
+TCS,Social,MSME and Small Producer Sourcing,7.8,%,2.241,0.0,34.8,XBRL_EXACT,VALID,0.95
+TCS,Social,Local District Sourcing,46.6,%,4.674,0.0,99.7,XBRL_EXACT,VALID,0.95
+TCS,Social,Health and Safety Assessment Coverage,100.0,%,10.0,0.0,100.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Customer Data Breaches,1.0,count,5.0,2.0,0.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Accessible Premises,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Equal Opportunity Policy,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Social,Occupational Health and Safety System,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Female Directors Percentage,25.0,%,7.576,0.0,33.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Board and KMP Disciplinary Actions,0.0,count,10.0,3.0,0.0,XBRL_DERIVED,VALID,0.9
+TCS,Governance,Board and KMP Conflict of Interest Complaints,0.0,count,10.0,3.0,0.0,XBRL_DERIVED,VALID,0.9
+TCS,Governance,Anti-Corruption Policy,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Cybersecurity and Data Privacy Policy,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Board Sustainability Committee,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Related-Party Purchases Percentage,19.493982254238777,%,7.584,80.0,0.216,XBRL_DERIVED,VALID,0.9
+TCS,Governance,Related-Party Sales Percentage,2.870862120286381,%,9.746,90.7,0.579,XBRL_DERIVED,VALID,0.9
+TCS,Governance,Board Ethics Awareness Coverage,100.0,%,10.0,0.0,100.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,KMP Ethics Awareness Coverage,100.0,%,10.0,0.0,100.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Employee Ethics Awareness Coverage,98.0,%,9.8,0.0,100.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Board-Approved Policy Coverage,100.0,%,10.0,0.0,100.0,XBRL_DERIVED,VALID,0.9
+TCS,Governance,BRSR Core Assurance,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95
+TCS,Governance,Conflict-of-Interest Process,1.0,flag,10.0,0.0,1.0,XBRL_EXACT,VALID,0.95

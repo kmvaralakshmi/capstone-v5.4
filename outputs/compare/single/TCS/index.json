@@ -1,0 +1,118 @@
+{
+  "generated": "2026-12-08T13:06:07+00:00",
+  "key": "TCS",
+  "scope": "single",
+  "comparisons": {
+    "dynamic_llm_vs_dynamic_no_llm": {
+      "status": "ok",
+      "pair": {
+        "llm": "TCS_20261208_181650",
+        "no_llm": "TCS_20261208_183530"
+      },
+      "dir": "compare/single/TCS/dynamic_llm_vs_dynamic_no_llm",
+      "charts": [
+        "comparison_delta.png",
+        "comparison_delta.svg"
+      ],
+      "scores": {
+        "master": 0.25,
+        "base": 0.0,
+        "environmental": 0.0,
+        "social": 0.0,
+        "governance": 0.0,
+        "trust_10": 0.0,
+        "evidence_confidence": 0.0,
+        "metric_coverage": 0.0,
+        "inconsistency_risk": 0.0
+      },
+      "timing": {
+        "total_a": 285.4823,
+        "total_b": 3.5211,
+        "delta_seconds": 281.9612,
+        "delta_pct": 8007.76,
+        "llm_seconds": 280.9693
+      },
+      "llm_calls": 21
+    },
+    "offline_vs_dynamic_no_llm": {
+      "status": "ok",
+      "pair": {
+        "llm": "TCS_20261208_180539",
+        "no_llm": "TCS_20261208_183530"
+      },
+      "dir": "compare/single/TCS/offline_vs_dynamic_no_llm",
+      "charts": [
+        "comparison_delta.png",
+        "comparison_delta.svg"
+      ],
+      "scores": {
+        "master": 3.28,
+        "base": 0.0,
+        "environmental": 0.0,
+        "social": 0.0,
+        "governance": 0.0,
+        "trust_10": 0.0,
+        "evidence_confidence": 0.0,
+        "metric_coverage": 0.0,
+        "inconsistency_risk": 0.0
+      },
+      "timing": {
+        "total_a": 4.1878,
+        "total_b": 3.5211,
+        "delta_seconds": 0.6667,
+        "delta_pct": 18.93,
+        "llm_seconds": 0
+      },
+      "llm_calls": 0
+    },
+    "offline_vs_dynamic_llm": {
+      "status": "ok",
+      "pair": {
+        "llm": "TCS_20261208_180539",
+        "no_llm": "TCS_20261208_181650"
+      },
+      "dir": "compare/single/TCS/offline_vs_dynamic_llm",
+      "charts": [
+        "comparison_delta.png",
+        "comparison_delta.svg"
+      ],
+      "scores": {
+        "master": 3.03,
+        "base": 0.0,
+        "environmental": 0.0,
+        "social": 0.0,
+        "governance": 0.0,
+        "trust_10": 0.0,
+        "evidence_confidence": 0.0,
+        "metric_coverage": 0.0,
+        "inconsistency_risk": 0.0
+      },
+      "timing": {
+        "total_a": 4.1878,
+        "total_b": 285.4823,
+        "delta_seconds": -281.2945,
+        "delta_pct": -98.53,
+        "llm_seconds": 0
+      },
+      "llm_calls": 0
+    },
+    "all_three": {
+      "status": "ok",
+      "charts": [
+        "comparison_all_three.png",
+        "comparison_all_three.svg"
+      ],
+      "dir": "compare/single/TCS/all_three",
+      "runs": {
+        "offline": "TCS_20261208_180539",
+        "dynamic_llm": "TCS_20261208_181650",
+        "dynamic_no_llm": "TCS_20261208_183530"
+      }
+    }
+  },
+  "latest_runs": {
+    "offline": "TCS_20261208_180539",
+    "dynamic_llm": "TCS_20261208_181650",
+    "dynamic_no_llm": "TCS_20261208_183530"
+  }
+}

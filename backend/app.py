@@ -410,6 +410,26 @@ def history(mode: str = "offline", run: Optional[str] = None, company: Optional[
     return out
 
 
+@app.get("/api/years")
+def years(mode: str = "offline", run: Optional[str] = None, company: Optional[str] = None):
+    """Per-year scores, the 3-year recency-weighted master score and the per-year metric table of one company (year-over-year view)."""
+    mode = request_profile(mode)
+    folder = (latest_run_for(mode, company) if company and not run else resolve_folder(mode, run))
+    if folder is None:
+        raise HTTPException(404, "run not found")
+
+    def rows(name):
+        p = Path(folder) / f"{name}.csv"
+        if not p.is_file():
+            return []
+        df = pd.read_csv(p)
+        if company and "Company_Code" in df:
+            df = df[df["Company_Code"].astype(str).str.upper() == company.upper()]
+        return json.loads(df.to_json(orient="records"))
+    return {"year_scores": rows("esg_year_scores"), "master": (rows("esg_multi_year_master") or [None])[0],
+            "history": rows("brsr_history"), "inventory": rows("filing_inventory")}
+
+
 @app.get("/api/telemetry/export")
 def telemetry_export(run: str, profile: Optional[str] = None, mode: str = "offline", variant: str = "no_llm"):
     """One zip with run_metrics.json and every chart (PNG + SVG) of a run."""

@@ -1,0 +1,4 @@
+Analysis,n,status,pearson_r,pearson_p,spearman_rho,spearman_p,reading
+ESG vs Shrunk_Sentiment,22,ok,-0.197,0.3788,-0.188,0.4029,"no statistically significant association (n=22, p=0.379)"
+ESG vs Negative_Share,22,ok,0.468,0.0281,0.456,0.0331,moderate positive association (not causation)
+ESG vs Negative_Events,22,ok,-0.029,0.8985,0.22,0.3245,"no statistically significant association (n=22, p=0.324)"

@@ -1,0 +1,66 @@
+{
+  "written": "2026-12-08T10:13:38+00:00",
+  "report": {
+    "agent_id": "agent6",
+    "name": "Agent 6 - Master ESG Scoring Agent",
+    "status": "completed",
+    "steps": 3,
+    "seconds": 0.08,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 3,
+      "guardrail": 0
+    },
+    "summary": "1 companies scored or withheld",
+    "findings": [],
+    "artifacts": [
+      "esg_master_scores.csv"
+    ],
+    "llm_mode": false,
+    "llm_errors": [],
+    "judgements_by_source": {},
+    "judge_calls": 0,
+    "judge_seconds": 0.0,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 0,
+    "budget_reason": "none",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 0.0,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_inputs",
+      "args": {},
+      "thought": "read audited inputs",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"brsr_rows\": 70, \"trust_rows\": 1, \"_seconds\": 0.02}"
+    },
+    {
+      "step": 2,
+      "tool": "score_company",
+      "args": {
+        "company_code": "TCS"
+      },
+      "thought": "score next company",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"gate\": \"Pass\", \"master\": 75.55, \"base\": 75.55, \"_seconds\": 0.01}"
+    },
+    {
+      "step": 3,
+      "tool": "finalize",
+      "args": {},
+      "thought": "all companies processed",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"companies\": 1, \"gates\": {\"Pass\": 1}, \"_seconds\": 0.05}"
+    }
+  ],
+  "judgements": []
+}

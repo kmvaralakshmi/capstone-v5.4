@@ -71,6 +71,18 @@ class Fingerprint(unittest.TestCase):
                      ).to_csv(m / "esg_metric_scores.csv", index=False)
         self.assertNotEqual(base, runstore.fingerprint(m))
 
+    def test_different_per_year_scores_make_runs_differ(self):
+        def with_years(folder, s2223):
+            pd.DataFrame([{"Company_Code": "TCS", "Financial_Year": "2022-23", "Status": "available", "BRSR_Score": s2223,
+                           "Environmental_Score": 50.0, "Social_Score": 70.0, "Governance_Score": 90.0, "Usable_Metrics": 34}]
+                         ).to_csv(folder / "esg_year_scores.csv", index=False)
+            return runstore.fingerprint(folder)
+        a = with_years(make_run(self.tmp / "a"), 72.98)
+        b = with_years(make_run(self.tmp / "b"), 72.98)
+        c = with_years(make_run(self.tmp / "c"), 74.10)             # same headline, different 2022-23 result
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, c)
+
     def test_run_without_scores_has_no_fingerprint(self):
         (self.tmp / "x").mkdir()
         self.assertIsNone(runstore.fingerprint(self.tmp / "x"))

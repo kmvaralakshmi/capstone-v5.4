@@ -1,0 +1,304 @@
+{
+  "written": "2026-12-08T10:13:38+00:00",
+  "report": {
+    "agent_id": "agent5",
+    "name": "Agent 5 - Disclosure-Consistency Agent",
+    "status": "completed",
+    "steps": 13,
+    "seconds": 0.12,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 13,
+      "guardrail": 0
+    },
+    "summary": "9 claims investigated for 1 companies",
+    "findings": [],
+    "artifacts": [
+      "verify_tcs_2223\\greenwashing_detection.csv"
+    ],
+    "llm_mode": false,
+    "llm_errors": [],
+    "judgements_by_source": {
+      "rule": 9
+    },
+    "judge_calls": 9,
+    "judge_seconds": 0.0,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 0,
+    "budget_reason": "none",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 0.0,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_inputs",
+      "args": {},
+      "thought": "read upstream outputs",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"brsr_rows\": 70, \"trend_rows\": 33, \"news_rows\": 1, \"baseline_metrics\": [], \"_seconds\": 0.06}"
+    },
+    {
+      "step": 2,
+      "tool": "extract_claims",
+      "args": {
+        "company_code": "TCS"
+      },
+      "thought": "build claims",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"claims\": 9, \"reported_improvements\": 2, \"pdf_statements\": 0, \"_seconds\": 0.04}"
+    },
+    {
+      "step": 3,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C1"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C1\", \"verdict\": \"consistent\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 4,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C2"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C2\", \"verdict\": \"consistent\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 5,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C3"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C3\", \"verdict\": \"potential_inconsistency\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 6,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C4"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C4\", \"verdict\": \"potential_inconsistency\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 7,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C5"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C5\", \"verdict\": \"potential_inconsistency\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 8,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C6"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C6\", \"verdict\": \"potential_inconsistency\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 9,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C7"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C7\", \"verdict\": \"potential_inconsistency\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 10,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C8"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C8\", \"verdict\": \"potential_inconsistency\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 11,
+      "tool": "investigate_claim",
+      "args": {
+        "company_code": "TCS",
+        "claim_id": "C9"
+      },
+      "thought": "investigate the next claim",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"claim\": \"C9\", \"verdict\": \"potential_inconsistency\", \"source\": \"rule\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 12,
+      "tool": "score_company",
+      "args": {
+        "company_code": "TCS"
+      },
+      "thought": "grade the signals",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"trust\": 6.62, \"risk_level\": \"Moderate\", \"signals\": [\"implausible_claims\", \"claim_contradicted\"], \"_seconds\": 0.0}"
+    },
+    {
+      "step": 13,
+      "tool": "finalize",
+      "args": {},
+      "thought": "all companies investigated",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"companies\": 1, \"claims\": 9, \"_seconds\": 0.0}"
+    }
+  ],
+  "judgements": [
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C1",
+      "answer": {
+        "verdict": "consistent",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the reported improvement is supported by comparable years"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C2",
+      "answer": {
+        "verdict": "consistent",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the reported improvement is supported by comparable years"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C3",
+      "answer": {
+        "verdict": "potential_inconsistency",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the metric worsened year over year and the report does not acknowledge it"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C4",
+      "answer": {
+        "verdict": "potential_inconsistency",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the metric worsened year over year and the report does not acknowledge it"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C5",
+      "answer": {
+        "verdict": "potential_inconsistency",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the metric worsened year over year and the report does not acknowledge it"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C6",
+      "answer": {
+        "verdict": "potential_inconsistency",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the metric worsened year over year and the report does not acknowledge it"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C7",
+      "answer": {
+        "verdict": "potential_inconsistency",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the metric worsened year over year and the report does not acknowledge it"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C8",
+      "answer": {
+        "verdict": "potential_inconsistency",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the metric worsened year over year and the report does not acknowledge it"
+      }
+    },
+    {
+      "task": "investigate one company claim against the evidence list",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS/C9",
+      "answer": {
+        "verdict": "potential_inconsistency",
+        "cited_evidence": [
+          "E2"
+        ],
+        "confidence": 0.6,
+        "rationale": "the metric worsened year over year and the report does not acknowledge it"
+      }
+    }
+  ]
+}

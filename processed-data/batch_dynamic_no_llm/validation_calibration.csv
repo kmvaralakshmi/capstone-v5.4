@@ -1,0 +1,53 @@
+Pillar,Metric,n,Mean_Score,Share_at_ceiling,Share_at_floor,Flag
+Environmental,Energy Intensity,44,6.07,0.07,0.09,
+Environmental,Energy Intensity per INR crore,40,3.94,0.07,0.07,
+Environmental,Environmental Data Assurance Coverage,46,5.97,0.46,0.26,
+Environmental,Environmental Law Compliance,40,9.75,0.97,0.03,saturated: cannot discriminate
+Environmental,GHG Intensity,20,7.15,0.2,0.05,
+Environmental,Hazardous Waste Percentage,41,7.41,0.39,0.07,
+Environmental,Landfill Disposal Percentage,41,8.79,0.73,0.07,mostly saturated
+Environmental,Plastic and E-waste Percentage,41,7.47,0.27,0.1,
+Environmental,Renewable Electricity Percentage,45,2.99,0.07,0.36,
+Environmental,Renewable Energy Percentage,45,3.53,0.11,0.38,
+Environmental,Scope 3 Emissions Disclosed,46,6.3,0.63,0.37,mostly saturated
+Environmental,Untreated Water Discharge Percentage,46,9.57,0.96,0.04,saturated: cannot discriminate
+Environmental,Waste Intensity per INR crore,35,5.23,0.09,0.06,
+Environmental,Waste Recovered Percentage,41,6.16,0.41,0.22,
+Environmental,Waste Recycled or Reused Percentage,40,5.35,0.25,0.23,
+Environmental,Water Intensity,42,6.87,0.14,0.05,
+Environmental,Water Intensity per INR crore,38,3.86,0.05,0.08,
+Governance,Anti-Corruption Policy,46,9.78,0.98,0.02,saturated: cannot discriminate
+Governance,BRSR Core Assurance,44,5.57,0.55,0.43,
+Governance,Board Ethics Awareness Coverage,46,9.38,0.85,0.04,mostly saturated
+Governance,Board Sustainability Committee,46,9.13,0.91,0.09,saturated: cannot discriminate
+Governance,Board and KMP Conflict of Interest Complaints,46,10.0,1.0,0.0,saturated: cannot discriminate
+Governance,Board and KMP Disciplinary Actions,46,10.0,1.0,0.0,saturated: cannot discriminate
+Governance,Board-Approved Policy Coverage,46,9.59,0.85,0.0,mostly saturated
+Governance,Conflict-of-Interest Process,40,10.0,1.0,0.0,saturated: cannot discriminate
+Governance,Cybersecurity and Data Privacy Policy,46,10.0,1.0,0.0,saturated: cannot discriminate
+Governance,Employee Ethics Awareness Coverage,46,9.52,0.83,0.0,mostly saturated
+Governance,Female Directors Percentage,46,6.42,0.17,0.02,
+Governance,KMP Ethics Awareness Coverage,46,9.29,0.87,0.04,mostly saturated
+Governance,Related-Party Purchases Percentage,34,7.68,0.38,0.09,
+Governance,Related-Party Sales Percentage,37,6.61,0.41,0.16,
+Social,Accessible Premises,46,9.35,0.93,0.07,saturated: cannot discriminate
+Social,Accident Insurance Coverage,46,9.25,0.87,0.07,mostly saturated
+Social,Customer Data Breaches,46,9.35,0.89,0.02,mostly saturated
+Social,Differently Abled Employees Percentage,46,1.43,0.04,0.39,
+Social,Employee Turnover Rate,46,6.12,0.11,0.11,
+Social,Equal Opportunity Policy,46,9.78,0.98,0.02,saturated: cannot discriminate
+Social,Female Employees Percentage,46,6.49,0.07,0.0,
+Social,Gender Pay Ratio,45,5.82,0.2,0.09,
+Social,Health Insurance Coverage,46,9.75,0.89,0.0,mostly saturated
+Social,Health and Safety Assessment Coverage,46,8.12,0.76,0.17,mostly saturated
+Social,Human Rights Training Coverage,46,8.92,0.63,0.0,mostly saturated
+Social,Local District Sourcing,46,6.22,0.26,0.15,
+Social,Lost Time Injury Frequency Rate,46,9.39,0.87,0.02,mostly saturated
+Social,MSME and Small Producer Sourcing,46,4.04,0.11,0.11,
+Social,Maternity Benefits Coverage,46,9.35,0.87,0.04,mostly saturated
+Social,Non-metro Wages Percentage,37,2.32,0.08,0.43,
+Social,Occupational Health and Safety System,46,9.35,0.93,0.07,saturated: cannot discriminate
+Social,Paternity Benefits Coverage,46,8.2,0.72,0.11,mostly saturated
+Social,Recordable Injuries per 1000 Employees,46,8.88,0.76,0.07,mostly saturated
+Social,Women's Share of Wages,45,5.92,0.11,0.07,
+Social,Work-related Fatalities,46,8.77,0.83,0.09,mostly saturated

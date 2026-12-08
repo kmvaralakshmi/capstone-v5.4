@@ -1,0 +1,36 @@
+{
+  "companies": {
+    "TCS": {
+      "valid": {
+        "pdf": true,
+        "xbrl": true,
+        "period_ok": true,
+        "period": [
+          "2024-04-01",
+          "2025-03-31"
+        ]
+      },
+      "local": {
+        "pdf": true,
+        "xbrl": true
+      }
+    }
+  },
+  "queries": {
+    "TCS": "TCS"
+  },
+  "earlier_years": {
+    "TCS": {
+      "2023-24": {
+        "xbrl": true,
+        "pdf": true,
+        "status": "available"
+      },
+      "2022-23": {
+        "xbrl": true,
+        "pdf": true,
+        "status": "available"
+      }
+    }
+  }
+}

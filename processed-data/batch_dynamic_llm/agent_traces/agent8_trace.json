@@ -1,0 +1,196 @@
+{
+  "written": "2026-12-08T12:30:20+00:00",
+  "report": {
+    "agent_id": "agent8",
+    "name": "Agent 8 - Validation & Research Agent",
+    "status": "completed",
+    "steps": 10,
+    "seconds": 300.91,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 9,
+      "guardrail": 1
+    },
+    "summary": "validation_summary.json written",
+    "findings": [],
+    "artifacts": [],
+    "llm_mode": true,
+    "llm_errors": [
+      "load_results must run first"
+    ],
+    "judgements_by_source": {
+      "rule_fallback": 2,
+      "llm": 5
+    },
+    "judge_calls": 7,
+    "judge_seconds": 267.128,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 1,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 7,
+    "budget_reason": "none",
+    "llm_planning_seconds": 9.485,
+    "llm_judging_seconds": 267.091,
+    "guardrail_rejections": [
+      {
+        "step": 1,
+        "proposal": {
+          "tool": "run_nse_top200",
+          "args": {}
+        },
+        "reason": "load_results must run first"
+      }
+    ]
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_results",
+      "args": {},
+      "thought": "load outputs",
+      "source": "guardrail",
+      "observation": "{\"ok\": true, \"scored_companies\": 46, \"_seconds\": 0.34}"
+    },
+    {
+      "step": 2,
+      "tool": "run_nse_top200",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"nse_top200\", \"status\": \"ok\", \"_seconds\": 0.5}"
+    },
+    {
+      "step": 3,
+      "tool": "run_nse_cfa",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"nse_cfa\", \"status\": \"ok\", \"_seconds\": 0.18}"
+    },
+    {
+      "step": 4,
+      "tool": "run_esg_stock",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"esg_stock\", \"status\": \"ok\", \"_seconds\": 17.7}"
+    },
+    {
+      "step": 5,
+      "tool": "run_esg_news",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"esg_news\", \"status\": \"ok\", \"_seconds\": 0.05}"
+    },
+    {
+      "step": 6,
+      "tool": "run_esg_air",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"esg_air\", \"status\": \"ok\", \"_seconds\": 0.12}"
+    },
+    {
+      "step": 7,
+      "tool": "run_sensitivity",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"sensitivity\", \"status\": \"ok\", \"_seconds\": 4.51}"
+    },
+    {
+      "step": 8,
+      "tool": "run_calibration",
+      "args": {},
+      "thought": "next analysis",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analysis\": \"calibration\", \"status\": \"ok\", \"_seconds\": 0.09}"
+    },
+    {
+      "step": 9,
+      "tool": "interpret",
+      "args": {},
+      "thought": "interpret the results",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"interpreted\": 7, \"_seconds\": 267.17}"
+    },
+    {
+      "step": 10,
+      "tool": "finalize",
+      "args": {},
+      "thought": "write summary",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"analyses\": {\"nse_top200\": \"ok\", \"nse_cfa\": \"ok\", \"esg_stock\": \"ok\", \"esg_news\": \"ok\", \"esg_air\": \"ok\", \"sensitivity\": \"ok\", \"calibration\": \"ok\"}, \"_seconds\": 0.76}"
+    }
+  ],
+  "judgements": [
+    {
+      "task": "interpret the 'nse_top200' validation result cautiously",
+      "source": "rule_fallback",
+      "reason": "rejected: interpretation must be 1-900 characters",
+      "key": "nse_top200",
+      "answer": {
+        "interpretation": "Results are statistical associations or descriptive comparisons; see the statistics and caveats."
+      }
+    },
+    {
+      "task": "interpret the 'nse_cfa' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "nse_cfa",
+      "answer": {
+        "interpretation": "The 'nse_cfa' validation result indicates that 73.9% of companies have verified values for Scope 1 and 2 emissions, compared to 94% of companies reporting. This represents a difference of -20.1%. The validation also shows that 91.3% of companies have verified values for total energy consumption, compared to 96% of companies reporting. This difference is -4.7%. The validation results are based on 300 listed companies for FY2022-23 and a technology-heavy cohort for FY2024-25. The validation rate counts values that passed the audit. The limitations of this validation include the use of FY2022-23 data for the reference and FY2024-25 data for the sample, which may not reflect current industry trends. The validation results are not causation but should be interpreted with caution."
+      }
+    },
+    {
+      "task": "interpret the 'esg_stock' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "esg_stock",
+      "answer": {
+        "interpretation": "The 'esg_stock' validation result indicates moderate negative associations between the stock's volatility and its maximum drawdown, with a moderate positive association between the stock's volatility and its maximum drawdown. These associations are not statistically significant, with p-values of 0.0011 and 0.0083, respectively. The sample size is 46, and the associations are not causation. The sample size is small, and the associations may not be generalizable. The sample size is small, and the associations may not be generalizable."
+      }
+    },
+    {
+      "task": "interpret the 'esg_news' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "esg_news",
+      "answer": {
+        "interpretation": "The 'esg_news' validation result indicates a moderate positive association between negative events and negative sentiment, with a p-value of 0.0331. However, this association is not statistically significant (n=22, p=0.324). The sentiment analysis shows no statistically significant association between sentiment and news, with a p-value of 0.379. The negative share analysis indicates a moderate positive association between negative share and negative sentiment, with a p-value of 0.0281. This association is not statistically significant (n=22, p=0.378). The overall validation result suggests that while there are associations between some variables, they are not strong enough to be considered causation. The sample size of 22 is small, which limits the generalizability of these findings."
+      }
+    },
+    {
+      "task": "interpret the 'esg_air' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "esg_air",
+      "answer": {
+        "interpretation": "The 'esg_air' validation result indicates a non-statistically significant association between environmental quality and the company's air quality index (AQI). The sample size is 46, and the p-value is 0.551, indicating a lack of statistical significance. This suggests that while there may be a correlation, it is not strong enough to be considered causation. The local context of air quality does not provide evidence about the company's operations or practices. Limitations include the small sample size and the fact that the association is not statistically significant."
+      }
+    },
+    {
+      "task": "interpret the 'sensitivity' validation result cautiously",
+      "source": "llm",
+      "reason": "accepted after code verification",
+      "key": "sensitivity",
+      "answer": {
+        "interpretation": "The sensitivity validation indicates that the ranking is robust to the choices made (e.g., anchors, hygiene weight, trust weight, pillar weights). The Spearman correlation between the baseline and the median is 0.965, and the median rank shift is 2.48. The top 11 retained with the same risk band is 0.91, and the risk band is unchanged at 0.8. The perturbation method used ensures that the results are sensitive to the choices made, but the sample size (300) and the number of companies (46) suggest that the findings are not definitive. Associations are not causation, and limitations include the choice of anchor, hygiene weight, trust weight, and pillar weights. The findings are robust to these choices, but the sample size and number of companies limit the generalizability of the results."
+      }
+    },
+    {
+      "task": "interpret the 'calibration' validation result cautiously",
+      "source": "rule_fallback",
+      "reason": "rejected: interpretation must be 1-900 characters",
+      "key": "calibration",
+      "answer": {
+        "interpretation": "Results are statistical associations or descriptive comparisons; see the statistics and caveats."
+      }
+    }
+  ]
+}

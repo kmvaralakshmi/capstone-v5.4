@@ -1,0 +1,141 @@
+{
+  "written": "2026-12-08T10:13:37+00:00",
+  "report": {
+    "agent_id": "agent3",
+    "name": "Agent 3 - ESG News Sentiment Agent",
+    "status": "completed",
+    "steps": 5,
+    "seconds": 1.74,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 5,
+      "guardrail": 0
+    },
+    "summary": "news sentiment written with reliability and shrinkage",
+    "findings": [],
+    "artifacts": [
+      "outputs\\verify_tcs_2223\\esg_news_sentiment.csv"
+    ],
+    "llm_mode": false,
+    "llm_errors": [],
+    "judgements_by_source": {
+      "rule": 4
+    },
+    "judge_calls": 4,
+    "judge_seconds": 0.0,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 0,
+    "budget_reason": "none",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 0.0,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_corpus",
+      "args": {},
+      "thought": "inspect the corpus first",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"articles\": 3348, \"date_min\": \"2025-02-07\", \"date_max\": \"2025-08-21\", \"roundup_like_titles\": 1019, \"_seconds\": 0.81}"
+    },
+    {
+      "step": 2,
+      "tool": "attribute_articles",
+      "args": {
+        "strict": true
+      },
+      "thought": "title-level attribution avoids false credit",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"attributed_rows\": 17, \"same_story_copies_merged\": 4, \"rejected_roundups\": 1131, \"rejected_ambiguous\": 0, \"companies_with_articles\": 1, \"companies_with_5plus\": 1, \"_seconds\": 0.49}"
+    },
+    {
+      "step": 3,
+      "tool": "score_articles",
+      "args": {},
+      "thought": "score relevant attributed articles",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"esg_relevant\": 1, \"rejected_not_esg\": 16, \"judgements\": {\"rule\": 4}, \"_seconds\": 0.03}"
+    },
+    {
+      "step": 4,
+      "tool": "audit_distribution",
+      "args": {},
+      "thought": "verify the score distribution",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"share_abs_gt_0.9\": 0.0, \"class_mix\": {\"Negative\": 1.0}, \"mean\": -0.268, \"std\": NaN, \"companies_below_5_articles\": 1, \"_seconds\": 0.02}"
+    },
+    {
+      "step": 5,
+      "tool": "finalize",
+      "args": {},
+      "thought": "write outputs",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"articles_scored\": 1, \"companies_with_5plus_articles\": 0, \"_seconds\": 0.39}"
+    }
+  ],
+  "judgements": [
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|IT shares snap three-day gaining streak ahead of US Fed meet",
+      "answer": {
+        "relevant": false,
+        "pillar": null,
+        "polarity": "positive",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|Infosys targetting everything to be AI-first, hiring to supp",
+      "answer": {
+        "relevant": true,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "company_announcement",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|'Sholay days of IT are over': CP Gurnani says TCS layoffs sh",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "negative",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    },
+    {
+      "task": "classify one news article about a company for ESG analysis",
+      "source": "rule",
+      "reason": "no LLM configured",
+      "key": "TCS|TCS to roll out wage hikes after announcing plans to cut 12,",
+      "answer": {
+        "relevant": false,
+        "pillar": "Social",
+        "polarity": "neutral",
+        "nature": "other",
+        "evidence_quote": "",
+        "company_is_subject": true
+      }
+    }
+  ]
+}

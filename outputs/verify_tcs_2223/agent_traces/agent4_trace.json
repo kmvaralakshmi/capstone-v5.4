@@ -1,0 +1,56 @@
+{
+  "written": "2026-12-08T10:13:36+00:00",
+  "report": {
+    "agent_id": "agent4",
+    "name": "Agent 4 - Market Performance Agent",
+    "status": "completed",
+    "steps": 2,
+    "seconds": 0.76,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 2,
+      "guardrail": 0
+    },
+    "summary": "1/1 companies have market data",
+    "findings": [],
+    "artifacts": [
+      "verify_tcs_2223\\stock_esg_correlation.csv"
+    ],
+    "llm_mode": false,
+    "llm_errors": [],
+    "judgements_by_source": {},
+    "judge_calls": 0,
+    "judge_seconds": 0.0,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 0,
+    "budget_reason": "none",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 0.0,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "fetch_prices",
+      "args": {},
+      "thought": "fetch all price histories in parallel",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"with_data\": 1, \"without_data\": 0, \"by_source\": {\"static price fixture/snapshot\": 1}, \"_seconds\": 0.62}"
+    },
+    {
+      "step": 2,
+      "tool": "finalize",
+      "args": {},
+      "thought": "score and write",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"covered\": 1, \"without_prices\": 0, \"_seconds\": 0.14}"
+    }
+  ],
+  "judgements": []
+}

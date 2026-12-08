@@ -1,0 +1,76 @@
+{
+  "written": "2026-12-08T10:13:38+00:00",
+  "report": {
+    "agent_id": "agent7",
+    "name": "Agent 7 - Explanation Agent",
+    "status": "completed",
+    "steps": 4,
+    "seconds": 0.03,
+    "decisions_by_source": {
+      "llm": 0,
+      "policy": 4,
+      "guardrail": 0
+    },
+    "summary": "1 explanations (0 LLM-written, verified)",
+    "findings": [],
+    "artifacts": [
+      "verify_tcs_2223\\multi_agent_explanations.csv"
+    ],
+    "llm_mode": false,
+    "llm_errors": [],
+    "judgements_by_source": {},
+    "judge_calls": 0,
+    "judge_seconds": 0.0,
+    "judge_budget": 40,
+    "judge_time_budget_seconds": 420.0,
+    "judge_budget_reached": false,
+    "judge_time_budget_reached": false,
+    "planner_mode": "recover",
+    "llm_planning_calls": 0,
+    "llm_planning_decisions": 0,
+    "llm_judgements": 0,
+    "budget_reason": "none",
+    "llm_planning_seconds": 0.0,
+    "llm_judging_seconds": 0.0,
+    "guardrail_rejections": []
+  },
+  "history": [
+    {
+      "step": 1,
+      "tool": "load_scoring_outputs",
+      "args": {},
+      "thought": "load all citable outputs",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"companies\": 1, \"_seconds\": 0.01}"
+    },
+    {
+      "step": 2,
+      "tool": "build_evidence",
+      "args": {
+        "company_code": "TCS"
+      },
+      "thought": "assemble evidence",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"metrics\": 52, \"trends\": 30, \"withheld\": false, \"_seconds\": 0.01}"
+    },
+    {
+      "step": 3,
+      "tool": "explain_company",
+      "args": {
+        "company_code": "TCS"
+      },
+      "thought": "write + verify",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"company\": \"TCS\", \"source\": \"deterministic\", \"grounding\": \"pass\", \"_seconds\": 0.0}"
+    },
+    {
+      "step": 4,
+      "tool": "finalize",
+      "args": {},
+      "thought": "all explained",
+      "source": "policy",
+      "observation": "{\"ok\": true, \"explanations\": 1, \"llm_written\": 0, \"_seconds\": 0.0}"
+    }
+  ],
+  "judgements": []
+}
